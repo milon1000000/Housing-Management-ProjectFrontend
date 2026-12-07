@@ -129,22 +129,22 @@ export default function TenantAnalytic() {
     {
       label: "Approved",
       value: stats.approvedBookings,
-      color: "#1C6440",
+      color: "#451122",
     },
     {
       label: "Pending",
       value: stats.pendingBookings,
-      color: "#EBAF3E",
+      color: "#C99E64",
     },
     {
       label: "Cancelled",
       value: stats.cancelledBookings,
-      color: "#5E99D1",
+      color: "#8C3246",
     },
     {
       label: "Rejected",
       value: stats.rejectedBookings,
-      color: "#DF6153",
+      color: "#C6727E",
     },
   ];
 
@@ -157,12 +157,12 @@ export default function TenantAnalytic() {
           {
             label: "Booking Approval",
             percentage: approvalRate,
-            ringColor: "#F4DAD5",
+            ringColor: "#C97A86",
           },
           {
             label: "Net Payment",
             percentage: completedPaymentPct,
-            ringColor: "#EBAF3E",
+            ringColor: "#C99E64",
           },
         ]}
         onRefresh={() => refetch()}

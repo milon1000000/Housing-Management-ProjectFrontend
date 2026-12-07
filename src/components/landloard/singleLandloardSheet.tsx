@@ -140,7 +140,7 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
           <Button
             variant="outline"
             size="sm"
-            className="h-8 px-3 rounded-xl text-xs font-semibold gap-1.5 border-[#EBE5D8] bg-[#FAF7F0] text-[#1C6440] hover:bg-[#1C6440] hover:text-white hover:border-[#1C6440] transition-colors cursor-pointer"
+            className="h-8 px-3 rounded-xl text-xs font-semibold gap-1.5 border-[#EFE7DD] bg-[#FBF6EE] text-[#4A1224] hover:bg-[#4A1224] hover:text-white hover:border-[#4A1224] transition-colors cursor-pointer"
           >
             <Eye className="size-3.5" />
             <span>Review</span>
@@ -148,13 +148,13 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
         }
       />
 
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto p-0 bg-[#FAF7F0] border-l-[#EBE5D8] flex flex-col">
+      <SheetContent className="w-full sm:max-w-lg overflow-y-auto p-0 bg-[#FBF6EE] border-l-[#EFE7DD] flex flex-col">
         {/* Dark Forest Green Header */}
         <div
           className="p-6 text-white shrink-0"
           style={{
             background:
-              "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+              "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
           }}
         >
           <SheetHeader className="text-left space-y-1 p-0">
@@ -170,45 +170,45 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {isLoading ? (
             <div className="flex h-64 flex-col items-center justify-center gap-2.5">
-              <Loader2 className="h-6 w-6 animate-spin text-[#1C6440]" />
+              <Loader2 className="h-6 w-6 animate-spin text-[#4A1224]" />
               <span className="text-xs font-medium text-[#6B7280]">
                 Loading profile...
               </span>
             </div>
           ) : !landlord ? (
-            <div className="p-6 text-center text-xs text-[#6B7280] rounded-2xl border border-[#EBE5D8] bg-white">
+            <div className="p-6 text-center text-xs text-[#6B7280] rounded-2xl border border-[#EFE7DD] bg-white">
               Landlord details could not be loaded.
             </div>
           ) : (
             <div className="space-y-5">
               {/* User Profile Card */}
-              <div className="flex items-center gap-4 rounded-2xl border border-[#EBE5D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-                <Avatar className="h-14 w-14 border-2 border-[#DCEFE0]">
+              <div className="flex items-center gap-4 rounded-2xl border border-[#EFE7DD] bg-white p-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+                <Avatar className="h-14 w-14 border-2 border-[#F4E1E4]">
                   <AvatarImage
                     src={landlord.user?.imageUrl || ""}
                     alt={landlord.name}
                   />
-                  <AvatarFallback className="text-lg font-bold uppercase text-[#1C6440] bg-[#DCEFE0]">
+                  <AvatarFallback className="text-lg font-bold uppercase text-[#4A1224] bg-[#F4E1E4]">
                     {landlord.name?.charAt(0) || "L"}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-base text-[#141D18] truncate capitalize">
+                    <h3 className="font-bold text-base text-[#231419] truncate capitalize">
                       {landlord.name}
                     </h3>
                     {landlord.verificationStatus === "APPROVED" && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F4E1E4] text-[#4A1224] text-[11px] font-semibold">
                         <CheckCircle2 className="w-3 h-3" /> Approved
                       </span>
                     )}
                     {landlord.verificationStatus === "PENDING" && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FBE9C4] text-[#B87D14] text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F6EAD9] text-[#9A6E35] text-[11px] font-semibold">
                         <Clock className="w-3 h-3" /> Pending
                       </span>
                     )}
                     {landlord.verificationStatus === "REJECTED" && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F4DAD5] text-[#DF6153] text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F4E1E4] text-[#B84A58] text-[11px] font-semibold">
                         <XCircle className="w-3 h-3" /> Rejected
                       </span>
                     )}
@@ -224,50 +224,50 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
 
               {/* Contact & Verification Info */}
               <div className="grid gap-2.5 text-xs">
-                <div className="flex items-center justify-between p-3 rounded-xl border border-[#EBE5D8] bg-white">
+                <div className="flex items-center justify-between p-3 rounded-xl border border-[#EFE7DD] bg-white">
                   <span className="flex items-center gap-2 text-[#6B7280] font-medium">
-                    <span className="size-6 rounded-lg bg-[#DCEAF8] text-[#5E99D1] flex items-center justify-center">
+                    <span className="size-6 rounded-lg bg-[#F5E9DC] text-[#8C3246] flex items-center justify-center">
                       <Phone className="h-3.5 w-3.5" />
                     </span>
                     Phone Number
                   </span>
-                  <span className="font-semibold font-mono text-[#141D18]">
+                  <span className="font-semibold font-mono text-[#231419]">
                     {landlord.contactNumber || "N/A"}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-xl border border-[#EBE5D8] bg-white">
+                <div className="flex items-center justify-between p-3 rounded-xl border border-[#EFE7DD] bg-white">
                   <span className="flex items-center gap-2 text-[#6B7280] font-medium">
-                    <span className="size-6 rounded-lg bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center">
+                    <span className="size-6 rounded-lg bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center">
                       <ShieldCheck className="h-3.5 w-3.5" />
                     </span>
                     NID / Passport
                   </span>
-                  <span className="font-semibold font-mono text-[#141D18]">
+                  <span className="font-semibold font-mono text-[#231419]">
                     {landlord.nidOrPassportNumber || "N/A"}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-xl border border-[#EBE5D8] bg-white">
+                <div className="flex items-center justify-between p-3 rounded-xl border border-[#EFE7DD] bg-white">
                   <span className="flex items-center gap-2 text-[#6B7280] font-medium">
-                    <span className="size-6 rounded-lg bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center">
+                    <span className="size-6 rounded-lg bg-[#F4E1E4] text-[#B84A58] flex items-center justify-center">
                       <MapPin className="h-3.5 w-3.5" />
                     </span>
                     Address
                   </span>
-                  <span className="font-semibold text-[#141D18] text-right truncate max-w-[200px]">
+                  <span className="font-semibold text-[#231419] text-right truncate max-w-[200px]">
                     {landlord.address || "N/A"}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-xl border border-[#EBE5D8] bg-white">
+                <div className="flex items-center justify-between p-3 rounded-xl border border-[#EFE7DD] bg-white">
                   <span className="flex items-center gap-2 text-[#6B7280] font-medium">
-                    <span className="size-6 rounded-lg bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center">
+                    <span className="size-6 rounded-lg bg-[#F6EAD9] text-[#9A6E35] flex items-center justify-center">
                       <Calendar className="h-3.5 w-3.5" />
                     </span>
                     Registered
                   </span>
-                  <span className="font-semibold text-[#141D18]">
+                  <span className="font-semibold text-[#231419]">
                     {new Date(landlord.createdAt).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
@@ -280,7 +280,7 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
               {/* Rejection Alert if already rejected */}
               {landlord.verificationStatus === "REJECTED" &&
                 landlord.rejectionReason && (
-                  <div className="rounded-xl border border-[#DF6153]/30 bg-[#F4DAD5]/60 p-3.5 text-xs text-[#DF6153]">
+                  <div className="rounded-xl border border-[#B84A58]/30 bg-[#F4E1E4]/60 p-3.5 text-xs text-[#B84A58]">
                     <div className="flex items-center gap-1.5 font-bold">
                       <AlertCircle className="h-4 w-4" /> Rejection Reason:
                     </div>
@@ -291,13 +291,13 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
                 )}
 
               {/* Listed Properties Info */}
-              <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4">
-                <div className="flex items-center justify-between text-xs font-bold text-[#141D18] mb-3">
+              <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4">
+                <div className="flex items-center justify-between text-xs font-bold text-[#231419] mb-3">
                   <span className="flex items-center gap-1.5">
-                    <Home className="h-4 w-4 text-[#1C6440]" /> Managed
+                    <Home className="h-4 w-4 text-[#4A1224]" /> Managed
                     Properties
                   </span>
-                  <span className="rounded-full bg-[#DCEFE0] text-[#1C6440] px-2.5 py-0.5 text-[11px] font-bold">
+                  <span className="rounded-full bg-[#F4E1E4] text-[#4A1224] px-2.5 py-0.5 text-[11px] font-bold">
                     {landlord.properties?.length || 0}
                   </span>
                 </div>
@@ -307,12 +307,12 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
                     {landlord.properties.slice(0, 3).map((prop) => (
                       <div
                         key={prop.id}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] text-xs"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD] text-xs"
                       >
-                        <span className="font-semibold text-[#141D18] truncate max-w-[200px]">
+                        <span className="font-semibold text-[#231419] truncate max-w-[200px]">
                           {prop.title}
                         </span>
-                        <span className="font-bold text-[#1C6440] tabular-nums">
+                        <span className="font-bold text-[#4A1224] tabular-nums">
                           ৳{prop.rentPrice?.toLocaleString()}
                         </span>
                       </div>
@@ -324,7 +324,7 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
                     )}
                   </div>
                 ) : (
-                  <p className="text-xs text-[#6B7280] text-center py-3 bg-[#FAF7F0] rounded-xl border border-dashed border-[#EBE5D8]">
+                  <p className="text-xs text-[#6B7280] text-center py-3 bg-[#FBF6EE] rounded-xl border border-dashed border-[#EFE7DD]">
                     No properties registered yet.
                   </p>
                 )}
@@ -332,15 +332,15 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
 
               {/* Reject Reason Form */}
               {isRejecting && (
-                <div className="rounded-2xl border border-[#DF6153]/35 bg-[#F4DAD5]/40 p-4 space-y-3">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#DF6153]">
+                <div className="rounded-2xl border border-[#B84A58]/35 bg-[#F4E1E4]/40 p-4 space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#B84A58]">
                     <XCircle className="h-4 w-4" /> Provide Rejection Reason
                   </div>
                   <textarea
                     value={rejectionReason}
                     onChange={(e) => setRejectionReason(e.target.value)}
                     placeholder="Enter detailed reason for rejection (required)..."
-                    className="w-full rounded-xl border border-[#EBE5D8] bg-white p-3 text-xs text-[#141D18] focus:outline-none focus:border-[#DF6153] focus:ring-2 focus:ring-[#DF6153]/20 min-h-[80px]"
+                    className="w-full rounded-xl border border-[#EFE7DD] bg-white p-3 text-xs text-[#231419] focus:outline-none focus:border-[#B84A58] focus:ring-2 focus:ring-[#B84A58]/20 min-h-[80px]"
                   />
                   <div className="flex gap-2 justify-end">
                     <Button
@@ -361,7 +361,7 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
                       size="sm"
                       disabled={isActionPending || !rejectionReason.trim()}
                       onClick={handleReject}
-                      className="rounded-xl bg-[#DF6153] hover:bg-[#C94D40] text-white text-xs font-semibold cursor-pointer"
+                      className="rounded-xl bg-[#B84A58] hover:bg-[#9F3B48] text-white text-xs font-semibold cursor-pointer"
                     >
                       {isActionPending ? (
                         <>
@@ -380,13 +380,13 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
         </div>
 
         {/* Action Footer */}
-        <SheetFooter className="border-t border-[#EBE5D8] bg-white px-6 py-4 flex-row gap-2 sm:justify-between items-center shrink-0">
+        <SheetFooter className="border-t border-[#EFE7DD] bg-white px-6 py-4 flex-row gap-2 sm:justify-between items-center shrink-0">
           <SheetClose
             render={
               <Button
                 variant="outline"
                 size="sm"
-                className="rounded-xl border-[#EBE5D8] text-[#4B5563] hover:bg-[#FAF7F0] cursor-pointer"
+                className="rounded-xl border-[#EFE7DD] text-[#4B5563] hover:bg-[#FBF6EE] cursor-pointer"
               >
                 Close
               </Button>
@@ -400,7 +400,7 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="rounded-xl text-[#DF6153] border-[#DF6153]/30 bg-[#F4DAD5]/40 hover:bg-[#F4DAD5] hover:text-[#DF6153] cursor-pointer"
+                  className="rounded-xl text-[#B84A58] border-[#B84A58]/30 bg-[#F4E1E4]/40 hover:bg-[#F4E1E4] hover:text-[#B84A58] cursor-pointer"
                   disabled={isActionPending}
                   onClick={() => setIsRejecting(true)}
                 >
@@ -409,7 +409,7 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
                 </Button>
                 <Button
                   size="sm"
-                  className="rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white font-semibold cursor-pointer"
+                  className="rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white font-semibold cursor-pointer"
                   disabled={isActionPending}
                   onClick={handleApprove}
                 >
@@ -428,13 +428,13 @@ export function SingleLandloardSheet({ landlordId }: SingleLandlordSheetProps) {
             )}
 
           {landlord && landlord.verificationStatus === "APPROVED" && (
-            <span className="text-xs text-[#1C6440] font-semibold flex items-center gap-1">
+            <span className="text-xs text-[#4A1224] font-semibold flex items-center gap-1">
               <CheckCircle2 className="h-3.5 w-3.5" /> Already Approved
             </span>
           )}
 
           {landlord && landlord.verificationStatus === "REJECTED" && (
-            <span className="text-xs text-[#DF6153] font-semibold flex items-center gap-1">
+            <span className="text-xs text-[#B84A58] font-semibold flex items-center gap-1">
               <XCircle className="h-3.5 w-3.5" /> Application Rejected
             </span>
           )}

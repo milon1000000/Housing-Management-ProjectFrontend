@@ -178,28 +178,28 @@ export default function AllPayments() {
     switch (status) {
       case "PAID":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCEFE0] text-[#1C6440]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F4E1E4] text-[#4A1224]">
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
             Paid
           </span>
         );
       case "UNPAID":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FBE9C4] text-[#B87D14]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F6EAD9] text-[#9A6E35]">
             <Clock className="w-3.5 h-3.5 shrink-0" />
             Unpaid
           </span>
         );
       case "REFUNDED":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCEAF8] text-[#427AB1]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F5E9DC] text-[#7A283C]">
             <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             Refunded
           </span>
         );
       case "FAILED":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F4DAD5] text-[#DF6153]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F4E1E4] text-[#B84A58]">
             <XCircle className="w-3.5 h-3.5 shrink-0" />
             Failed
           </span>
@@ -214,19 +214,19 @@ export default function AllPayments() {
     switch (status) {
       case "APPROVED":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-[11px] font-semibold">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#F4E1E4] text-[#4A1224] text-[11px] font-semibold">
             Approved
           </span>
         );
       case "PENDING":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FBE9C4] text-[#B87D14] text-[11px] font-semibold">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#F6EAD9] text-[#9A6E35] text-[11px] font-semibold">
             Pending
           </span>
         );
       case "CANCELLED":
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FAF7F0] border border-[#EBE5D8] text-[#6B7280] text-[11px] font-medium">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FBF6EE] border border-[#EFE7DD] text-[#6B7280] text-[11px] font-medium">
             Cancelled
           </span>
         );
@@ -243,31 +243,31 @@ export default function AllPayments() {
     <div className="w-full space-y-6">
       {/* 1. Dashboard-Style Dark Forest Green Hero Banner */}
       <section
-        className="relative overflow-hidden rounded-2xl p-6 sm:p-7 text-white shadow-[0_8px_28px_rgba(28,100,64,0.18)]"
+        className="relative overflow-hidden rounded-2xl p-6 sm:p-7 text-white shadow-[0_8px_28px_rgba(74,18,36,0.18)]"
         style={{
           background:
-            "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+            "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
         }}
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
           style={{
-            background: "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+            background: "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
           }}
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-24 left-1/3 size-80 rounded-full opacity-15"
           style={{
-            background: "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+            background: "radial-gradient(circle, #C99E64 0%, transparent 72%)",
           }}
         />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-[#DCEFE0] text-xs font-medium border border-white/15">
-              <Receipt className="size-3.5 text-[#EBAF3E]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-[#F4E1E4] text-xs font-medium border border-white/15">
+              <Receipt className="size-3.5 text-[#C99E64]" />
               <span>Financial Audit Ledger</span>
             </div>
             <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-white leading-tight">
@@ -286,9 +286,9 @@ export default function AllPayments() {
                     setStatusFilter("UNPAID");
                     setPage(1);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#EBAF3E]/20 hover:bg-[#EBAF3E]/30 border border-[#EBAF3E]/40 px-3.5 py-1.5 text-xs md:text-sm font-medium text-[#FBE9C4] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#C99E64]/20 hover:bg-[#C99E64]/30 border border-[#C99E64]/40 px-3.5 py-1.5 text-xs md:text-sm font-medium text-[#F6EAD9] transition-colors cursor-pointer"
                 >
-                  <span className="size-1.5 rounded-full bg-[#EBAF3E]" />
+                  <span className="size-1.5 rounded-full bg-[#C99E64]" />
                   <span>{stats.unpaid} awaiting payment</span>
                 </button>
               )}
@@ -313,14 +313,14 @@ export default function AllPayments() {
               <p className="text-2xl font-bold text-white tabular-nums mt-0.5">
                 {isLoading ? "..." : `${collectionRate}%`}
               </p>
-              <p className="text-[11px] text-[#DCEFE0] mt-0.5">
+              <p className="text-[11px] text-[#F4E1E4] mt-0.5">
                 {stats.paid} paid on page
               </p>
             </div>
 
             <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-4 py-3.5 min-w-[155px] backdrop-blur-[2px]">
               <p className="text-xs text-white/75">Collected Revenue</p>
-              <p className="text-2xl font-bold text-[#FBE9C4] tabular-nums mt-0.5">
+              <p className="text-2xl font-bold text-[#F6EAD9] tabular-nums mt-0.5">
                 {isLoading ? "..." : `৳${stats.revenue.toLocaleString()}`}
               </p>
               <p className="text-[11px] text-white/75 mt-0.5">
@@ -333,77 +333,77 @@ export default function AllPayments() {
 
       {/* 2. 4-Tone Dashboard KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+            <span className="text-xs md:text-sm font-medium text-[#3B282E]">
               Total Transactions
             </span>
-            <div className="flex size-8 items-center justify-center rounded-lg bg-[#DCEAF8] text-[#5E99D1]">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F5E9DC] text-[#8C3246]">
               <Receipt className="size-4" />
             </div>
           </div>
-          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#141D18] tabular-nums leading-none">
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#231419] tabular-nums leading-none">
             {isLoading ? "..." : stats.total}
           </div>
-          <p className="mt-2.5 text-xs font-medium text-[#427AB1]">
+          <p className="mt-2.5 text-xs font-medium text-[#7A283C]">
             All payment records
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+            <span className="text-xs md:text-sm font-medium text-[#3B282E]">
               Collected Revenue
             </span>
-            <div className="flex size-8 items-center justify-center rounded-lg bg-[#DCEFE0] text-[#1C6440]">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F4E1E4] text-[#4A1224]">
               <Banknote className="size-4" />
             </div>
           </div>
-          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#1C6440] tabular-nums leading-none">
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#4A1224] tabular-nums leading-none">
             {isLoading ? "..." : `৳${stats.revenue.toLocaleString()}`}
           </div>
-          <p className="mt-2.5 text-xs font-medium text-[#1C6440]">
+          <p className="mt-2.5 text-xs font-medium text-[#4A1224]">
             Confirmed paid funds
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+            <span className="text-xs md:text-sm font-medium text-[#3B282E]">
               Successful Payments
             </span>
-            <div className="flex size-8 items-center justify-center rounded-lg bg-[#FBE9C4] text-[#EBAF3E]">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F6EAD9] text-[#C99E64]">
               <CheckCircle2 className="size-4" />
             </div>
           </div>
-          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#141D18] tabular-nums leading-none">
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#231419] tabular-nums leading-none">
             {isLoading ? "..." : stats.paid}
           </div>
-          <p className="mt-2.5 text-xs font-medium text-[#B87D14]">
+          <p className="mt-2.5 text-xs font-medium text-[#9A6E35]">
             Verified transactions
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+            <span className="text-xs md:text-sm font-medium text-[#3B282E]">
               Unpaid / Pending
             </span>
-            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F4DAD5] text-[#DF6153]">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F4E1E4] text-[#B84A58]">
               <Clock className="size-4" />
             </div>
           </div>
-          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#DF6153] tabular-nums leading-none">
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#B84A58] tabular-nums leading-none">
             {isLoading ? "..." : stats.unpaid}
           </div>
-          <p className="mt-2.5 text-xs font-medium text-[#DF6153]">
+          <p className="mt-2.5 text-xs font-medium text-[#B84A58]">
             Awaiting tenant payment
           </p>
         </div>
       </div>
 
       {/* 3. Control Toolbar: Search & Filters */}
-      <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
+      <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-4">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-lg">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280] pointer-events-none" />
@@ -412,14 +412,14 @@ export default function AllPayments() {
               placeholder="Search by Transaction ID, Payment ID, Tenant, Property, Gateway..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="pl-10 pr-9 h-10 rounded-xl text-sm bg-[#FAF7F0]/70 border-[#EBE5D8] text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+              className="pl-10 pr-9 h-10 rounded-xl text-sm bg-[#FBF6EE]/70 border-[#EFE7DD] text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#141D18] p-0.5 rounded-full cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#231419] p-0.5 rounded-full cursor-pointer"
               >
                 <XCircle className="w-4 h-4" />
               </button>
@@ -432,7 +432,7 @@ export default function AllPayments() {
                 variant="ghost"
                 size="sm"
                 onClick={handleResetFilters}
-                className="h-10 rounded-xl text-xs font-semibold text-[#DF6153] hover:bg-[#F4DAD5]/60 hover:text-[#DF6153] gap-1.5 px-3.5 cursor-pointer"
+                className="h-10 rounded-xl text-xs font-semibold text-[#B84A58] hover:bg-[#F4E1E4]/60 hover:text-[#B84A58] gap-1.5 px-3.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset Filters
@@ -441,7 +441,7 @@ export default function AllPayments() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#F0ECE3]">
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#F3ECE4]">
           <span className="text-xs font-semibold text-[#6B7280] mr-1 flex items-center gap-1.5">
             <SlidersHorizontal className="w-3.5 h-3.5" /> Payment Status:
           </span>
@@ -457,8 +457,8 @@ export default function AllPayments() {
                 className={cn(
                   "px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-all border cursor-pointer",
                   statusFilter === st
-                    ? "bg-[#1C6440] text-white border-[#1C6440] shadow-xs"
-                    : "bg-[#FAF7F0] text-[#4B5563] border-[#EBE5D8] hover:bg-[#DCEFE0]/50 hover:text-[#1C6440]",
+                    ? "bg-[#4A1224] text-white border-[#4A1224] shadow-xs"
+                    : "bg-[#FBF6EE] text-[#4B5563] border-[#EFE7DD] hover:bg-[#F4E1E4]/50 hover:text-[#4A1224]",
                 )}
               >
                 {st === "ALL" ? "All Payments" : st}
@@ -469,13 +469,13 @@ export default function AllPayments() {
       </div>
 
       {/* 4. Main Payments Table Card */}
-      <div className="rounded-2xl border border-[#EBE5D8] bg-white shadow-[0_2px_10px_rgba(28,100,64,0.03)] overflow-hidden">
+      <div className="rounded-2xl border border-[#EFE7DD] bg-white shadow-[0_2px_10px_rgba(74,18,36,0.03)] overflow-hidden">
         {isLoading && (
           <div className="p-6 space-y-3 animate-pulse">
             {[1, 2, 3, 4, 5].map((n) => (
               <div
                 key={n}
-                className="h-16 rounded-xl bg-[#FAF7F0] border border-[#F0ECE3]"
+                className="h-16 rounded-xl bg-[#FBF6EE] border border-[#F3ECE4]"
               />
             ))}
           </div>
@@ -483,10 +483,10 @@ export default function AllPayments() {
 
         {!isLoading && isError && (
           <div className="p-12 text-center space-y-4">
-            <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+            <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#B84A58] flex items-center justify-center mx-auto">
               <AlertCircle className="w-7 h-7" />
             </div>
-            <h3 className="text-base font-bold text-[#141D18]">
+            <h3 className="text-base font-bold text-[#231419]">
               Failed to Load Payments
             </h3>
             <p className="text-sm text-[#6B7280] max-w-sm mx-auto">
@@ -497,7 +497,7 @@ export default function AllPayments() {
               variant="outline"
               size="sm"
               onClick={() => refetch()}
-              className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 text-xs font-bold px-6 cursor-pointer"
+              className="rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 text-xs font-bold px-6 cursor-pointer"
             >
               Retry
             </Button>
@@ -506,10 +506,10 @@ export default function AllPayments() {
 
         {!isLoading && !isError && filteredPayments.length === 0 && (
           <div className="p-12 text-center space-y-4">
-            <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
+            <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center mx-auto">
               <Receipt className="w-7 h-7" />
             </div>
-            <h3 className="text-base font-bold text-[#141D18]">
+            <h3 className="text-base font-bold text-[#231419]">
               No Payments Found
             </h3>
             <p className="text-sm text-[#6B7280] max-w-sm mx-auto">
@@ -522,7 +522,7 @@ export default function AllPayments() {
                 variant="outline"
                 size="sm"
                 onClick={handleResetFilters}
-                className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 text-xs font-bold gap-2 px-5 cursor-pointer"
+                className="rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 text-xs font-bold gap-2 px-5 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 Clear Filters
@@ -534,7 +534,7 @@ export default function AllPayments() {
         {!isLoading && !isError && filteredPayments.length > 0 && (
           <div className="overflow-x-auto">
             <Table className="w-full">
-              <TableHeader className="bg-[#FAF7F0] border-b border-[#EBE5D8]">
+              <TableHeader className="bg-[#FBF6EE] border-b border-[#EFE7DD]">
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="min-w-[150px] font-bold text-xs uppercase tracking-wider text-[#6B7280] py-3.5 pl-5">
                     Transaction / ID
@@ -582,7 +582,7 @@ export default function AllPayments() {
                   return (
                     <TableRow
                       key={payment.id}
-                      className="hover:bg-[#FAF7F0]/70 transition-colors group border-b border-[#F0ECE3]"
+                      className="hover:bg-[#FBF6EE]/70 transition-colors group border-b border-[#F3ECE4]"
                     >
                       {/* 1. Transaction ID & Payment ID */}
                       <TableCell className="pl-5 py-4 align-middle">
@@ -593,12 +593,12 @@ export default function AllPayments() {
                               onClick={(e) =>
                                 handleCopy(trxId, "Transaction ID", e)
                               }
-                              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#141D18] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 px-2.5 py-1 rounded-lg border border-[#EBE5D8] transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#231419] bg-[#FBF6EE] hover:bg-[#F4E1E4]/60 px-2.5 py-1 rounded-lg border border-[#EFE7DD] transition-all cursor-pointer"
                               title="Click to copy Transaction ID"
                             >
                               <span>{trxId}</span>
                               {copiedText === trxId ? (
-                                <Check className="w-3 h-3 text-[#1C6440]" />
+                                <Check className="w-3 h-3 text-[#4A1224]" />
                               ) : (
                                 <Copy className="w-3 h-3 text-[#6B7280] opacity-70 group-hover:opacity-100" />
                               )}
@@ -609,12 +609,12 @@ export default function AllPayments() {
                               onClick={(e) =>
                                 handleCopy(payment.id, "Payment ID", e)
                               }
-                              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6B7280] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 px-2.5 py-1 rounded-lg border border-[#EBE5D8] transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6B7280] bg-[#FBF6EE] hover:bg-[#F4E1E4]/60 px-2.5 py-1 rounded-lg border border-[#EFE7DD] transition-all cursor-pointer"
                               title="Click to copy Payment ID"
                             >
                               <span>#{payment.id.slice(0, 8)}</span>
                               {copiedText === payment.id ? (
-                                <Check className="w-3 h-3 text-[#1C6440]" />
+                                <Check className="w-3 h-3 text-[#4A1224]" />
                               ) : (
                                 <Copy className="w-3 h-3 text-[#6B7280] opacity-70 group-hover:opacity-100" />
                               )}
@@ -629,18 +629,18 @@ export default function AllPayments() {
                       {/* 2. Tenant Details */}
                       <TableCell className="py-4 align-middle">
                         <div className="flex items-center gap-3">
-                          <Avatar className="w-10 h-10 rounded-full border border-[#EBE5D8] shrink-0">
-                            <AvatarFallback className="bg-[#DCEFE0] text-[#1C6440] font-bold text-sm">
+                          <Avatar className="w-10 h-10 rounded-full border border-[#EFE7DD] shrink-0">
+                            <AvatarFallback className="bg-[#F4E1E4] text-[#4A1224] font-bold text-sm">
                               {tenantInitial}
                             </AvatarFallback>
                           </Avatar>
                           <div className="space-y-0.5 min-w-0">
-                            <p className="text-sm font-bold text-[#141D18] truncate">
+                            <p className="text-sm font-bold text-[#231419] truncate">
                               {tenant?.name || "Anonymous Tenant"}
                             </p>
                             {tenant?.email && (
                               <p className="text-xs text-[#6B7280] flex items-center gap-1.5 truncate font-mono">
-                                <Mail className="w-3 h-3 shrink-0 text-[#1C6440]" />
+                                <Mail className="w-3 h-3 shrink-0 text-[#4A1224]" />
                                 <span className="truncate">{tenant.email}</span>
                               </p>
                             )}
@@ -651,7 +651,7 @@ export default function AllPayments() {
                       {/* 3. Property & Room */}
                       <TableCell className="py-4 align-middle">
                         <div className="flex items-center gap-3">
-                          <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-[#FAF7F0] border border-[#EBE5D8] shrink-0">
+                          <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-[#FBF6EE] border border-[#EFE7DD] shrink-0">
                             {propertyImage ? (
                               <Image
                                 src={propertyImage}
@@ -660,26 +660,26 @@ export default function AllPayments() {
                                 className="object-cover"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-[#1C6440]/50">
+                              <div className="w-full h-full flex items-center justify-center text-[#4A1224]/50">
                                 <Building2 className="w-5 h-5" />
                               </div>
                             )}
                           </div>
                           <div className="space-y-1 min-w-0 max-w-[200px]">
-                            <p className="text-sm font-bold text-[#141D18] truncate">
+                            <p className="text-sm font-bold text-[#231419] truncate">
                               {property?.title || "Property Not Assigned"}
                             </p>
                             <div className="flex flex-wrap items-center gap-1.5 text-xs">
                               {property?.city && (
                                 <span className="text-[#6B7280] flex items-center gap-1">
-                                  <MapPin className="w-3 h-3 text-[#DF6153] shrink-0" />
+                                  <MapPin className="w-3 h-3 text-[#B84A58] shrink-0" />
                                   <span className="truncate">
                                     {property.city}
                                   </span>
                                 </span>
                               )}
                               {room && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCEAF8] text-[#427AB1] text-[11px] font-semibold">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F5E9DC] text-[#7A283C] text-[11px] font-semibold">
                                   <DoorOpen className="w-3 h-3" />
                                   Unit {room.roomNumber}
                                 </span>
@@ -692,11 +692,11 @@ export default function AllPayments() {
                       {/* 4. Amount & Gateway */}
                       <TableCell className="py-4 align-middle">
                         <div className="space-y-1">
-                          <p className="text-sm font-bold text-[#1C6440] tabular-nums">
+                          <p className="text-sm font-bold text-[#4A1224] tabular-nums">
                             ৳{Number(payment.amount || 0).toLocaleString()}
                           </p>
                           <p className="text-xs text-[#6B7280] font-mono flex items-center gap-1">
-                            <CreditCard className="w-3 h-3 text-[#5E99D1]" />
+                            <CreditCard className="w-3 h-3 text-[#8C3246]" />
                             <span>{payment.gateway || "bKash"}</span>
                           </p>
                         </div>
@@ -726,7 +726,7 @@ export default function AllPayments() {
                             e.stopPropagation();
                             setSelectedPayment(payment);
                           }}
-                          className="h-8 px-3 rounded-xl text-xs font-semibold gap-1.5 border-[#EBE5D8] bg-[#FAF7F0] text-[#1C6440] hover:bg-[#1C6440] hover:text-white hover:border-[#1C6440] transition-colors cursor-pointer"
+                          className="h-8 px-3 rounded-xl text-xs font-semibold gap-1.5 border-[#EFE7DD] bg-[#FBF6EE] text-[#4A1224] hover:bg-[#4A1224] hover:text-white hover:border-[#4A1224] transition-colors cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Details</span>
@@ -742,13 +742,13 @@ export default function AllPayments() {
 
         {/* Pagination Toolbar */}
         {!isLoading && !isError && filteredPayments.length > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 border-t border-[#EBE5D8] bg-[#FAF7F0]/60 text-xs">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 border-t border-[#EFE7DD] bg-[#FBF6EE]/60 text-xs">
             <div className="text-[#6B7280] font-medium">
               Showing{" "}
-              <span className="font-bold text-[#141D18]">
+              <span className="font-bold text-[#231419]">
                 {filteredPayments.length}
               </span>{" "}
-              of <span className="font-bold text-[#141D18]">{totalCount}</span>{" "}
+              of <span className="font-bold text-[#231419]">{totalCount}</span>{" "}
               transactions
               {meta && (
                 <span className="ml-1.5">
@@ -763,12 +763,12 @@ export default function AllPayments() {
                 size="sm"
                 onClick={() => setPage((prev) => Math.max(1, prev - 1))}
                 disabled={page <= 1 || isFetching}
-                className="h-8 rounded-xl text-xs font-semibold gap-1 px-3 border-[#EBE5D8] bg-white text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+                className="h-8 rounded-xl text-xs font-semibold gap-1 px-3 border-[#EFE7DD] bg-white text-[#4A1224] hover:bg-[#F4E1E4]/60 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 Previous
               </Button>
-              <span className="text-xs font-mono font-bold px-3 py-1 rounded-lg bg-white border border-[#EBE5D8] text-[#141D18]">
+              <span className="text-xs font-mono font-bold px-3 py-1 rounded-lg bg-white border border-[#EFE7DD] text-[#231419]">
                 {page} / {totalPages}
               </span>
               <Button
@@ -778,7 +778,7 @@ export default function AllPayments() {
                   setPage((prev) => Math.min(totalPages, prev + 1))
                 }
                 disabled={page >= totalPages || isFetching}
-                className="h-8 rounded-xl text-xs font-semibold gap-1 px-3 border-[#EBE5D8] bg-white text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+                className="h-8 rounded-xl text-xs font-semibold gap-1 px-3 border-[#EFE7DD] bg-white text-[#4A1224] hover:bg-[#F4E1E4]/60 cursor-pointer"
               >
                 Next
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -793,7 +793,7 @@ export default function AllPayments() {
         open={Boolean(selectedPayment)}
         onOpenChange={(open) => !open && setSelectedPayment(null)}
       >
-        <DialogContent className="sm:max-w-3xl md:max-w-4xl w-[95vw] max-h-[90vh] overflow-y-auto p-0 rounded-2xl border border-[#EBE5D8] bg-[#FAF7F0]">
+        <DialogContent className="sm:max-w-3xl md:max-w-4xl w-[95vw] max-h-[90vh] overflow-y-auto p-0 rounded-2xl border border-[#EFE7DD] bg-[#FBF6EE]">
           {selectedPayment && (
             <div>
               {/* Dark Forest Green Modal Header */}
@@ -801,7 +801,7 @@ export default function AllPayments() {
                 className="p-6 text-white"
                 style={{
                   background:
-                    "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+                    "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
                 }}
               >
                 <DialogHeader>
@@ -814,12 +814,12 @@ export default function AllPayments() {
                           onClick={() =>
                             handleCopy(selectedPayment.id, "Payment ID")
                           }
-                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#FBE9C4] bg-white/12 hover:bg-white/20 px-2.5 py-1 rounded-lg border border-white/15 transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#F6EAD9] bg-white/12 hover:bg-white/20 px-2.5 py-1 rounded-lg border border-white/15 transition-all cursor-pointer"
                           title="Click to copy Payment ID"
                         >
                           <span>#{selectedPayment.id.slice(0, 8)}</span>
                           {copiedText === selectedPayment.id ? (
-                            <Check className="w-3.5 h-3.5 text-[#DCEFE0]" />
+                            <Check className="w-3.5 h-3.5 text-[#F4E1E4]" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -845,12 +845,12 @@ export default function AllPayments() {
 
               <div className="p-6 space-y-5">
                 {/* Financial Highlight Banner */}
-                <div className="p-5 rounded-2xl border border-[#EBE5D8] bg-white grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="p-5 rounded-2xl border border-[#EFE7DD] bg-white grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-1">
                     <p className="text-xs font-medium text-[#6B7280]">
                       Transaction Amount
                     </p>
-                    <p className="text-3xl font-bold text-[#1C6440] tabular-nums">
+                    <p className="text-3xl font-bold text-[#4A1224] tabular-nums">
                       ৳{Number(selectedPayment.amount || 0).toLocaleString()}
                     </p>
                   </div>
@@ -858,7 +858,7 @@ export default function AllPayments() {
                     <p className="text-xs font-medium text-[#6B7280]">
                       Payment Gateway
                     </p>
-                    <p className="text-base font-bold text-[#141D18]">
+                    <p className="text-base font-bold text-[#231419]">
                       {selectedPayment.gateway || "bKash Tokenized"}
                     </p>
                     <p className="text-xs text-[#6B7280]">Automated Checkout</p>
@@ -869,7 +869,7 @@ export default function AllPayments() {
                     </p>
                     {selectedPayment.transactionId ? (
                       <div className="flex items-center gap-1.5 pt-0.5">
-                        <code className="text-xs font-mono font-bold bg-[#FAF7F0] text-[#141D18] px-2.5 py-1 rounded-lg border border-[#EBE5D8] truncate">
+                        <code className="text-xs font-mono font-bold bg-[#FBF6EE] text-[#231419] px-2.5 py-1 rounded-lg border border-[#EFE7DD] truncate">
                           {selectedPayment.transactionId}
                         </code>
                         <button
@@ -880,7 +880,7 @@ export default function AllPayments() {
                               "Transaction ID",
                             )
                           }
-                          className="p-1.5 hover:bg-[#DCEFE0]/60 text-[#1C6440] rounded-lg cursor-pointer"
+                          className="p-1.5 hover:bg-[#F4E1E4]/60 text-[#4A1224] rounded-lg cursor-pointer"
                           title="Copy TrxID"
                         >
                           <Copy className="w-3.5 h-3.5" />
@@ -897,8 +897,8 @@ export default function AllPayments() {
                 {/* Detail Cards Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Tenant & Customer Card */}
-                  <div className="p-5 rounded-2xl border border-[#EBE5D8] bg-white space-y-4">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#1C6440] flex items-center gap-2">
+                  <div className="p-5 rounded-2xl border border-[#EFE7DD] bg-white space-y-4">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#4A1224] flex items-center gap-2">
                       <Users className="w-4 h-4" /> Tenant / Payer Information
                     </h4>
                     <div className="space-y-3 text-sm">
@@ -906,7 +906,7 @@ export default function AllPayments() {
                         <p className="text-[#6B7280] text-xs font-medium">
                           Customer Name
                         </p>
-                        <p className="font-bold text-[#141D18]">
+                        <p className="font-bold text-[#231419]">
                           {selectedPayment.booking?.tenant?.name ||
                             "Not provided"}
                         </p>
@@ -915,7 +915,7 @@ export default function AllPayments() {
                         <p className="text-[#6B7280] text-xs font-medium">
                           Email Address
                         </p>
-                        <p className="font-semibold text-[#141D18] font-mono text-xs sm:text-sm">
+                        <p className="font-semibold text-[#231419] font-mono text-xs sm:text-sm">
                           {selectedPayment.booking?.tenant?.email ||
                             "Not provided"}
                         </p>
@@ -925,7 +925,7 @@ export default function AllPayments() {
                           <p className="text-[#6B7280] text-xs font-medium">
                             bKash Account / MSISDN
                           </p>
-                          <p className="font-semibold text-[#141D18] font-mono">
+                          <p className="font-semibold text-[#231419] font-mono">
                             {selectedPayment.paymentGatewayData.customerMsisdn}
                           </p>
                         </div>
@@ -942,8 +942,8 @@ export default function AllPayments() {
                   </div>
 
                   {/* Associated Property & Booking Card */}
-                  <div className="p-5 rounded-2xl border border-[#EBE5D8] bg-white space-y-4">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#427AB1] flex items-center gap-2">
+                  <div className="p-5 rounded-2xl border border-[#EFE7DD] bg-white space-y-4">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#7A283C] flex items-center gap-2">
                       <Building2 className="w-4 h-4" /> Booking &amp; Property
                       Info
                     </h4>
@@ -952,13 +952,13 @@ export default function AllPayments() {
                         <p className="text-[#6B7280] text-xs font-medium">
                           Property
                         </p>
-                        <p className="font-bold text-[#141D18]">
+                        <p className="font-bold text-[#231419]">
                           {selectedPayment.booking?.property?.title ||
                             "Property Not Assigned"}
                         </p>
                         {selectedPayment.booking?.property?.city && (
                           <p className="text-xs text-[#6B7280] flex items-center gap-1 mt-0.5">
-                            <MapPin className="w-3 h-3 text-[#DF6153]" />
+                            <MapPin className="w-3 h-3 text-[#B84A58]" />
                             <span>
                               {selectedPayment.booking.property.address},{" "}
                               {selectedPayment.booking.property.city}
@@ -967,12 +967,12 @@ export default function AllPayments() {
                         )}
                       </div>
                       {selectedPayment.booking?.room && (
-                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#F0ECE3]">
+                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#F3ECE4]">
                           <div>
                             <p className="text-[#6B7280] text-xs font-medium">
                               Room Unit
                             </p>
-                            <p className="font-semibold text-[#141D18]">
+                            <p className="font-semibold text-[#231419]">
                               Unit {selectedPayment.booking.room.roomNumber}
                             </p>
                           </div>
@@ -980,19 +980,19 @@ export default function AllPayments() {
                             <p className="text-[#6B7280] text-xs font-medium">
                               Monthly Rent
                             </p>
-                            <p className="font-bold text-[#1C6440] tabular-nums">
+                            <p className="font-bold text-[#4A1224] tabular-nums">
                               ৳
                               {selectedPayment.booking.room.rentAmount?.toLocaleString()}
                             </p>
                           </div>
                         </div>
                       )}
-                      <div className="pt-2 border-t border-[#F0ECE3] flex items-center justify-between">
+                      <div className="pt-2 border-t border-[#F3ECE4] flex items-center justify-between">
                         <div>
                           <p className="text-[#6B7280] text-xs font-medium">
                             Booking ID
                           </p>
-                          <p className="font-mono text-xs text-[#141D18] font-semibold">
+                          <p className="font-mono text-xs text-[#231419] font-semibold">
                             #{selectedPayment.bookingId?.slice(0, 8)}
                           </p>
                         </div>
@@ -1007,35 +1007,35 @@ export default function AllPayments() {
 
                   {/* Gateway Details */}
                   {selectedPayment.paymentGatewayData && (
-                    <div className="p-5 rounded-2xl border border-[#EBE5D8] bg-white space-y-3 md:col-span-2">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#B87D14] flex items-center gap-2">
+                    <div className="p-5 rounded-2xl border border-[#EFE7DD] bg-white space-y-3 md:col-span-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#9A6E35] flex items-center gap-2">
                         <ShieldCheck className="w-4 h-4" /> Gateway Metadata
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                         {selectedPayment.paymentGatewayData.paymentID && (
-                          <div className="p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                          <div className="p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                             <p className="text-[#6B7280] text-[11px]">
                               Payment ID
                             </p>
-                            <p className="font-mono font-semibold truncate text-[#141D18] mt-0.5">
+                            <p className="font-mono font-semibold truncate text-[#231419] mt-0.5">
                               {selectedPayment.paymentGatewayData.paymentID}
                             </p>
                           </div>
                         )}
                         {selectedPayment.paymentGatewayData.trxID && (
-                          <div className="p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                          <div className="p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                             <p className="text-[#6B7280] text-[11px]">TrxID</p>
-                            <p className="font-mono font-semibold truncate text-[#141D18] mt-0.5">
+                            <p className="font-mono font-semibold truncate text-[#231419] mt-0.5">
                               {selectedPayment.paymentGatewayData.trxID}
                             </p>
                           </div>
                         )}
                         {selectedPayment.paymentGatewayData.statusMessage && (
-                          <div className="p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                          <div className="p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                             <p className="text-[#6B7280] text-[11px]">
                               Status Message
                             </p>
-                            <p className="font-semibold text-[#141D18] mt-0.5">
+                            <p className="font-semibold text-[#231419] mt-0.5">
                               {selectedPayment.paymentGatewayData.statusMessage}
                             </p>
                           </div>
@@ -1047,11 +1047,11 @@ export default function AllPayments() {
               </div>
 
               {/* Modal Footer */}
-              <DialogFooter className="flex flex-row justify-end items-center p-5 border-t border-[#EBE5D8] bg-white">
+              <DialogFooter className="flex flex-row justify-end items-center p-5 border-t border-[#EFE7DD] bg-white">
                 <Button
                   size="sm"
                   onClick={() => setSelectedPayment(null)}
-                  className="rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs font-semibold px-6 cursor-pointer"
+                  className="rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-xs font-semibold px-6 cursor-pointer"
                 >
                   Close
                 </Button>

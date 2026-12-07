@@ -127,22 +127,22 @@ export default function LandlordAnalytic() {
     {
       label: "Approved",
       value: stats.approvedBookings,
-      color: "#1C6440",
+      color: "#451122",
     },
     {
       label: "Pending",
       value: stats.pendingBookings,
-      color: "#EBAF3E",
+      color: "#C99E64",
     },
     {
       label: "Available Rooms",
       value: stats.availableRooms,
-      color: "#5E99D1",
+      color: "#8C3246",
     },
     {
       label: "Cancelled",
       value: stats.cancelledBookings + stats.rejectedBookings,
-      color: "#DF6153",
+      color: "#C6727E",
     },
   ];
 
@@ -155,12 +155,12 @@ export default function LandlordAnalytic() {
           {
             label: "Room Occupancy",
             percentage: occupancyRate,
-            ringColor: "#F4DAD5",
+            ringColor: "#C97A86",
           },
           {
             label: "Booking Approval",
             percentage: bookingApprovalRate,
-            ringColor: "#EBAF3E",
+            ringColor: "#C99E64",
           },
         ]}
         onRefresh={() => refetch()}

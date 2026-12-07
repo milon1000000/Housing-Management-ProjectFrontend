@@ -127,9 +127,9 @@ export default function HomePage() {
       icon: DoorOpen,
       href: "/all-rooms",
       badge: "Private",
-      badgeBg: "#DCEFE0",
-      badgeText: "#1C6440",
-      footerColor: "text-[#1C6440]",
+      badgeBg: "#F4E1E4",
+      badgeText: "#4A1224",
+      footerColor: "text-[#4A1224]",
     },
     {
       title: "Shared / Hostel Beds",
@@ -137,9 +137,9 @@ export default function HomePage() {
       icon: Users,
       href: "/all-rooms",
       badge: "Shared",
-      badgeBg: "#F4DAD5",
-      badgeText: "#DF6153",
-      footerColor: "text-[#DF6153]",
+      badgeBg: "#F4E1E4",
+      badgeText: "#B84A58",
+      footerColor: "text-[#B84A58]",
     },
     {
       title: "Full Family Apartments",
@@ -147,9 +147,9 @@ export default function HomePage() {
       icon: Building2,
       href: "/properties",
       badge: "Apartment",
-      badgeBg: "#DCEAF8",
-      badgeText: "#5E99D1",
-      footerColor: "text-[#427AB1]",
+      badgeBg: "#F5E9DC",
+      badgeText: "#8C3246",
+      footerColor: "text-[#7A283C]",
     },
     {
       title: "Studio & Sublet Units",
@@ -157,9 +157,9 @@ export default function HomePage() {
       icon: Home,
       href: "/all-rooms",
       badge: "Studio",
-      badgeBg: "#FBE9C4",
-      badgeText: "#EBAF3E",
-      footerColor: "text-[#B87D14]",
+      badgeBg: "#F6EAD9",
+      badgeText: "#C99E64",
+      footerColor: "text-[#9A6E35]",
     },
   ];
 
@@ -168,29 +168,29 @@ export default function HomePage() {
       title: "NID-Verified Landlords",
       desc: "Every property owner submits National ID credentials and ownership documentation before listing.",
       icon: ShieldCheck,
-      iconBg: "#DCEFE0",
-      iconColor: "#1C6440",
+      iconBg: "#F4E1E4",
+      iconColor: "#4A1224",
     },
     {
       title: "Seamless bKash Checkout",
       desc: "Pay your booking deposit or rent in seconds through Bangladesh's official bKash payment gateway.",
       icon: CreditCard,
-      iconBg: "#FBE9C4",
-      iconColor: "#EBAF3E",
+      iconBg: "#F6EAD9",
+      iconColor: "#C99E64",
     },
     {
       title: "Zero Broker Harassment",
       desc: "Connect directly with landlords without paying hefty commissions to unwanted middlemen or brokers.",
       icon: UserCheck,
-      iconBg: "#DCEAF8",
-      iconColor: "#5E99D1",
+      iconBg: "#F5E9DC",
+      iconColor: "#8C3246",
     },
     {
       title: "Instant Move-in Confirmation",
       desc: "Get digital booking confirmation, landlord phone numbers, and move-in coordination right after payment.",
       icon: CheckCircle2,
-      iconBg: "#F4DAD5",
-      iconColor: "#DF6153",
+      iconBg: "#F4E1E4",
+      iconColor: "#B84A58",
     },
   ];
 
@@ -200,36 +200,36 @@ export default function HomePage() {
       title: "Browse & Compare",
       desc: "Search verified rooms and apartments by location, monthly budget, amenities, and available seats.",
       icon: Search,
-      iconBg: "#DCEFE0",
-      iconColor: "#1C6440",
+      iconBg: "#F4E1E4",
+      iconColor: "#4A1224",
     },
     {
       step: "02",
       title: "Reserve via bKash",
       desc: "Confirm your room reservation online with protected bKash payments and get an official receipt.",
       icon: CreditCard,
-      iconBg: "#DCEAF8",
-      iconColor: "#5E99D1",
+      iconBg: "#F5E9DC",
+      iconColor: "#8C3246",
     },
     {
       step: "03",
       title: "Inspect & Move In",
       desc: "Coordinate directly with the verified landlord, collect your keys, and settle into your new room.",
       icon: DoorOpen,
-      iconBg: "#FBE9C4",
-      iconColor: "#EBAF3E",
+      iconBg: "#F6EAD9",
+      iconColor: "#C99E64",
     },
   ];
 
   return (
-    <div className="space-y-14 sm:space-y-20 pb-16 bg-[#FAF7F0]">
+    <div className="space-y-14 sm:space-y-20 pb-16 bg-[#FBF6EE]">
       {/* 1. Dashboard-Style Dark Green Hero Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         <div
-          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-[0_12px_36px_rgba(28,100,64,0.18)]"
+          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-[0_12px_36px_rgba(74,18,36,0.18)]"
           style={{
             background:
-              "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+              "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
           }}
         >
           <div
@@ -237,7 +237,7 @@ export default function HomePage() {
             className="pointer-events-none absolute -top-24 -right-16 size-80 rounded-full opacity-20"
             style={{
               background:
-                "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+                "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
             }}
           />
           <div
@@ -245,20 +245,20 @@ export default function HomePage() {
             className="pointer-events-none absolute -bottom-28 left-1/3 size-96 rounded-full opacity-15"
             style={{
               background:
-                "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+                "radial-gradient(circle, #C99E64 0%, transparent 72%)",
             }}
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 text-[#DCEFE0] text-xs md:text-sm font-medium border border-white/15">
-                <Sparkles className="size-4 text-[#EBAF3E]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 text-[#F4E1E4] text-xs md:text-sm font-medium border border-white/15">
+                <Sparkles className="size-4 text-[#C99E64]" />
                 <span>Rental Housing &amp; Room Reservation Platform</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.14]">
                 Find Your Ideal Room &amp;{" "}
-                <span className="text-[#FBE9C4]">Rental Home</span> Without the
+                <span className="text-[#F6EAD9]">Rental Home</span> Without the
                 Broker Hassle
               </h1>
 
@@ -271,7 +271,7 @@ export default function HomePage() {
               {/* Floating White Search Widget */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="mt-6 max-w-2xl p-2 rounded-2xl bg-white shadow-lg flex flex-col sm:flex-row items-center gap-2 border border-[#EBE5D8]"
+                className="mt-6 max-w-2xl p-2 rounded-2xl bg-white shadow-lg flex flex-col sm:flex-row items-center gap-2 border border-[#EFE7DD]"
               >
                 <div className="relative w-full flex-1">
                   <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#6B7280]" />
@@ -280,14 +280,14 @@ export default function HomePage() {
                     placeholder="Search by city, property name, or location..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-11 pl-10 pr-4 rounded-xl border-none shadow-none text-sm text-[#141D18] placeholder:text-[#6B7280] bg-transparent focus-visible:ring-0"
+                    className="h-11 pl-10 pr-4 rounded-xl border-none shadow-none text-sm text-[#231419] placeholder:text-[#6B7280] bg-transparent focus-visible:ring-0"
                   />
                 </div>
 
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full sm:w-auto h-11 px-6 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-sm font-semibold gap-2 cursor-pointer shrink-0"
+                  className="w-full sm:w-auto h-11 px-6 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-sm font-semibold gap-2 cursor-pointer shrink-0"
                 >
                   <Search className="size-4" />
                   <span>Search Rooms</span>
@@ -297,15 +297,15 @@ export default function HomePage() {
               {/* Highlights */}
               <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs md:text-sm text-white/85">
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Check className="size-4 text-[#DCEFE0]" />
+                  <Check className="size-4 text-[#F4E1E4]" />
                   Verified Landlords
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Check className="size-4 text-[#EBAF3E]" />
+                  <Check className="size-4 text-[#C99E64]" />
                   bKash Online Payment
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Check className="size-4 text-[#DCEAF8]" />
+                  <Check className="size-4 text-[#F5E9DC]" />
                   Zero Brokerage Commission
                 </span>
               </div>
@@ -316,14 +316,14 @@ export default function HomePage() {
               <HeroHighlightRing
                 label="Verified Listings"
                 sublabel="NID-screened landlords"
-                ringColor="#F4DAD5"
+                ringColor="#C97A86"
                 percent={100}
                 displayText="100%"
               />
               <HeroHighlightRing
                 label="Available Now"
                 sublabel="Ready-to-book rooms"
-                ringColor="#EBAF3E"
+                ringColor="#C99E64"
                 percent={
                   rooms.length > 0 ? Math.min(100, rooms.length * 16) : 85
                 }
@@ -338,11 +338,11 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
+            <div className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold uppercase tracking-wider text-[#4A1224]">
               <Building2 className="size-4" />
               <span>Rental Categories</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141D18]">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#231419]">
               Explore Living Spaces
             </h2>
           </div>
@@ -350,7 +350,7 @@ export default function HomePage() {
             href="/all-rooms"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "gap-1.5 font-semibold rounded-xl border-[#EBE5D8] bg-white hover:bg-[#DCEFE0]/50 text-[#1C6440] text-xs md:text-sm self-start sm:self-auto px-4 py-2 h-auto",
+              "gap-1.5 font-semibold rounded-xl border-[#EFE7DD] bg-white hover:bg-[#F4E1E4]/50 text-[#4A1224] text-xs md:text-sm self-start sm:self-auto px-4 py-2 h-auto",
             )}
           >
             <span>View All Categories</span>
@@ -365,7 +365,7 @@ export default function HomePage() {
               <Link
                 key={cat.title}
                 href={cat.href}
-                className="group rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_8px_22px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                className="group rounded-2xl border border-[#EFE7DD] bg-white p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)] hover:shadow-[0_8px_22px_rgba(74,18,36,0.08)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
               >
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between gap-2">
@@ -390,7 +390,7 @@ export default function HomePage() {
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-base text-[#141D18] group-hover:text-[#1C6440] transition-colors">
+                    <h3 className="font-bold text-base text-[#231419] group-hover:text-[#4A1224] transition-colors">
                       {cat.title}
                     </h3>
                     <p className="text-xs md:text-sm text-[#6B7280] mt-1 line-clamp-2">
@@ -401,7 +401,7 @@ export default function HomePage() {
 
                 <div
                   className={cn(
-                    "pt-4 mt-4 border-t border-[#F0ECE3] flex items-center justify-between text-xs md:text-sm font-semibold",
+                    "pt-4 mt-4 border-t border-[#F3ECE4] flex items-center justify-between text-xs md:text-sm font-semibold",
                     cat.footerColor,
                   )}
                 >
@@ -418,11 +418,11 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
+            <div className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold uppercase tracking-wider text-[#4A1224]">
               <DoorOpen className="size-4" />
               <span>Available Rooms</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141D18]">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#231419]">
               Current Room Listings
             </h2>
             <p className="text-xs md:text-sm text-[#6B7280] max-w-xl">
@@ -434,7 +434,7 @@ export default function HomePage() {
             href="/all-rooms"
             className={cn(
               buttonVariants({ size: "sm" }),
-              "gap-1.5 font-semibold rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs md:text-sm self-start sm:self-auto px-4 py-2 h-auto",
+              "gap-1.5 font-semibold rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-xs md:text-sm self-start sm:self-auto px-4 py-2 h-auto",
             )}
           >
             <span>All Rooms Catalog</span>
@@ -447,23 +447,23 @@ export default function HomePage() {
             {["sk-1", "sk-2", "sk-3"].map((skKey) => (
               <div
                 key={skKey}
-                className="rounded-2xl border border-[#EBE5D8] bg-white p-4 space-y-3 animate-pulse"
+                className="rounded-2xl border border-[#EFE7DD] bg-white p-4 space-y-3 animate-pulse"
               >
-                <div className="h-48 w-full bg-[#FAF7F0] rounded-xl" />
+                <div className="h-48 w-full bg-[#FBF6EE] rounded-xl" />
                 <div className="space-y-2">
-                  <div className="h-4 w-3/4 bg-[#EBE5D8] rounded" />
-                  <div className="h-3.5 w-1/2 bg-[#EBE5D8] rounded" />
+                  <div className="h-4 w-3/4 bg-[#EFE7DD] rounded" />
+                  <div className="h-3.5 w-1/2 bg-[#EFE7DD] rounded" />
                 </div>
-                <div className="h-10 w-full bg-[#DCEFE0]/60 rounded-xl" />
+                <div className="h-10 w-full bg-[#F4E1E4]/60 rounded-xl" />
               </div>
             ))}
           </div>
         ) : rooms.length === 0 ? (
-          <div className="rounded-2xl border border-[#EBE5D8] bg-white p-12 text-center space-y-3 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-            <div className="size-12 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
+          <div className="rounded-2xl border border-[#EFE7DD] bg-white p-12 text-center space-y-3 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+            <div className="size-12 rounded-2xl bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center mx-auto">
               <DoorOpen className="size-6" />
             </div>
-            <h3 className="text-base font-bold text-[#141D18]">
+            <h3 className="text-base font-bold text-[#231419]">
               No rooms currently published
             </h3>
             <p className="text-xs md:text-sm text-[#6B7280] max-w-sm mx-auto">
@@ -475,7 +475,7 @@ export default function HomePage() {
                 href="/properties"
                 className={cn(
                   buttonVariants({ size: "sm" }),
-                  "rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs md:text-sm px-4 py-2 h-auto",
+                  "rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-xs md:text-sm px-4 py-2 h-auto",
                 )}
               >
                 Browse Properties
@@ -484,7 +484,7 @@ export default function HomePage() {
                 href="/landloard-apply"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
-                  "rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/50 text-xs md:text-sm px-4 py-2 h-auto",
+                  "rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/50 text-xs md:text-sm px-4 py-2 h-auto",
                 )}
               >
                 Apply as Landlord
@@ -503,10 +503,10 @@ export default function HomePage() {
               return (
                 <div
                   key={room.id}
-                  className="group rounded-2xl border border-[#EBE5D8] bg-white overflow-hidden shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_10px_24px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                  className="group rounded-2xl border border-[#EFE7DD] bg-white overflow-hidden shadow-[0_2px_10px_rgba(74,18,36,0.03)] hover:shadow-[0_10px_24px_rgba(74,18,36,0.08)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
                 >
                   <div className="space-y-4">
-                    <div className="relative h-48 w-full bg-[#FAF7F0] overflow-hidden">
+                    <div className="relative h-48 w-full bg-[#FBF6EE] overflow-hidden">
                       {propertyImage ? (
                         <Image
                           src={propertyImage}
@@ -515,42 +515,42 @@ export default function HomePage() {
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
-                        <div className="size-full flex items-center justify-center text-[#1C6440]/40 bg-[#DCEFE0]/40">
+                        <div className="size-full flex items-center justify-center text-[#4A1224]/40 bg-[#F4E1E4]/40">
                           <DoorOpen className="size-12" />
                         </div>
                       )}
 
                       <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                        <span className="px-2.5 py-0.5 rounded-full text-xs md:text-sm font-semibold bg-[#DCEFE0] text-[#1C6440] shadow-xs">
+                        <span className="px-2.5 py-0.5 rounded-full text-xs md:text-sm font-semibold bg-[#F4E1E4] text-[#4A1224] shadow-xs">
                           Available
                         </span>
                         {property?.city && (
-                          <span className="px-2.5 py-0.5 rounded-full text-xs md:text-sm font-medium bg-[#1A241E]/75 text-white backdrop-blur-xs">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs md:text-sm font-medium bg-[#24141A]/75 text-white backdrop-blur-xs">
                             {property.city}
                           </span>
                         )}
                       </div>
 
-                      <div className="absolute bottom-3 left-3 bg-[#1A241E]/80 backdrop-blur-xs text-white text-xs md:text-sm px-2.5 py-1 rounded-lg font-semibold">
+                      <div className="absolute bottom-3 left-3 bg-[#24141A]/80 backdrop-blur-xs text-white text-xs md:text-sm px-2.5 py-1 rounded-lg font-semibold">
                         Room {room.roomNumber}
                       </div>
                     </div>
 
                     <div className="px-5 space-y-2">
-                      <h3 className="font-bold text-base text-[#141D18] line-clamp-1 group-hover:text-[#1C6440] transition-colors">
+                      <h3 className="font-bold text-base text-[#231419] line-clamp-1 group-hover:text-[#4A1224] transition-colors">
                         {property?.title || `Room ${room.roomNumber}`}
                       </h3>
 
                       {property?.address && (
                         <p className="text-xs md:text-sm text-[#6B7280] flex items-center gap-1.5 truncate">
-                          <MapPin className="size-3.5 shrink-0 text-[#DF6153]" />
+                          <MapPin className="size-3.5 shrink-0 text-[#B84A58]" />
                           <span className="truncate">{property.address}</span>
                         </p>
                       )}
 
                       <div className="pt-2 flex items-center justify-between text-xs md:text-sm">
                         <div className="flex items-center gap-1.5 text-[#6B7280]">
-                          <BedDouble className="size-4 text-[#5E99D1]" />
+                          <BedDouble className="size-4 text-[#8C3246]" />
                           <span>
                             {room.capacity
                               ? `${room.capacity} Person Capacity`
@@ -559,7 +559,7 @@ export default function HomePage() {
                         </div>
 
                         <div>
-                          <span className="text-base font-bold text-[#1C6440]">
+                          <span className="text-base font-bold text-[#4A1224]">
                             ৳ {room.rentAmount?.toLocaleString()}
                           </span>
                           <span className="text-xs md:text-sm text-[#6B7280]">
@@ -570,12 +570,12 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="p-5 pt-4 border-t border-[#F0ECE3] mt-4">
+                  <div className="p-5 pt-4 border-t border-[#F3ECE4] mt-4">
                     <Link
                       href={`/room/${room.id}`}
                       className={cn(
                         buttonVariants({ variant: "outline", size: "sm" }),
-                        "w-full rounded-xl font-semibold justify-center gap-1.5 border-[#EBE5D8] text-[#1C6440] group-hover:bg-[#1C6440] group-hover:text-white group-hover:border-[#1C6440] text-xs md:text-sm py-2.5 h-auto transition-colors cursor-pointer",
+                        "w-full rounded-xl font-semibold justify-center gap-1.5 border-[#EFE7DD] text-[#4A1224] group-hover:bg-[#4A1224] group-hover:text-white group-hover:border-[#4A1224] text-xs md:text-sm py-2.5 h-auto transition-colors cursor-pointer",
                       )}
                     >
                       <span>View &amp; Book Room</span>
@@ -592,10 +592,10 @@ export default function HomePage() {
       {/* 4. How It Works Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
+          <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#4A1224]">
             Simple 3-Step Process
           </span>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#141D18]">
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#231419]">
             How HousingManagement Works
           </h2>
           <p className="text-xs md:text-sm text-[#6B7280]">
@@ -609,7 +609,7 @@ export default function HomePage() {
             return (
               <div
                 key={st.step}
-                className="relative rounded-2xl border border-[#EBE5D8] bg-white p-7 space-y-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)]"
+                className="relative rounded-2xl border border-[#EFE7DD] bg-white p-7 space-y-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)]"
               >
                 <div className="flex items-center justify-between">
                   <div
@@ -621,12 +621,12 @@ export default function HomePage() {
                   >
                     <Icon className="size-6" />
                   </div>
-                  <span className="text-2xl font-bold text-[#EBE5D8]">
+                  <span className="text-2xl font-bold text-[#EFE7DD]">
                     {st.step}
                   </span>
                 </div>
 
-                <h3 className="font-bold text-lg text-[#141D18]">{st.title}</h3>
+                <h3 className="font-bold text-lg text-[#231419]">{st.title}</h3>
 
                 <p className="text-xs md:text-sm text-[#6B7280] leading-relaxed">
                   {st.desc}
@@ -640,10 +640,10 @@ export default function HomePage() {
       {/* 5. Why Choose Us */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
+          <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#4A1224]">
             Platform Benefits
           </span>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#141D18]">
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#231419]">
             Why Use HousingManagement
           </h2>
           <p className="text-xs md:text-sm text-[#6B7280]">
@@ -657,7 +657,7 @@ export default function HomePage() {
             return (
               <div
                 key={vp.title}
-                className="rounded-2xl border border-[#EBE5D8] bg-white p-6 space-y-3.5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]"
+                className="rounded-2xl border border-[#EFE7DD] bg-white p-6 space-y-3.5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]"
               >
                 <div
                   className="size-11 rounded-xl flex items-center justify-center"
@@ -668,7 +668,7 @@ export default function HomePage() {
                 >
                   <Icon className="size-5" />
                 </div>
-                <h3 className="font-bold text-base text-[#141D18]">
+                <h3 className="font-bold text-base text-[#231419]">
                   {vp.title}
                 </h3>
                 <p className="text-xs md:text-sm text-[#6B7280] leading-relaxed">
@@ -683,10 +683,10 @@ export default function HomePage() {
       {/* 6. Landlord Onboarding & Final CTA Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div
-          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-8 sm:p-12 text-white shadow-[0_8px_28px_rgba(28,100,64,0.18)]"
+          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-8 sm:p-12 text-white shadow-[0_8px_28px_rgba(74,18,36,0.18)]"
           style={{
             background:
-              "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+              "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
           }}
         >
           <div
@@ -694,14 +694,14 @@ export default function HomePage() {
             className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
             style={{
               background:
-                "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+                "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
             }}
           />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBAF3E]/20 text-[#FBE9C4] text-xs md:text-sm font-semibold border border-[#EBAF3E]/35">
-                <Building2 className="size-4 text-[#EBAF3E]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C99E64]/20 text-[#F6EAD9] text-xs md:text-sm font-semibold border border-[#C99E64]/35">
+                <Building2 className="size-4 text-[#C99E64]" />
                 <span>For Property Owners &amp; Landlords</span>
               </span>
 
@@ -718,7 +718,7 @@ export default function HomePage() {
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   href="/landloard-apply"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#EBAF3E] hover:bg-[#DF9E28] text-[#141D18] px-5 py-2.5 text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#C99E64] hover:bg-[#B78A4F] text-[#231419] px-5 py-2.5 text-sm font-bold transition-colors"
                 >
                   <ShieldCheck className="size-4" />
                   <span>Apply as a Verified Landlord</span>
@@ -743,7 +743,7 @@ export default function HomePage() {
               <div className="flex flex-col gap-2">
                 <Link
                   href="/all-rooms"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#1C6440] hover:bg-[#DCEFE0] px-4 py-2.5 text-sm font-bold transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#4A1224] hover:bg-[#F4E1E4] px-4 py-2.5 text-sm font-bold transition-colors"
                 >
                   <DoorOpen className="size-4" />
                   <span>Explore All Rooms</span>
@@ -752,7 +752,7 @@ export default function HomePage() {
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/18 border border-white/15 text-white px-4 py-2 text-xs md:text-sm font-medium transition-colors"
                 >
-                  <Mail className="size-4 text-[#FBE9C4]" />
+                  <Mail className="size-4 text-[#F6EAD9]" />
                   <span>Contact Support</span>
                 </Link>
               </div>

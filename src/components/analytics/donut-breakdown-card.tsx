@@ -87,9 +87,9 @@ export function DonutBreakdownCard({
   };
 
   return (
-    <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 sm:p-6 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col justify-between">
+    <div className="rounded-2xl border border-[#EFE7DD] bg-white p-5 sm:p-6 shadow-[0_2px_10px_rgba(74,18,36,0.03)] flex flex-col justify-between">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-bold text-[#141D18] tracking-tight">
+        <h2 className="text-base font-bold text-[#231419] tracking-tight">
           {title}
         </h2>
       </div>
@@ -149,7 +149,7 @@ export function DonutBreakdownCard({
               <span className="text-xs md:text-sm font-medium text-[#6B7280] leading-tight">
                 {activeSeg.label}
               </span>
-              <span className="text-lg font-bold text-[#141D18] tabular-nums leading-tight mt-0.5">
+              <span className="text-lg font-bold text-[#231419] tabular-nums leading-tight mt-0.5">
                 {activeSeg.percentage}%
               </span>
               <span className="text-xs md:text-sm font-medium text-[#6B7280] tabular-nums">
@@ -181,7 +181,7 @@ export function DonutBreakdownCard({
               className="size-2.5 rounded-full shrink-0"
               style={{ backgroundColor: seg.color }}
             />
-            <span className="text-[#2A332E]">{seg.label}</span>
+            <span className="text-[#3B282E]">{seg.label}</span>
           </button>
         ))}
       </div>

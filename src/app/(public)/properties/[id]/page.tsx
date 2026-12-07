@@ -1,4 +1,3 @@
-import React from "react";
 import SingleProperty from "@/components/landloard/singleProperty";
 
 interface PageProps {

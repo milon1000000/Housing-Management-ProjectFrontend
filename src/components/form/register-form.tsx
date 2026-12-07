@@ -105,22 +105,22 @@ export function RegisterForm() {
         className="relative overflow-hidden px-6 py-6 text-white text-center"
         style={{
           background:
-            "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+            "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
         }}
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-12 -right-12 size-40 rounded-full opacity-20"
           style={{
-            background: "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+            background: "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
           }}
         />
         <div className="relative z-10 flex flex-col items-center gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#FBE9C4] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#F6EAD9] hover:text-white transition-colors"
           >
-            <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#DCEFE0]">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#F4E1E4]">
               <Home className="size-4" />
             </span>
             <span>HousingManagement</span>
@@ -153,7 +153,7 @@ export function RegisterForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Full Name
                     </FieldLabel>
@@ -167,7 +167,7 @@ export function RegisterForm() {
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                       autoComplete="name"
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -186,7 +186,7 @@ export function RegisterForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Email
                     </FieldLabel>
@@ -200,7 +200,7 @@ export function RegisterForm() {
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                       autoComplete="email"
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -219,7 +219,7 @@ export function RegisterForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Phone Number
                     </FieldLabel>
@@ -233,7 +233,7 @@ export function RegisterForm() {
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                       autoComplete="tel"
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -252,7 +252,7 @@ export function RegisterForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Address
                     </FieldLabel>
@@ -266,7 +266,7 @@ export function RegisterForm() {
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                       autoComplete="street-address"
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -285,7 +285,7 @@ export function RegisterForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Password
                     </FieldLabel>
@@ -299,13 +299,13 @@ export function RegisterForm() {
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         aria-invalid={isInvalid}
-                        className="h-10 pr-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                        className="h-10 pr-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                         autoComplete="new-password"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#1C6440] focus:outline-none cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#4A1224] focus:outline-none cursor-pointer"
                         aria-label={
                           showPassword ? "Hide password" : "Show password"
                         }
@@ -329,7 +329,7 @@ export function RegisterForm() {
             <Button
               disabled={isRegistering}
               type="submit"
-              className="w-full h-11 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white font-semibold cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white font-semibold cursor-pointer"
             >
               {isRegistering ? (
                 <span className="flex items-center justify-center gap-2">
@@ -344,7 +344,7 @@ export function RegisterForm() {
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t border-[#EBE5D8]" />
+            <span className="w-full border-t border-[#EFE7DD]" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
             <span className="bg-white px-2.5 text-[#6B7280] font-medium">
@@ -359,7 +359,7 @@ export function RegisterForm() {
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#1C6440] underline-offset-4 hover:underline"
+            className="font-semibold text-[#4A1224] underline-offset-4 hover:underline"
           >
             Login
           </Link>

@@ -103,24 +103,24 @@ export function AnalyticsHeader({
 
   return (
     <section
-      className="relative overflow-hidden rounded-2xl p-6 sm:p-7 text-white shadow-[0_8px_28px_rgba(28,100,64,0.18)]"
+      className="relative overflow-hidden rounded-2xl p-6 sm:p-7 text-white shadow-[0_8px_28px_rgba(74,18,36,0.20)]"
       style={{
         background:
-          "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+          "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
       }}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
         style={{
-          background: "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+          background: "radial-gradient(circle, #C97A86 0%, transparent 70%)",
         }}
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-24 left-1/3 size-80 rounded-full opacity-15"
         style={{
-          background: "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+          background: "radial-gradient(circle, #C99E64 0%, transparent 72%)",
         }}
       />
 
@@ -148,9 +148,9 @@ export function AnalyticsHeader({
               {alertBadge && (
                 <Link
                   href={alertBadge.href}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#EBAF3E]/20 hover:bg-[#EBAF3E]/30 border border-[#EBAF3E]/40 px-3.5 py-1.5 text-xs md:text-sm font-medium text-[#FBE9C4] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#C99E64]/20 hover:bg-[#C99E64]/30 border border-[#C99E64]/40 px-3.5 py-1.5 text-xs md:text-sm font-medium text-[#F6EAD9] transition-colors"
                 >
-                  <span className="size-1.5 rounded-full bg-[#EBAF3E]" />
+                  <span className="size-1.5 rounded-full bg-[#C99E64]" />
                   <span>{alertBadge.label}</span>
                 </Link>
               )}

@@ -87,12 +87,12 @@ export default function PropertyByRoom() {
   // No property ID provided
   if (!propertyId) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full rounded-2xl border border-[#EBE5D8] bg-white p-10 text-center space-y-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-          <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#FBF6EE] flex items-center justify-center px-4 py-16">
+        <div className="max-w-md w-full rounded-2xl border border-[#EFE7DD] bg-white p-10 text-center space-y-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center mx-auto">
             <Building2 className="size-7" />
           </div>
-          <h2 className="text-xl font-bold text-[#141D18]">
+          <h2 className="text-xl font-bold text-[#231419]">
             No Property Selected
           </h2>
           <p className="text-xs md:text-sm text-[#6B7280]">
@@ -102,7 +102,7 @@ export default function PropertyByRoom() {
           <div className="pt-2">
             <Link
               href="/properties"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs md:text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-xs md:text-sm font-semibold transition-colors"
             >
               Browse All Properties
             </Link>
@@ -115,15 +115,15 @@ export default function PropertyByRoom() {
   // Skeleton loading state
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0]">
+      <div className="min-h-screen bg-[#FBF6EE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-pulse">
-          <div className="h-5 w-44 bg-[#EBE5D8] rounded-md" />
-          <div className="h-40 bg-[#1C6440]/15 rounded-2xl sm:rounded-3xl w-full" />
+          <div className="h-5 w-44 bg-[#EFE7DD] rounded-md" />
+          <div className="h-40 bg-[#4A1224]/15 rounded-2xl sm:rounded-3xl w-full" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="h-64 bg-white border border-[#EBE5D8] rounded-2xl"
+                className="h-64 bg-white border border-[#EFE7DD] rounded-2xl"
               />
             ))}
           </div>
@@ -135,12 +135,12 @@ export default function PropertyByRoom() {
   // Error state
   if (isError) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full rounded-2xl border border-[#EBE5D8] bg-white p-10 text-center space-y-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-          <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#FBF6EE] flex items-center justify-center px-4 py-16">
+        <div className="max-w-md w-full rounded-2xl border border-[#EFE7DD] bg-white p-10 text-center space-y-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#B84A58] flex items-center justify-center mx-auto">
             <AlertCircle className="size-7" />
           </div>
-          <h2 className="text-xl font-bold text-[#141D18]">
+          <h2 className="text-xl font-bold text-[#231419]">
             Failed to Load Rooms
           </h2>
           <p className="text-xs md:text-sm text-[#6B7280]">
@@ -152,13 +152,13 @@ export default function PropertyByRoom() {
               variant="outline"
               size="sm"
               onClick={() => refetch()}
-              className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+              className="rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 cursor-pointer"
             >
               Try Again
             </Button>
             <Link
               href={`/properties/${propertyId}`}
-              className="inline-flex items-center px-4 py-2 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs md:text-sm font-semibold transition-colors"
+              className="inline-flex items-center px-4 py-2 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-xs md:text-sm font-semibold transition-colors"
             >
               Back to Property Details
             </Link>
@@ -173,13 +173,13 @@ export default function PropertyByRoom() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#141D18] pb-16">
+    <div className="min-h-screen bg-[#FBF6EE] text-[#231419] pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
         {/* Top Back Navigation Breadcrumb */}
         <div className="flex items-center justify-between gap-4">
           <Link
             href={`/properties/${propertyId}`}
-            className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-[#1C6440] hover:text-[#165134] transition-colors group"
+            className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-[#4A1224] hover:text-[#3B0D1D] transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to Property Details</span>
@@ -187,7 +187,7 @@ export default function PropertyByRoom() {
 
           <Link
             href="/properties"
-            className="text-xs md:text-sm font-medium text-[#6B7280] hover:text-[#1C6440] transition-colors"
+            className="text-xs md:text-sm font-medium text-[#6B7280] hover:text-[#4A1224] transition-colors"
           >
             All Properties
           </Link>
@@ -196,10 +196,10 @@ export default function PropertyByRoom() {
         {/* Dashboard-Style Dark Forest Green Property Overview Banner */}
         {property && (
           <section
-            className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white shadow-[0_12px_36px_rgba(28,100,64,0.18)]"
+            className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white shadow-[0_12px_36px_rgba(74,18,36,0.18)]"
             style={{
               background:
-                "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+                "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
             }}
           >
             <div
@@ -207,7 +207,7 @@ export default function PropertyByRoom() {
               className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
               style={{
                 background:
-                  "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+                  "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
               }}
             />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -221,7 +221,7 @@ export default function PropertyByRoom() {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#DCEFE0]">
+                    <div className="w-full h-full flex items-center justify-center text-[#F4E1E4]">
                       <Building2 className="w-8 h-8" />
                     </div>
                   )}
@@ -229,8 +229,8 @@ export default function PropertyByRoom() {
 
                 <div className="min-w-0 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-[#FBE9C4] border border-white/15">
-                      <Building2 className="w-3 h-3 text-[#EBAF3E]" />
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-[#F6EAD9] border border-white/15">
+                      <Building2 className="w-3 h-3 text-[#C99E64]" />
                       {property.city}
                     </span>
 
@@ -238,8 +238,8 @@ export default function PropertyByRoom() {
                       className={cn(
                         "text-xs font-semibold px-2.5 py-0.5 rounded-full",
                         property.isAvailable
-                          ? "bg-[#DCEFE0] text-[#1C6440]"
-                          : "bg-[#F4DAD5] text-[#DF6153]",
+                          ? "bg-[#F4E1E4] text-[#4A1224]"
+                          : "bg-[#F4E1E4] text-[#B84A58]",
                       )}
                     >
                       {property.isAvailable ? "Property Available" : "Booked"}
@@ -254,7 +254,7 @@ export default function PropertyByRoom() {
                   </h1>
 
                   <div className="flex items-center gap-1.5 text-xs md:text-sm text-white/80">
-                    <MapPin className="w-4 h-4 text-[#EBAF3E] shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#C99E64] shrink-0" />
                     <span className="truncate">
                       {property.address}, {property.city}
                     </span>
@@ -266,7 +266,7 @@ export default function PropertyByRoom() {
               <div className="grid grid-cols-2 gap-3 shrink-0">
                 <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-4 py-3.5 backdrop-blur-[2px] min-w-[145px]">
                   <p className="text-xs text-white/75">Full Property Rent</p>
-                  <p className="text-xl sm:text-2xl font-bold text-[#FBE9C4] tabular-nums mt-0.5">
+                  <p className="text-xl sm:text-2xl font-bold text-[#F6EAD9] tabular-nums mt-0.5">
                     ৳{property.rentPrice?.toLocaleString()}
                   </p>
                   <p className="text-[11px] text-white/70">BDT / month</p>
@@ -277,7 +277,7 @@ export default function PropertyByRoom() {
                   <p className="text-xl sm:text-2xl font-bold text-white tabular-nums mt-0.5">
                     {parsedRooms.length || property.totalRooms}
                   </p>
-                  <p className="text-[11px] text-[#DCEFE0]">
+                  <p className="text-[11px] text-[#F4E1E4]">
                     {availableCount} Available now
                   </p>
                 </div>
@@ -289,11 +289,11 @@ export default function PropertyByRoom() {
         {/* Section Heading & Room Count */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
+            <span className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold uppercase tracking-wider text-[#4A1224]">
               <DoorOpen className="size-4" />
               <span>Unit Breakdown</span>
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141D18]">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#231419]">
               Available Property Rooms
             </h2>
             <p className="text-xs md:text-sm text-[#6B7280]">
@@ -302,7 +302,7 @@ export default function PropertyByRoom() {
             </p>
           </div>
 
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-xs font-semibold self-start sm:self-auto">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#F4E1E4] text-[#4A1224] text-xs font-semibold self-start sm:self-auto">
             {parsedRooms.length}{" "}
             {parsedRooms.length === 1 ? "Room Listed" : "Rooms Listed"}
           </span>
@@ -310,12 +310,12 @@ export default function PropertyByRoom() {
 
         {/* Rooms Card Grid */}
         {parsedRooms.length === 0 ? (
-          <div className="p-12 sm:p-16 rounded-2xl border border-[#EBE5D8] bg-white text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-            <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
+          <div className="p-12 sm:p-16 rounded-2xl border border-[#EFE7DD] bg-white text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+            <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center mx-auto">
               <DoorOpen className="size-7" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-[#141D18]">
+              <h3 className="text-base font-bold text-[#231419]">
                 No Individual Rooms Listed Yet
               </h3>
               <p className="text-xs md:text-sm text-[#6B7280] leading-relaxed">
@@ -326,7 +326,7 @@ export default function PropertyByRoom() {
             <div className="pt-2 flex justify-center">
               <Link
                 href={`/properties/${propertyId}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs md:text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-xs md:text-sm font-semibold transition-colors"
               >
                 Back to Property Details
               </Link>
@@ -345,7 +345,7 @@ export default function PropertyByRoom() {
               return (
                 <div
                   key={room.id || idx}
-                  className="group rounded-2xl border border-[#EBE5D8] bg-white p-6 shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_10px_24px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 hover:border-[#D6CFC0] transition-all duration-200 flex flex-col justify-between space-y-5"
+                  className="group rounded-2xl border border-[#EFE7DD] bg-white p-6 shadow-[0_2px_10px_rgba(74,18,36,0.03)] hover:shadow-[0_10px_24px_rgba(74,18,36,0.08)] hover:-translate-y-0.5 hover:border-[#DFD3C6] transition-all duration-200 flex flex-col justify-between space-y-5"
                 >
                   <div className="space-y-4">
                     {/* Top: Room Number & Status */}
@@ -353,13 +353,13 @@ export default function PropertyByRoom() {
                       <div className="flex items-center gap-3 min-w-0">
                         <Link
                           href={`/room/${room.id}`}
-                          className="size-10 rounded-xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+                          className="size-10 rounded-xl bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
                         >
                           <DoorOpen className="size-5" />
                         </Link>
                         <div className="min-w-0">
                           <Link href={`/room/${room.id}`}>
-                            <h3 className="font-bold text-base text-[#141D18] group-hover:text-[#1C6440] transition-colors line-clamp-1">
+                            <h3 className="font-bold text-base text-[#231419] group-hover:text-[#4A1224] transition-colors line-clamp-1">
                               Room {room.roomNumber || idx + 1}
                             </h3>
                           </Link>
@@ -376,8 +376,8 @@ export default function PropertyByRoom() {
                         className={cn(
                           "text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0",
                           isAvailable
-                            ? "bg-[#DCEFE0] text-[#1C6440]"
-                            : "bg-[#F4DAD5] text-[#DF6153]",
+                            ? "bg-[#F4E1E4] text-[#4A1224]"
+                            : "bg-[#F4E1E4] text-[#B84A58]",
                         )}
                       >
                         {isAvailable ? "Available" : "Booked"}
@@ -385,12 +385,12 @@ export default function PropertyByRoom() {
                     </div>
 
                     {/* Rent Price Box */}
-                    <div className="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] flex items-baseline justify-between">
+                    <div className="p-3.5 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD] flex items-baseline justify-between">
                       <span className="text-xs text-[#6B7280] font-medium">
                         Monthly Rent
                       </span>
                       <div className="text-right">
-                        <span className="text-xl font-bold text-[#1C6440] tabular-nums">
+                        <span className="text-xl font-bold text-[#4A1224] tabular-nums">
                           ৳
                           {room.rentAmount
                             ? room.rentAmount.toLocaleString()
@@ -402,25 +402,25 @@ export default function PropertyByRoom() {
 
                     {/* Room Specs */}
                     <div className="grid grid-cols-2 gap-2.5">
-                      <div className="p-3 rounded-xl border border-[#EBE5D8] bg-white flex items-center gap-2.5">
-                        <span className="size-8 rounded-lg bg-[#DCEAF8] text-[#5E99D1] flex items-center justify-center shrink-0">
+                      <div className="p-3 rounded-xl border border-[#EFE7DD] bg-white flex items-center gap-2.5">
+                        <span className="size-8 rounded-lg bg-[#F5E9DC] text-[#8C3246] flex items-center justify-center shrink-0">
                           <Users className="size-4" />
                         </span>
                         <div>
                           <p className="text-[11px] text-[#6B7280]">Capacity</p>
-                          <p className="text-xs font-bold text-[#141D18]">
+                          <p className="text-xs font-bold text-[#231419]">
                             {seats} {seats === 1 ? "Seat" : "Seats"}
                           </p>
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl border border-[#EBE5D8] bg-white flex items-center gap-2.5">
-                        <span className="size-8 rounded-lg bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center shrink-0">
+                      <div className="p-3 rounded-xl border border-[#EFE7DD] bg-white flex items-center gap-2.5">
+                        <span className="size-8 rounded-lg bg-[#F6EAD9] text-[#9A6E35] flex items-center justify-center shrink-0">
                           <BedDouble className="size-4" />
                         </span>
                         <div>
                           <p className="text-[11px] text-[#6B7280]">Type</p>
-                          <p className="text-xs font-bold text-[#141D18] truncate">
+                          <p className="text-xs font-bold text-[#231419] truncate">
                             {seats > 1 ? "Shared" : "Private"}
                           </p>
                         </div>
@@ -433,9 +433,9 @@ export default function PropertyByRoom() {
                         (feat) => (
                           <span
                             key={feat}
-                            className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-[#FAF7F0] border border-[#EBE5D8] text-[#4B5563] font-medium"
+                            className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-[#FBF6EE] border border-[#EFE7DD] text-[#4B5563] font-medium"
                           >
-                            <Check className="size-3 text-[#1C6440]" />
+                            <Check className="size-3 text-[#4A1224]" />
                             {feat}
                           </span>
                         ),
@@ -444,10 +444,10 @@ export default function PropertyByRoom() {
                   </div>
 
                   {/* Bottom Action Buttons */}
-                  <div className="pt-4 border-t border-[#F0ECE3] flex items-center gap-2.5">
+                  <div className="pt-4 border-t border-[#F3ECE4] flex items-center gap-2.5">
                     <Link
                       href={`/room/${room.id}`}
-                      className="flex-1 h-10 text-xs md:text-sm font-semibold rounded-xl gap-1.5 justify-center flex items-center bg-[#1C6440] hover:bg-[#165134] text-white transition-colors"
+                      className="flex-1 h-10 text-xs md:text-sm font-semibold rounded-xl gap-1.5 justify-center flex items-center bg-[#4A1224] hover:bg-[#3B0D1D] text-white transition-colors"
                     >
                       <span>View &amp; Book</span>
                       <ArrowRight className="w-4 h-4" />
@@ -457,7 +457,7 @@ export default function PropertyByRoom() {
                       variant="outline"
                       size="sm"
                       onClick={() => setSelectedRoom(room)}
-                      className="h-10 px-3.5 text-xs md:text-sm font-semibold rounded-xl gap-1.5 border-[#EBE5D8] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 text-[#1C6440] hover:text-[#1C6440] cursor-pointer"
+                      className="h-10 px-3.5 text-xs md:text-sm font-semibold rounded-xl gap-1.5 border-[#EFE7DD] bg-[#FBF6EE] hover:bg-[#F4E1E4]/60 text-[#4A1224] hover:text-[#4A1224] cursor-pointer"
                       title="Contact Landlord"
                     >
                       <Phone className="w-3.5 h-3.5" />
@@ -471,9 +471,9 @@ export default function PropertyByRoom() {
         )}
 
         {/* Bottom Overview Banner */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EBE5D8] shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EFE7DD] shadow-[0_2px_10px_rgba(74,18,36,0.03)] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-center sm:text-left">
-            <h3 className="text-sm sm:text-base font-bold text-[#141D18]">
+            <h3 className="text-sm sm:text-base font-bold text-[#231419]">
               Interested in the entire building or building amenities?
             </h3>
             <p className="text-xs md:text-sm text-[#6B7280] mt-0.5">
@@ -483,7 +483,7 @@ export default function PropertyByRoom() {
           </div>
           <Link
             href={`/properties/${propertyId}`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#EBE5D8] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 text-[#1C6440] px-4 py-2.5 text-xs md:text-sm font-semibold transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#EFE7DD] bg-[#FBF6EE] hover:bg-[#F4E1E4]/60 text-[#4A1224] px-4 py-2.5 text-xs md:text-sm font-semibold transition-colors shrink-0"
           >
             <span>View Full Property Overview</span>
             <ArrowRight className="w-4 h-4" />
@@ -497,16 +497,16 @@ export default function PropertyByRoom() {
           open={!!selectedRoom}
           onOpenChange={(open) => !open && setSelectedRoom(null)}
         >
-          <DialogContent className="w-full sm:max-w-md p-0 overflow-hidden rounded-2xl border border-[#EBE5D8] bg-white">
+          <DialogContent className="w-full sm:max-w-md p-0 overflow-hidden rounded-2xl border border-[#EFE7DD] bg-white">
             <div
               className="p-6 text-white space-y-1.5"
               style={{
                 background:
-                  "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+                  "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
               }}
             >
               <DialogHeader className="text-left space-y-1">
-                <div className="flex items-center gap-1.5 text-[#FBE9C4] font-semibold text-xs tracking-wider uppercase">
+                <div className="flex items-center gap-1.5 text-[#F6EAD9] font-semibold text-xs tracking-wider uppercase">
                   <DoorOpen className="h-4 w-4" />
                   Room Inquiry
                 </div>
@@ -522,13 +522,13 @@ export default function PropertyByRoom() {
 
             <div className="p-6 space-y-5">
               {/* Room Summary Card inside Modal */}
-              <div className="p-4 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] space-y-2.5">
+              <div className="p-4 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD] space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#141D18] flex items-center gap-1.5">
-                    <DoorOpen className="w-4 h-4 text-[#1C6440]" />
+                  <span className="text-xs font-bold text-[#231419] flex items-center gap-1.5">
+                    <DoorOpen className="w-4 h-4 text-[#4A1224]" />
                     Room {selectedRoom.roomNumber}
                   </span>
-                  <span className="text-sm font-bold text-[#1C6440] tabular-nums">
+                  <span className="text-sm font-bold text-[#4A1224] tabular-nums">
                     ৳
                     {selectedRoom.rentAmount
                       ? selectedRoom.rentAmount.toLocaleString()
@@ -537,17 +537,17 @@ export default function PropertyByRoom() {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-[#6B7280] border-t border-[#EBE5D8] pt-2">
+                <div className="flex items-center justify-between text-xs text-[#6B7280] border-t border-[#EFE7DD] pt-2">
                   <span>Available Seats:</span>
-                  <span className="font-semibold text-[#141D18]">
+                  <span className="font-semibold text-[#231419]">
                     {selectedRoom.availableSeats || selectedRoom.capacity || 1}{" "}
                     Persons
                   </span>
                 </div>
 
                 {property?.title && (
-                  <div className="text-xs text-[#6B7280] truncate border-t border-[#EBE5D8] pt-2">
-                    <span className="font-medium text-[#141D18]">
+                  <div className="text-xs text-[#6B7280] truncate border-t border-[#EFE7DD] pt-2">
+                    <span className="font-medium text-[#231419]">
                       Property:{" "}
                     </span>
                     <span>{property.title}</span>
@@ -562,19 +562,19 @@ export default function PropertyByRoom() {
                 </p>
 
                 <div className="flex items-center gap-3">
-                  <Avatar className="h-11 w-11 border border-[#EBE5D8]">
+                  <Avatar className="h-11 w-11 border border-[#EFE7DD]">
                     {landlordAvatar && <AvatarImage src={landlordAvatar} />}
-                    <AvatarFallback className="font-bold text-xs bg-[#DCEFE0] text-[#1C6440]">
+                    <AvatarFallback className="font-bold text-xs bg-[#F4E1E4] text-[#4A1224]">
                       {landlordName.slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1">
-                      <p className="text-sm font-bold text-[#141D18] truncate">
+                      <p className="text-sm font-bold text-[#231419] truncate">
                         {landlordName}
                       </p>
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#1C6440] shrink-0" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#4A1224] shrink-0" />
                     </div>
                     <p className="text-xs text-[#6B7280] truncate">
                       {landlord?.address ||
@@ -588,7 +588,7 @@ export default function PropertyByRoom() {
                   {landlord?.contactNumber ? (
                     <a
                       href={`tel:${landlord.contactNumber}`}
-                      className="w-full h-10 text-xs md:text-sm font-semibold rounded-xl gap-2 justify-center flex items-center bg-[#1C6440] hover:bg-[#165134] text-white transition-colors"
+                      className="w-full h-10 text-xs md:text-sm font-semibold rounded-xl gap-2 justify-center flex items-center bg-[#4A1224] hover:bg-[#3B0D1D] text-white transition-colors"
                     >
                       <Phone className="w-4 h-4" />
                       <span>Call Landlord ({landlord.contactNumber})</span>
@@ -610,7 +610,7 @@ export default function PropertyByRoom() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full h-10 text-xs md:text-sm font-semibold rounded-xl gap-2 justify-center flex items-center border border-[#EBE5D8] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 text-[#1C6440] transition-colors"
+                      className="w-full h-10 text-xs md:text-sm font-semibold rounded-xl gap-2 justify-center flex items-center border border-[#EFE7DD] bg-[#FBF6EE] hover:bg-[#F4E1E4]/60 text-[#4A1224] transition-colors"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Send Email Inquiry</span>

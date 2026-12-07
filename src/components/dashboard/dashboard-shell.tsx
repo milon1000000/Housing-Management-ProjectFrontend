@@ -18,21 +18,21 @@ export default function DashboardShell({
     <SidebarProvider
       style={
         {
-          "--sidebar": "#1C6440",
+          "--sidebar": "#3B0D1D",
           "--sidebar-foreground": "#FFFFFF",
-          "--sidebar-accent": "rgba(255, 255, 255, 0.14)",
+          "--sidebar-accent": "rgba(255, 255, 255, 0.13)",
           "--sidebar-accent-foreground": "#FFFFFF",
-          "--sidebar-border": "rgba(255, 255, 255, 0.1)",
+          "--sidebar-border": "rgba(255, 255, 255, 0.08)",
           "--sidebar-width": "15.25rem",
         } as React.CSSProperties
       }
     >
       <DashboardSidebar role={role} />
-      <SidebarInset className="bg-[#FAF7F0] min-h-svh text-[#16221B]">
-        <header className="flex md:hidden h-14 shrink-0 items-center justify-between border-b border-[#EBE5D8] bg-[#FAF7F0] px-4">
+      <SidebarInset className="bg-[#FBF6EE] min-h-svh text-[#231419]">
+        <header className="flex md:hidden h-14 shrink-0 items-center justify-between border-b border-[#EFE7DD] bg-[#FBF6EE] px-4">
           <div className="flex items-center gap-2.5">
-            <SidebarTrigger className="-ml-1 text-[#1C6440] hover:bg-[#DCEFE0]" />
-            <span className="font-semibold text-sm text-[#1C6440]">
+            <SidebarTrigger className="-ml-1 text-[#4A1224] hover:bg-[#F4E1E4]" />
+            <span className="font-semibold text-sm text-[#4A1224]">
               HousingManagement
             </span>
           </div>

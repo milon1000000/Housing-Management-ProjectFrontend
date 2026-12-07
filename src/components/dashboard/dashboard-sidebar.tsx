@@ -76,10 +76,10 @@ export function DashboardSidebar({ role }: { role: UserRole }) {
   };
 
   return (
-    <Sidebar className="border-r-0 bg-[#1C6440] text-white">
+    <Sidebar className="border-r-0 bg-[#3B0D1D] text-white">
       <SidebarHeader className="px-5 pt-6 pb-5">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex size-8 items-center justify-center rounded-xl bg-white/15 text-[#DCEFE0] transition-transform duration-200 group-hover:scale-105">
+          <div className="flex size-8 items-center justify-center rounded-xl bg-white/12 text-[#E9B8C0] transition-transform duration-200 group-hover:scale-105">
             <Home className="size-4.5" />
           </div>
           <span className="font-semibold text-base tracking-tight text-white">
@@ -101,7 +101,7 @@ export function DashboardSidebar({ role }: { role: UserRole }) {
                       <SidebarMenuButton
                         render={<Link href={item.url} />}
                         isActive={isActive}
-                        className="h-10 rounded-xl px-3.5 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white data-[active=true]:bg-white/15 data-[active=true]:text-white data-[active=true]:font-medium transition-all"
+                        className="h-10 rounded-xl px-3.5 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white data-[active=true]:bg-[#5B2034] data-[active=true]:text-white data-[active=true]:font-medium transition-all"
                       >
                         <Icon className="size-4 shrink-0 opacity-90" />
                         <span>{item.title}</span>
@@ -121,7 +121,7 @@ export function DashboardSidebar({ role }: { role: UserRole }) {
             <SidebarMenuButton
               render={<Link href="/profile" />}
               isActive={pathname === "/profile"}
-              className="h-10 rounded-xl px-3.5 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white data-[active=true]:bg-white/15 data-[active=true]:text-white transition-all"
+              className="h-10 rounded-xl px-3.5 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white data-[active=true]:bg-[#5B2034] data-[active=true]:text-white transition-all"
             >
               <Settings className="size-4 shrink-0 opacity-90" />
               <span>Profile & Settings</span>
@@ -131,7 +131,7 @@ export function DashboardSidebar({ role }: { role: UserRole }) {
             <SidebarMenuButton
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="h-10 rounded-xl px-3.5 text-sm font-medium text-white/70 hover:bg-[#DF6153]/20 hover:text-[#F4DAD5] transition-all cursor-pointer"
+              className="h-10 rounded-xl px-3.5 text-sm font-medium text-white/70 hover:bg-[#B84A58]/25 hover:text-[#F4E1E4] transition-all cursor-pointer"
             >
               <LogOut className="size-4 shrink-0 opacity-90" />
               <span>{isLoggingOut ? "Signing out..." : "Sign Out"}</span>

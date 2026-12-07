@@ -139,10 +139,10 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
     : 20;
 
   return (
-    <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 sm:p-6 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col justify-between">
+    <div className="rounded-2xl border border-[#EFE7DD] bg-white p-5 sm:p-6 shadow-[0_2px_10px_rgba(74,18,36,0.03)] flex flex-col justify-between">
       {/* Header */}
       <div className="flex items-center justify-between gap-3 mb-3">
-        <h2 className="text-base font-bold text-[#141D18] tracking-tight">
+        <h2 className="text-base font-bold text-[#231419] tracking-tight">
           {title}
         </h2>
 
@@ -150,9 +150,9 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4DEC9] bg-white hover:bg-[#FAF7F0] px-3 py-1.5 text-xs md:text-sm font-medium text-[#243029] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7DCD0] bg-white hover:bg-[#FBF6EE] px-3 py-1.5 text-xs md:text-sm font-medium text-[#3B282E] transition-colors cursor-pointer"
           >
-            <TrendingUp className="size-3.5 md:size-4 text-[#1C6440]" />
+            <TrendingUp className="size-3.5 md:size-4 text-[#4A1224]" />
             <span>{activeView?.label}</span>
             {views.length > 1 && (
               <ChevronDown className="size-3.5 md:size-4 text-[#6B7280]" />
@@ -160,7 +160,7 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
           </button>
 
           {menuOpen && views.length > 1 && (
-            <div className="absolute right-0 mt-1.5 w-44 rounded-xl border border-[#EBE5D8] bg-white py-1 shadow-lg z-20">
+            <div className="absolute right-0 mt-1.5 w-44 rounded-xl border border-[#EFE7DD] bg-white py-1 shadow-lg z-20">
               {views.map((view) => (
                 <button
                   key={view.key}
@@ -173,8 +173,8 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
                   className={cn(
                     "w-full text-left px-3 py-1.5 text-xs md:text-sm font-medium transition-colors cursor-pointer",
                     view.key === activeView.key
-                      ? "bg-[#DCEFE0]/70 text-[#1C6440] font-semibold"
-                      : "text-[#374151] hover:bg-[#FAF7F0]",
+                      ? "bg-[#F4E1E4]/80 text-[#4A1224] font-semibold"
+                      : "text-[#374151] hover:bg-[#FBF6EE]",
                   )}
                 >
                   {view.label}
@@ -195,13 +195,13 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
               top: `${Math.max(16, tooltipTopPct)}%`,
             }}
           >
-            <div className="rounded-lg bg-[#1A241E] text-white px-3 py-1.5 shadow-lg text-xs md:text-sm whitespace-nowrap border border-white/10">
+            <div className="rounded-lg bg-[#24141A] text-white px-3 py-1.5 shadow-lg text-xs md:text-sm whitespace-nowrap border border-white/10">
               <div className="font-semibold text-white/90 mb-0.5">
                 {activePoint.label}
               </div>
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-[#DCEFE0] ring-1 ring-[#1C6440]" />
+                  <span className="size-2 rounded-full bg-[#C97A86] ring-1 ring-[#8C3246]" />
                   <span className="text-white/75">
                     {activeView.primaryName}:
                   </span>
@@ -211,7 +211,7 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-[#EBAF3E]" />
+                  <span className="size-2 rounded-full bg-[#C99E64]" />
                   <span className="text-white/75">
                     {activeView.secondaryName}:
                   </span>
@@ -222,7 +222,7 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
                 </span>
               </div>
             </div>
-            <div className="mx-auto size-2 rotate-45 bg-[#1A241E] -mt-1" />
+            <div className="mx-auto size-2 rotate-45 bg-[#24141A] -mt-1" />
           </div>
         )}
 
@@ -240,8 +240,8 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
               x2="0"
               y2="1"
             >
-              <stop offset="0%" stopColor="#DCEFE0" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#DCEFE0" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="#D9B4BE" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#D9B4BE" stopOpacity="0.02" />
             </linearGradient>
             <linearGradient
               id={`${uid}-grad-secondary`}
@@ -250,8 +250,8 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
               x2="0"
               y2="1"
             >
-              <stop offset="0%" stopColor="#FBE9C4" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#FBE9C4" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="#EBD8BC" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#EBD8BC" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -283,8 +283,8 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
               width={28}
               height={chartH}
               rx={6}
-              fill="#F4DAD5"
-              fillOpacity={0.32}
+              fill="#EAD5DA"
+              fillOpacity={0.45}
             />
           )}
 
@@ -299,7 +299,7 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
             <path
               d={secondaryLine}
               fill="none"
-              stroke="#EBAF3E"
+              stroke="#C59B63"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -309,7 +309,7 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
             <path
               d={primaryLine}
               fill="none"
-              stroke="#1C6440"
+              stroke="#4B1225"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -321,7 +321,7 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
               cx={activeSecondary.x}
               cy={activeSecondary.y}
               r={4.5}
-              fill="#EBAF3E"
+              fill="#C59B63"
               stroke="#FFFFFF"
               strokeWidth={2}
             />
@@ -331,7 +331,7 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
               cx={activePrimary.x}
               cy={activePrimary.y}
               r={5.5}
-              fill="#1C6440"
+              fill="#4B1225"
               stroke="#FFFFFF"
               strokeWidth={2.5}
             />
@@ -349,7 +349,7 @@ export function TrendAreaChartCard({ title, views }: TrendAreaChartCardProps) {
                 className={cn(
                   "text-[11px] md:text-sm transition-colors pointer-events-none",
                   isFocused
-                    ? "fill-[#1C6440] font-semibold"
+                    ? "fill-[#4A1224] font-semibold"
                     : "fill-[#6B7280] font-medium",
                 )}
               >

@@ -62,22 +62,22 @@ export default function ForgotPasswordForm() {
         className="relative overflow-hidden px-6 py-6 text-white text-center"
         style={{
           background:
-            "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+            "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
         }}
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-12 -right-12 size-40 rounded-full opacity-20"
           style={{
-            background: "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+            background: "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
           }}
         />
         <div className="relative z-10 flex flex-col items-center gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#FBE9C4] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#F6EAD9] hover:text-white transition-colors"
           >
-            <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#DCEFE0]">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#F4E1E4]">
               <Home className="size-4" />
             </span>
             <span>HousingManagement</span>
@@ -112,7 +112,7 @@ export default function ForgotPasswordForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Email
                     </FieldLabel>
@@ -126,7 +126,7 @@ export default function ForgotPasswordForm() {
                       onChange={(e) => field.handleChange(e.target.value)}
                       autoComplete="email"
                       aria-invalid={isInvalid}
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -140,7 +140,7 @@ export default function ForgotPasswordForm() {
             <Button
               disabled={isPending}
               type="submit"
-              className="w-full h-11 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white font-semibold cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white font-semibold cursor-pointer"
             >
               {isPending ? (
                 <span className="flex items-center gap-2">
@@ -158,7 +158,7 @@ export default function ForgotPasswordForm() {
           Remember your password?{" "}
           <Link
             href="/login"
-            className="inline-flex items-center gap-1 font-semibold text-[#1C6440] underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-[#4A1224] underline-offset-4 hover:underline"
           >
             <ArrowLeft className="size-3.5" />
             <span>Back to login</span>

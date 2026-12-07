@@ -141,7 +141,7 @@ export default function BookingDialog({
             !isRoomAvailable ||
             (room.availableSeats !== undefined && room.availableSeats <= 0)
           }
-          className="w-full h-12 text-sm font-bold rounded-xl gap-2 shadow-xs bg-[#1C6440] hover:bg-[#165134] text-white cursor-pointer"
+          className="w-full h-12 text-sm font-bold rounded-xl gap-2 shadow-xs bg-[#4A1224] hover:bg-[#3B0D1D] text-white cursor-pointer"
         >
           <DoorOpen className="w-5 h-5" />
           <span>
@@ -151,13 +151,13 @@ export default function BookingDialog({
       )}
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-w-lg p-0 overflow-hidden rounded-2xl border border-[#EBE5D8] shadow-xl bg-white">
+        <DialogContent className="max-w-lg p-0 overflow-hidden rounded-2xl border border-[#EFE7DD] shadow-xl bg-white">
           {/* Dashboard-Style Dark Forest Green Header Banner */}
           <div
             className="p-6 text-white space-y-2"
             style={{
               background:
-                "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+                "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
             }}
           >
             <div className="flex items-center gap-2">
@@ -165,13 +165,13 @@ export default function BookingDialog({
                 className={cn(
                   "text-[11px] font-semibold px-2.5 py-0.5 rounded-full",
                   isRoomAvailable
-                    ? "bg-[#DCEFE0] text-[#1C6440]"
-                    : "bg-[#F4DAD5] text-[#DF6153]",
+                    ? "bg-[#F4E1E4] text-[#4A1224]"
+                    : "bg-[#F4E1E4] text-[#B84A58]",
                 )}
               >
                 {isRoomAvailable ? "Available for Booking" : "Booked"}
               </span>
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-[#FBE9C4] border border-white/15">
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-[#F6EAD9] border border-white/15">
                 Unit {room.roomNumber}
               </span>
             </div>
@@ -187,8 +187,8 @@ export default function BookingDialog({
 
           {/* Room Mini Summary & Form */}
           <div className="p-6 space-y-5">
-            <div className="flex items-center gap-4 p-4 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
-              <div className="relative h-16 w-20 rounded-xl overflow-hidden bg-[#DCEFE0]/40 shrink-0 border border-[#EBE5D8]">
+            <div className="flex items-center gap-4 p-4 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
+              <div className="relative h-16 w-20 rounded-xl overflow-hidden bg-[#F4E1E4]/40 shrink-0 border border-[#EFE7DD]">
                 {property?.imageUrl?.[0] ? (
                   <Image
                     src={property.imageUrl[0]}
@@ -197,27 +197,27 @@ export default function BookingDialog({
                     className="object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[#1C6440]/50">
+                  <div className="w-full h-full flex items-center justify-center text-[#4A1224]/50">
                     <DoorOpen className="w-7 h-7" />
                   </div>
                 )}
               </div>
 
               <div className="min-w-0 flex-1 space-y-1">
-                <p className="text-sm font-bold text-[#141D18] truncate">
+                <p className="text-sm font-bold text-[#231419] truncate">
                   {property?.title || `Room ${room.roomNumber}`}
                 </p>
                 <p className="text-xs text-[#6B7280] truncate">
                   {property?.address || "Location details"}
                 </p>
                 <div className="flex items-center gap-2 pt-0.5 text-xs">
-                  <span className="font-bold text-[#1C6440] tabular-nums">
+                  <span className="font-bold text-[#4A1224] tabular-nums">
                     ৳{room.rentAmount?.toLocaleString()}{" "}
                     <span className="font-normal text-[11px] text-[#6B7280]">
                       / seat / mo
                     </span>
                   </span>
-                  <span className="text-[#EBE5D8]">•</span>
+                  <span className="text-[#EFE7DD]">•</span>
                   <span className="text-[#6B7280] text-[11px]">
                     {maxSeats} {maxSeats === 1 ? "seat" : "seats"} vacant
                   </span>
@@ -234,9 +234,9 @@ export default function BookingDialog({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="startDate"
-                  className="text-xs font-semibold text-[#2A332E] flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[#3B282E] flex items-center gap-1.5"
                 >
-                  <Calendar className="w-3.5 h-3.5 text-[#1C6440]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#4A1224]" />
                   Move-in / Start Date
                 </Label>
                 <Input
@@ -246,7 +246,7 @@ export default function BookingDialog({
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
                   required
-                  className="rounded-xl h-10 text-xs sm:text-sm bg-[#FAF7F0]/70 border-[#EBE5D8] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                  className="rounded-xl h-10 text-xs sm:text-sm bg-[#FBF6EE]/70 border-[#EFE7DD] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                 />
                 <p className="text-[11px] text-[#6B7280]">
                   Select the starting date for your lease/occupancy.
@@ -258,9 +258,9 @@ export default function BookingDialog({
                 <div className="flex items-center justify-between">
                   <Label
                     htmlFor="seatCount"
-                    className="text-xs font-semibold text-[#2A332E] flex items-center gap-1.5"
+                    className="text-xs font-semibold text-[#3B282E] flex items-center gap-1.5"
                   >
-                    <Users className="w-3.5 h-3.5 text-[#5E99D1]" />
+                    <Users className="w-3.5 h-3.5 text-[#8C3246]" />
                     Number of Seats
                   </Label>
                   <span className="text-[11px] text-[#6B7280]">
@@ -281,7 +281,7 @@ export default function BookingDialog({
                         setSeatCount(Math.max(1, Math.min(val, maxSeats)));
                       }
                     }}
-                    className="rounded-xl h-10 text-xs sm:text-sm bg-[#FAF7F0]/70 border-[#EBE5D8] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20 w-28"
+                    className="rounded-xl h-10 text-xs sm:text-sm bg-[#FBF6EE]/70 border-[#EFE7DD] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20 w-28"
                     required
                   />
                   <span className="text-xs text-[#6B7280]">
@@ -291,29 +291,29 @@ export default function BookingDialog({
               </div>
 
               {/* Price Breakdown */}
-              <div className="p-4 rounded-xl bg-[#DCEFE0]/45 border border-[#1C6440]/15 space-y-2">
+              <div className="p-4 rounded-xl bg-[#F4E1E4]/45 border border-[#4A1224]/15 space-y-2">
                 <div className="flex items-center justify-between text-xs text-[#4B5563]">
                   <span>Monthly Rent per seat</span>
-                  <span className="font-semibold text-[#141D18] tabular-nums">
+                  <span className="font-semibold text-[#231419] tabular-nums">
                     ৳{room.rentAmount?.toLocaleString()}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-[#4B5563]">
                   <span>Seats to book</span>
-                  <span className="font-semibold text-[#141D18]">
+                  <span className="font-semibold text-[#231419]">
                     × {seatCount}
                   </span>
                 </div>
 
-                <div className="h-px bg-[#1C6440]/15 my-1" />
+                <div className="h-px bg-[#4A1224]/15 my-1" />
 
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#141D18] flex items-center gap-1.5">
-                    <Banknote className="w-4 h-4 text-[#1C6440]" />
+                  <span className="text-xs font-bold text-[#231419] flex items-center gap-1.5">
+                    <Banknote className="w-4 h-4 text-[#4A1224]" />
                     Total Monthly Rent
                   </span>
-                  <span className="text-lg font-bold text-[#1C6440] tabular-nums">
+                  <span className="text-lg font-bold text-[#4A1224] tabular-nums">
                     ৳{totalRent.toLocaleString()}{" "}
                     <span className="text-xs font-normal text-[#4B5563]">
                       BDT
@@ -324,8 +324,8 @@ export default function BookingDialog({
 
               {/* Auth notices */}
               {!isLoggedIn && (
-                <div className="p-3 rounded-xl bg-[#FBE9C4]/70 border border-[#EBAF3E]/40 text-xs text-[#8A5A0B] flex items-start gap-2">
-                  <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#B87D14]" />
+                <div className="p-3 rounded-xl bg-[#F6EAD9]/70 border border-[#C99E64]/40 text-xs text-[#8A5A0B] flex items-start gap-2">
+                  <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#9A6E35]" />
                   <p className="text-[11px] leading-relaxed">
                     You must be logged in as a Tenant to book. If you confirm,
                     you will be redirected to the login page.
@@ -334,8 +334,8 @@ export default function BookingDialog({
               )}
 
               {isLoggedIn && !isTenant && (
-                <div className="p-3 rounded-xl bg-[#F4DAD5]/70 border border-[#DF6153]/30 text-xs text-[#A3362B] flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#DF6153]" />
+                <div className="p-3 rounded-xl bg-[#F4E1E4]/70 border border-[#B84A58]/30 text-xs text-[#A3362B] flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B84A58]" />
                   <p className="text-[11px] leading-relaxed">
                     You are currently logged in as {currentUser?.role}. Only
                     tenants can book rental rooms.
@@ -346,13 +346,13 @@ export default function BookingDialog({
           </div>
 
           {/* Footer Actions */}
-          <div className="p-4 sm:p-5 bg-[#FAF7F0] border-t border-[#EBE5D8] flex items-center justify-end gap-3">
+          <div className="p-4 sm:p-5 bg-[#FBF6EE] border-t border-[#EFE7DD] flex items-center justify-end gap-3">
             <Button
               type="button"
               variant="outline"
               onClick={() => setIsOpen(false)}
               disabled={isPending}
-              className="rounded-xl text-xs h-10 px-4 border-[#EBE5D8] bg-white text-[#4B5563] hover:bg-[#FAF7F0] cursor-pointer"
+              className="rounded-xl text-xs h-10 px-4 border-[#EFE7DD] bg-white text-[#4B5563] hover:bg-[#FBF6EE] cursor-pointer"
             >
               Cancel
             </Button>
@@ -363,7 +363,7 @@ export default function BookingDialog({
               disabled={
                 isPending || !isRoomAvailable || (isLoggedIn && !isTenant)
               }
-              className="rounded-xl text-xs h-10 font-bold px-5 gap-2 bg-[#1C6440] hover:bg-[#165134] text-white cursor-pointer"
+              className="rounded-xl text-xs h-10 font-bold px-5 gap-2 bg-[#4A1224] hover:bg-[#3B0D1D] text-white cursor-pointer"
             >
               {isPending ? (
                 <>

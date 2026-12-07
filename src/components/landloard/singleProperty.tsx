@@ -103,17 +103,17 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
   // Loading Skeleton State
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0]">
+      <div className="min-h-screen bg-[#FBF6EE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-pulse">
-          <div className="h-5 w-40 bg-[#EBE5D8] rounded-md" />
-          <div className="h-36 bg-[#1C6440]/15 rounded-2xl sm:rounded-3xl" />
-          <div className="h-[360px] sm:h-[460px] bg-white border border-[#EBE5D8] rounded-2xl w-full" />
+          <div className="h-5 w-40 bg-[#EFE7DD] rounded-md" />
+          <div className="h-36 bg-[#4A1224]/15 rounded-2xl sm:rounded-3xl" />
+          <div className="h-[360px] sm:h-[460px] bg-white border border-[#EFE7DD] rounded-2xl w-full" />
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-6">
-              <div className="h-28 bg-white border border-[#EBE5D8] rounded-2xl" />
-              <div className="h-40 bg-white border border-[#EBE5D8] rounded-2xl" />
+              <div className="h-28 bg-white border border-[#EFE7DD] rounded-2xl" />
+              <div className="h-40 bg-white border border-[#EFE7DD] rounded-2xl" />
             </div>
-            <div className="h-80 bg-white border border-[#EBE5D8] rounded-2xl" />
+            <div className="h-80 bg-white border border-[#EFE7DD] rounded-2xl" />
           </div>
         </div>
       </div>
@@ -123,12 +123,12 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
   // Error / Not Found State
   if (isError || !property) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full rounded-2xl border border-[#EBE5D8] bg-white p-10 text-center space-y-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-          <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#FBF6EE] flex items-center justify-center px-4 py-16">
+        <div className="max-w-md w-full rounded-2xl border border-[#EFE7DD] bg-white p-10 text-center space-y-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#B84A58] flex items-center justify-center mx-auto">
             <AlertCircle className="size-7" />
           </div>
-          <h2 className="text-xl font-bold text-[#141D18]">
+          <h2 className="text-xl font-bold text-[#231419]">
             Property Not Found
           </h2>
           <p className="text-xs md:text-sm text-[#6B7280]">
@@ -140,13 +140,13 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
               variant="outline"
               size="sm"
               onClick={() => refetch()}
-              className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+              className="rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 cursor-pointer"
             >
               Try Again
             </Button>
             <Link
               href="/properties"
-              className="inline-flex items-center px-4 py-2 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs md:text-sm font-semibold transition-colors"
+              className="inline-flex items-center px-4 py-2 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-xs md:text-sm font-semibold transition-colors"
             >
               Back to All Properties
             </Link>
@@ -164,13 +164,13 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
   const currentImage = images[activeImageIndex] || images[0];
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#141D18] pb-16">
+    <div className="min-h-screen bg-[#FBF6EE] text-[#231419] pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
         {/* Navigation Breadcrumb & Share */}
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/properties"
-            className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-[#1C6440] hover:text-[#165134] transition-colors group"
+            className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-[#4A1224] hover:text-[#3B0D1D] transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to All Properties</span>
@@ -180,11 +180,11 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
             variant="outline"
             size="sm"
             onClick={handleShare}
-            className="h-9 px-3.5 text-xs font-semibold gap-1.5 rounded-xl border-[#EBE5D8] bg-white hover:bg-[#DCEFE0]/60 text-[#1C6440] cursor-pointer"
+            className="h-9 px-3.5 text-xs font-semibold gap-1.5 rounded-xl border-[#EFE7DD] bg-white hover:bg-[#F4E1E4]/60 text-[#4A1224] cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#1C6440]" />
+                <Check className="w-3.5 h-3.5 text-[#4A1224]" />
                 <span>Link Copied</span>
               </>
             ) : (
@@ -198,10 +198,10 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
 
         {/* Dashboard-Style Dark Forest Green Property Header Banner */}
         <section
-          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white shadow-[0_10px_30px_rgba(28,100,64,0.16)]"
+          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white shadow-[0_10px_30px_rgba(74,18,36,0.16)]"
           style={{
             background:
-              "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+              "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
           }}
         >
           <div
@@ -209,7 +209,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
             className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
             style={{
               background:
-                "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+                "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
             }}
           />
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
@@ -219,8 +219,8 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                   className={cn(
                     "text-xs font-semibold px-3 py-1 rounded-full",
                     property.isAvailable
-                      ? "bg-[#DCEFE0] text-[#1C6440]"
-                      : "bg-[#F4DAD5] text-[#DF6153]",
+                      ? "bg-[#F4E1E4] text-[#4A1224]"
+                      : "bg-[#F4E1E4] text-[#B84A58]",
                   )}
                 >
                   {property.isAvailable
@@ -228,14 +228,14 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                     : "Currently Booked"}
                 </span>
 
-                <span className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1 rounded-full bg-white/12 text-[#FBE9C4] border border-white/15">
-                  <Building2 className="w-3.5 h-3.5 text-[#EBAF3E]" />
+                <span className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1 rounded-full bg-white/12 text-[#F6EAD9] border border-white/15">
+                  <Building2 className="w-3.5 h-3.5 text-[#C99E64]" />
                   {property.city}
                 </span>
 
                 {property.createdAt && (
                   <span className="text-xs text-white/75 inline-flex items-center gap-1.5 ml-1">
-                    <Calendar className="w-3.5 h-3.5 text-[#DCEFE0]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#F4E1E4]" />
                     <span>
                       Listed{" "}
                       {new Date(property.createdAt).toLocaleDateString(
@@ -256,7 +256,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
               </h1>
 
               <div className="flex items-center gap-2 text-xs sm:text-sm text-white/80">
-                <MapPin className="w-4 h-4 text-[#EBAF3E] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#C99E64] shrink-0" />
                 <span>
                   {property.address}, {property.city}
                 </span>
@@ -266,7 +266,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-5 py-3.5 backdrop-blur-[2px]">
                 <p className="text-xs text-white/75">Full Property Rent</p>
-                <p className="text-2xl font-bold text-[#FBE9C4] tabular-nums">
+                <p className="text-2xl font-bold text-[#F6EAD9] tabular-nums">
                   ৳{property.rentPrice?.toLocaleString()}
                   <span className="text-xs font-normal text-white/75">
                     {" "}
@@ -276,7 +276,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
               </div>
               <Link
                 href={`/properties/rooms?propertyId=${property.id}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#EBAF3E] hover:bg-[#DF9E28] text-[#141D18] px-5 py-3.5 text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#C99E64] hover:bg-[#B78A4F] text-[#231419] px-5 py-3.5 text-sm font-bold transition-colors"
               >
                 <DoorOpen className="size-4" />
                 <span>Explore Rooms</span>
@@ -288,7 +288,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
 
         {/* Image Slider / Gallery Component */}
         <div className="space-y-3">
-          <div className="relative h-[340px] sm:h-[460px] lg:h-[520px] w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[#EBE5D8] bg-white shadow-[0_2px_10px_rgba(28,100,64,0.04)] group">
+          <div className="relative h-[340px] sm:h-[460px] lg:h-[520px] w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[#EFE7DD] bg-white shadow-[0_2px_10px_rgba(74,18,36,0.04)] group">
             {currentImage ? (
               <Image
                 src={currentImage}
@@ -298,7 +298,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                 className="object-cover transition-all duration-300"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-[#1C6440]/50 bg-[#DCEFE0]/30 gap-2">
+              <div className="w-full h-full flex flex-col items-center justify-center text-[#4A1224]/50 bg-[#F4E1E4]/30 gap-2">
                 <Building2 className="w-12 h-12" />
                 <p className="text-xs md:text-sm font-medium">
                   No photos uploaded for this property
@@ -306,11 +306,11 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
               </div>
             )}
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[#141D18]/45 via-transparent to-[#141D18]/25 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#231419]/45 via-transparent to-[#231419]/25 pointer-events-none" />
 
             {images.length > 0 && (
-              <div className="absolute top-4 left-4 bg-[#141D18]/75 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5 shadow-sm">
-                <ImageIcon className="w-3.5 h-3.5 text-[#FBE9C4]" />
+              <div className="absolute top-4 left-4 bg-[#231419]/75 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5 shadow-sm">
+                <ImageIcon className="w-3.5 h-3.5 text-[#F6EAD9]" />
                 <span>
                   {activeImageIndex + 1} / {images.length} Photos
                 </span>
@@ -321,7 +321,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
               <button
                 type="button"
                 onClick={() => setIsFullscreen(true)}
-                className="absolute top-4 right-4 p-2.5 rounded-full bg-[#141D18]/75 hover:bg-[#1C6440] text-white backdrop-blur-md transition-all shadow-sm cursor-pointer"
+                className="absolute top-4 right-4 p-2.5 rounded-full bg-[#231419]/75 hover:bg-[#4A1224] text-white backdrop-blur-md transition-all shadow-sm cursor-pointer"
                 title="View Fullscreen"
               >
                 <Maximize2 className="w-4 h-4" />
@@ -332,7 +332,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
               <button
                 type="button"
                 onClick={handlePrevImage}
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#141D18]/60 hover:bg-[#1C6440] text-white flex items-center justify-center backdrop-blur-md transition-all shadow-lg cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#231419]/60 hover:bg-[#4A1224] text-white flex items-center justify-center backdrop-blur-md transition-all shadow-lg cursor-pointer"
                 aria-label="Previous photo"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -343,7 +343,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
               <button
                 type="button"
                 onClick={handleNextImage}
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#141D18]/60 hover:bg-[#1C6440] text-white flex items-center justify-center backdrop-blur-md transition-all shadow-lg cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#231419]/60 hover:bg-[#4A1224] text-white flex items-center justify-center backdrop-blur-md transition-all shadow-lg cursor-pointer"
                 aria-label="Next photo"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -351,7 +351,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
             )}
 
             {images.length > 1 && (
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#141D18]/50 backdrop-blur-md px-3 py-1.5 rounded-full">
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#231419]/50 backdrop-blur-md px-3 py-1.5 rounded-full">
                 {images.map((url, idx) => (
                   <button
                     key={url}
@@ -359,7 +359,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                     onClick={() => setActiveImageIndex(idx)}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
                       activeImageIndex === idx
-                        ? "w-6 bg-[#EBAF3E]"
+                        ? "w-6 bg-[#C99E64]"
                         : "w-2 bg-white/55 hover:bg-white/90"
                     }`}
                     aria-label={`Go to photo ${idx + 1}`}
@@ -380,8 +380,8 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                   className={cn(
                     "relative h-16 sm:h-20 w-24 sm:w-28 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer",
                     activeImageIndex === idx
-                      ? "border-[#1C6440] ring-2 ring-[#1C6440]/25 opacity-100 shadow-sm"
-                      : "border-[#EBE5D8] opacity-65 hover:opacity-100",
+                      ? "border-[#4A1224] ring-2 ring-[#4A1224]/25 opacity-100 shadow-sm"
+                      : "border-[#EFE7DD] opacity-65 hover:opacity-100",
                   )}
                 >
                   <Image
@@ -402,56 +402,56 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
           <div className="lg:col-span-2 space-y-6">
             {/* 4-Tone Dashboard KPI Stat Row */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-2">
+              <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-[#6B7280]">
                     Monthly Rent
                   </span>
-                  <span className="size-7 rounded-lg bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center">
+                  <span className="size-7 rounded-lg bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center">
                     <Banknote className="size-3.5" />
                   </span>
                 </div>
-                <p className="text-xl font-bold text-[#1C6440] tabular-nums">
+                <p className="text-xl font-bold text-[#4A1224] tabular-nums">
                   ৳{property.rentPrice?.toLocaleString()}
                 </p>
                 <p className="text-[11px] text-[#6B7280]">BDT per month</p>
               </div>
 
-              <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-2">
+              <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-[#6B7280]">
                     Total Rooms
                   </span>
-                  <span className="size-7 rounded-lg bg-[#DCEAF8] text-[#5E99D1] flex items-center justify-center">
+                  <span className="size-7 rounded-lg bg-[#F5E9DC] text-[#8C3246] flex items-center justify-center">
                     <BedDouble className="size-3.5" />
                   </span>
                 </div>
-                <p className="text-xl font-bold text-[#141D18] tabular-nums">
+                <p className="text-xl font-bold text-[#231419] tabular-nums">
                   {property.totalRooms}
                 </p>
-                <p className="text-[11px] text-[#427AB1] font-medium">
+                <p className="text-[11px] text-[#7A283C] font-medium">
                   Bedrooms / Units
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-2">
+              <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-[#6B7280]">
                     City
                   </span>
-                  <span className="size-7 rounded-lg bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center">
+                  <span className="size-7 rounded-lg bg-[#F6EAD9] text-[#9A6E35] flex items-center justify-center">
                     <MapPin className="size-3.5" />
                   </span>
                 </div>
-                <p className="text-xl font-bold text-[#141D18] capitalize truncate">
+                <p className="text-xl font-bold text-[#231419] capitalize truncate">
                   {property.city}
                 </p>
-                <p className="text-[11px] text-[#B87D14] font-medium">
+                <p className="text-[11px] text-[#9A6E35] font-medium">
                   Location
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-2">
+              <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-[#6B7280]">
                     Status
@@ -460,8 +460,8 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                     className={cn(
                       "size-7 rounded-lg flex items-center justify-center",
                       property.isAvailable
-                        ? "bg-[#DCEFE0] text-[#1C6440]"
-                        : "bg-[#F4DAD5] text-[#DF6153]",
+                        ? "bg-[#F4E1E4] text-[#4A1224]"
+                        : "bg-[#F4E1E4] text-[#B84A58]",
                     )}
                   >
                     <CheckCircle2 className="size-3.5" />
@@ -470,7 +470,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                 <p
                   className={cn(
                     "text-xl font-bold",
-                    property.isAvailable ? "text-[#1C6440]" : "text-[#DF6153]",
+                    property.isAvailable ? "text-[#4A1224]" : "text-[#B84A58]",
                   )}
                 >
                   {property.isAvailable ? "Available" : "Booked"}
@@ -480,9 +480,9 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
             </div>
 
             {/* Description Section */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EBE5D8] shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
-              <h2 className="text-lg font-bold text-[#141D18] flex items-center gap-2.5">
-                <span className="size-8 rounded-lg bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center">
+            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EFE7DD] shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-4">
+              <h2 className="text-lg font-bold text-[#231419] flex items-center gap-2.5">
+                <span className="size-8 rounded-lg bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center">
                   <Building2 className="w-4 h-4" />
                 </span>
                 About This Property
@@ -494,15 +494,15 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
 
             {/* Amenities Section */}
             {property.amenities && property.amenities.length > 0 && (
-              <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EBE5D8] shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
+              <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EFE7DD] shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-bold text-[#141D18] flex items-center gap-2.5">
-                    <span className="size-8 rounded-lg bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center">
+                  <h2 className="text-lg font-bold text-[#231419] flex items-center gap-2.5">
+                    <span className="size-8 rounded-lg bg-[#F6EAD9] text-[#9A6E35] flex items-center justify-center">
                       <Sparkles className="w-4 h-4" />
                     </span>
                     Amenities &amp; Features
                   </h2>
-                  <span className="px-3 py-1 rounded-full bg-[#DCEFE0] text-[#1C6440] text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#F4E1E4] text-[#4A1224] text-xs font-semibold">
                     {property.amenities.length}{" "}
                     {property.amenities.length === 1 ? "Amenity" : "Amenities"}
                   </span>
@@ -512,9 +512,9 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                   {property.amenities.map((amenity) => (
                     <div
                       key={amenity}
-                      className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] text-xs sm:text-sm font-medium text-[#141D18]"
+                      className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD] text-xs sm:text-sm font-medium text-[#231419]"
                     >
-                      <div className="w-7 h-7 rounded-lg bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center shrink-0">
                         <CheckCircle2 className="w-4 h-4" />
                       </div>
                       <span className="truncate">{amenity}</span>
@@ -525,16 +525,16 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
             )}
 
             {/* Property Rooms Section Card */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EBE5D8] shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-5">
+            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EFE7DD] shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <h2 className="text-lg font-bold text-[#141D18] flex items-center gap-2.5">
-                    <span className="size-8 rounded-lg bg-[#DCEAF8] text-[#5E99D1] flex items-center justify-center">
+                  <h2 className="text-lg font-bold text-[#231419] flex items-center gap-2.5">
+                    <span className="size-8 rounded-lg bg-[#F5E9DC] text-[#8C3246] flex items-center justify-center">
                       <DoorOpen className="w-4 h-4" />
                     </span>
                     <span>Property Rooms</span>
                     {property.rooms && property.rooms.length > 0 && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#DCEAF8] text-[#427AB1] text-xs font-semibold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#F5E9DC] text-[#7A283C] text-xs font-semibold">
                         {property.rooms.length}{" "}
                         {property.rooms.length === 1 ? "Room" : "Rooms"}
                       </span>
@@ -548,7 +548,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
 
                 <Link
                   href={`/properties/rooms?propertyId=${property.id}`}
-                  className="inline-flex items-center justify-center gap-1.5 h-10 px-4 text-xs md:text-sm font-semibold rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white transition-colors shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-4 text-xs md:text-sm font-semibold rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white transition-colors shrink-0"
                 >
                   <DoorOpen className="w-4 h-4" />
                   <span>View All Rooms</span>
@@ -568,18 +568,18 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                             ? `/room/${room.id}`
                             : `/properties/rooms?propertyId=${property.id}`
                         }
-                        className="group p-4 rounded-xl border border-[#EBE5D8] bg-[#FAF7F0] hover:bg-white hover:border-[#1C6440]/40 hover:shadow-[0_6px_16px_rgba(28,100,64,0.06)] transition-all space-y-2"
+                        className="group p-4 rounded-xl border border-[#EFE7DD] bg-[#FBF6EE] hover:bg-white hover:border-[#4A1224]/40 hover:shadow-[0_6px_16px_rgba(74,18,36,0.06)] transition-all space-y-2"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-[#141D18] group-hover:text-[#1C6440] transition-colors">
+                          <span className="font-bold text-sm text-[#231419] group-hover:text-[#4A1224] transition-colors">
                             Room {room.roomNumber || idx + 1}
                           </span>
                           <span
                             className={cn(
                               "text-[11px] font-semibold px-2.5 py-0.5 rounded-full",
                               isBooked
-                                ? "bg-[#F4DAD5] text-[#DF6153]"
-                                : "bg-[#DCEFE0] text-[#1C6440]",
+                                ? "bg-[#F4E1E4] text-[#B84A58]"
+                                : "bg-[#F4E1E4] text-[#4A1224]",
                             )}
                           >
                             {room.status || "AVAILABLE"}
@@ -590,7 +590,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                           persons
                         </p>
                         {room.rentAmount && (
-                          <p className="text-sm font-bold text-[#1C6440] tabular-nums">
+                          <p className="text-sm font-bold text-[#4A1224] tabular-nums">
                             ৳{room.rentAmount.toLocaleString()}{" "}
                             <span className="font-normal text-xs text-[#6B7280]">
                               / mo
@@ -602,7 +602,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                   })}
                 </div>
               ) : (
-                <div className="p-5 rounded-xl bg-[#FAF7F0] border border-dashed border-[#EBE5D8] text-center">
+                <div className="p-5 rounded-xl bg-[#FBF6EE] border border-dashed border-[#EFE7DD] text-center">
                   <p className="text-xs md:text-sm text-[#6B7280]">
                     Click &ldquo;View All Rooms&rdquo; to check all individual
                     rooms and seat details for this property.
@@ -614,13 +614,13 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
 
           {/* Right Sidebar: Sticky Landlord & Summary Card */}
           <div className="space-y-6 lg:sticky lg:top-24">
-            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#EBE5D8] shadow-[0_2px_10px_rgba(28,100,64,0.04)] space-y-6">
+            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#EFE7DD] shadow-[0_2px_10px_rgba(74,18,36,0.04)] space-y-6">
               <div className="space-y-2.5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                   Rental Price
                 </p>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-bold tracking-tight text-[#1C6440] tabular-nums">
+                  <span className="text-3xl font-bold tracking-tight text-[#4A1224] tabular-nums">
                     ৳{property.rentPrice?.toLocaleString()}
                   </span>
                   <span className="text-xs text-[#6B7280]"> / month</span>
@@ -630,8 +630,8 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                     className={cn(
                       "inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full",
                       property.isAvailable
-                        ? "bg-[#DCEFE0] text-[#1C6440]"
-                        : "bg-[#F4DAD5] text-[#DF6153]",
+                        ? "bg-[#F4E1E4] text-[#4A1224]"
+                        : "bg-[#F4E1E4] text-[#B84A58]",
                     )}
                   >
                     {property.isAvailable
@@ -643,7 +643,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                 <div className="pt-3">
                   <Link
                     href={`/properties/rooms?propertyId=${property.id}`}
-                    className="w-full h-11 px-4 text-sm font-semibold rounded-xl gap-2 bg-[#1C6440] hover:bg-[#165134] text-white transition-colors flex items-center justify-center shadow-xs"
+                    className="w-full h-11 px-4 text-sm font-semibold rounded-xl gap-2 bg-[#4A1224] hover:bg-[#3B0D1D] text-white transition-colors flex items-center justify-center shadow-xs"
                   >
                     <DoorOpen className="w-4 h-4" />
                     <span>View Property Rooms</span>
@@ -652,7 +652,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                 </div>
               </div>
 
-              <div className="h-px bg-[#F0ECE3]" />
+              <div className="h-px bg-[#F3ECE4]" />
 
               {/* Landlord Contact Info */}
               <div className="space-y-4">
@@ -661,24 +661,24 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                 </p>
 
                 <div className="flex items-center gap-3.5">
-                  <Avatar className="h-12 w-12 border border-[#EBE5D8] shrink-0">
+                  <Avatar className="h-12 w-12 border border-[#EFE7DD] shrink-0">
                     {landlordAvatar && <AvatarImage src={landlordAvatar} />}
-                    <AvatarFallback className="font-bold text-sm bg-[#DCEFE0] text-[#1C6440]">
+                    <AvatarFallback className="font-bold text-sm bg-[#F4E1E4] text-[#4A1224]">
                       {landlordName.slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-bold text-[#141D18] truncate">
+                      <p className="text-sm font-bold text-[#231419] truncate">
                         {landlordName}
                       </p>
-                      <ShieldCheck className="w-4 h-4 text-[#1C6440] shrink-0" />
+                      <ShieldCheck className="w-4 h-4 text-[#4A1224] shrink-0" />
                     </div>
                     <p className="text-xs text-[#6B7280] truncate">
                       {landlord?.address || "Verified Landlord"}
                     </p>
-                    <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440]">
+                    <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F4E1E4] text-[#4A1224]">
                       Verified Owner
                     </span>
                   </div>
@@ -689,7 +689,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                   {landlord?.contactNumber && (
                     <a
                       href={`tel:${landlord.contactNumber}`}
-                      className="w-full h-10 px-4 text-xs md:text-sm font-semibold rounded-xl gap-2 bg-[#DCEFE0] hover:bg-[#CBE6D1] text-[#1C6440] transition-colors flex items-center justify-center"
+                      className="w-full h-10 px-4 text-xs md:text-sm font-semibold rounded-xl gap-2 bg-[#F4E1E4] hover:bg-[#EAD1D6] text-[#4A1224] transition-colors flex items-center justify-center"
                     >
                       <Phone className="w-4 h-4" />
                       <span>Call ({landlord.contactNumber})</span>
@@ -703,7 +703,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                       )}&su=${encodeURIComponent(`Inquiry for ${property.title}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full h-10 px-4 text-xs md:text-sm font-semibold rounded-xl gap-2 border border-[#EBE5D8] bg-[#FAF7F0] hover:bg-[#DCEFE0]/50 text-[#1C6440] transition-colors flex items-center justify-center"
+                      className="w-full h-10 px-4 text-xs md:text-sm font-semibold rounded-xl gap-2 border border-[#EFE7DD] bg-[#FBF6EE] hover:bg-[#F4E1E4]/50 text-[#4A1224] transition-colors flex items-center justify-center"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Send Email Inquiry</span>
@@ -713,7 +713,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                   {landlord?.id && (
                     <Link
                       href={`/landloard/${landlord.id}`}
-                      className="w-full h-9 px-4 text-xs font-semibold rounded-xl text-[#6B7280] hover:text-[#1C6440] hover:bg-[#FAF7F0] transition-colors flex items-center justify-center gap-1"
+                      className="w-full h-9 px-4 text-xs font-semibold rounded-xl text-[#6B7280] hover:text-[#4A1224] hover:bg-[#FBF6EE] transition-colors flex items-center justify-center gap-1"
                     >
                       <span>View Landlord Profile</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -723,8 +723,8 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
               </div>
 
               {/* Trust & Safety Assurance */}
-              <div className="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] text-xs text-[#4B5563] flex items-start gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#1C6440] shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD] text-xs text-[#4B5563] flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#4A1224] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   Verified property listing. Connect directly with the landlord
                   with zero hidden middleman commissions.
@@ -738,10 +738,10 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
       {/* Fullscreen Lightbox Image Modal */}
       {isFullscreen && (
         <Dialog open={isFullscreen} onOpenChange={setIsFullscreen}>
-          <DialogContent className="max-w-5xl p-4 bg-[#141D18]/95 text-white border border-white/10 sm:rounded-3xl">
+          <DialogContent className="max-w-5xl p-4 bg-[#231419]/95 text-white border border-white/10 sm:rounded-3xl">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <DialogTitle className="text-sm font-bold text-white flex items-center gap-2">
-                <ImageIcon className="w-4 h-4 text-[#EBAF3E]" />
+                <ImageIcon className="w-4 h-4 text-[#C99E64]" />
                 <span>
                   {property.title} - Photo {activeImageIndex + 1} of{" "}
                   {images.length}
@@ -765,7 +765,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                     type="button"
                     onClick={handlePrevImage}
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-[#1C6440] text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-[#4A1224] text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
                   >
                     <ChevronLeft className="w-7 h-7" />
                   </button>
@@ -773,7 +773,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                     type="button"
                     onClick={handleNextImage}
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-[#1C6440] text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-[#4A1224] text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
                   >
                     <ChevronRight className="w-7 h-7" />
                   </button>
@@ -791,7 +791,7 @@ export default function SingleProperty({ id: propId }: SinglePropertyProps) {
                     className={cn(
                       "relative h-14 w-20 rounded-lg overflow-hidden border-2 shrink-0 transition-all cursor-pointer",
                       activeImageIndex === idx
-                        ? "border-[#EBAF3E] ring-2 ring-[#EBAF3E]/40 opacity-100"
+                        ? "border-[#C99E64] ring-2 ring-[#C99E64]/40 opacity-100"
                         : "border-transparent opacity-45 hover:opacity-85",
                     )}
                   >

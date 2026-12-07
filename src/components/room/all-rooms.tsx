@@ -98,7 +98,7 @@ export default function AllRooms() {
   return (
     <div ref={containerRef} className="w-full space-y-6">
       {/* Search & Filter Toolbar */}
-      <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         {/* Search input */}
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B7280] pointer-events-none" />
@@ -106,7 +106,7 @@ export default function AllRooms() {
             placeholder="Search by room unit, property title, city, or address..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            className="pl-10 pr-9 text-xs sm:text-sm h-11 bg-[#FAF7F0]/70 border-[#EBE5D8] text-[#141D18] placeholder:text-[#6B7280] rounded-xl focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+            className="pl-10 pr-9 text-xs sm:text-sm h-11 bg-[#FBF6EE]/70 border-[#EFE7DD] text-[#231419] placeholder:text-[#6B7280] rounded-xl focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
           />
           {searchInput && (
             <button
@@ -117,7 +117,7 @@ export default function AllRooms() {
                 setPage(1);
               }}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#141D18] p-0.5 rounded-full cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#231419] p-0.5 rounded-full cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -127,7 +127,7 @@ export default function AllRooms() {
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Status Filter */}
-          <div className="inline-flex rounded-xl border border-[#EBE5D8] bg-[#FAF7F0] p-1">
+          <div className="inline-flex rounded-xl border border-[#EFE7DD] bg-[#FBF6EE] p-1">
             {[
               { value: "ALL", label: "All" },
               { value: "AVAILABLE", label: "Available" },
@@ -143,8 +143,8 @@ export default function AllRooms() {
                 className={cn(
                   "px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer",
                   statusFilter === tab.value
-                    ? "bg-[#1C6440] text-white shadow-xs"
-                    : "text-[#4B5563] hover:text-[#1C6440]",
+                    ? "bg-[#4A1224] text-white shadow-xs"
+                    : "text-[#4B5563] hover:text-[#4A1224]",
                 )}
               >
                 {tab.label}
@@ -168,7 +168,7 @@ export default function AllRooms() {
               }
               setPage(1);
             }}
-            className="h-10 text-xs px-3.5 font-semibold rounded-xl gap-2 border-[#EBE5D8] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 text-[#1C6440] hover:text-[#1C6440] cursor-pointer"
+            className="h-10 text-xs px-3.5 font-semibold rounded-xl gap-2 border-[#EFE7DD] bg-[#FBF6EE] hover:bg-[#F4E1E4]/60 text-[#4A1224] hover:text-[#4A1224] cursor-pointer"
           >
             <ArrowUpDown className="h-3.5 w-3.5" />
             <span>
@@ -186,7 +186,7 @@ export default function AllRooms() {
               variant="ghost"
               size="sm"
               onClick={handleResetFilters}
-              className="h-10 text-xs px-3 font-semibold text-[#DF6153] hover:bg-[#F4DAD5]/60 hover:text-[#DF6153] gap-1.5 rounded-xl cursor-pointer"
+              className="h-10 text-xs px-3 font-semibold text-[#B84A58] hover:bg-[#F4E1E4]/60 hover:text-[#B84A58] gap-1.5 rounded-xl cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
               Reset
@@ -198,13 +198,13 @@ export default function AllRooms() {
       {/* Stats & Search Info Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs md:text-sm text-[#6B7280] px-1">
         <div className="flex items-center gap-2.5 flex-wrap">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#DCEFE0] text-[#1C6440] text-xs font-semibold">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F4E1E4] text-[#4A1224] text-xs font-semibold">
             {meta.total} {meta.total === 1 ? "Room" : "Rooms"} Total
           </span>
           {searchTerm && (
             <span>
               Matching &ldquo;
-              <span className="text-[#141D18] font-semibold">{searchTerm}</span>
+              <span className="text-[#231419] font-semibold">{searchTerm}</span>
               &rdquo;
             </span>
           )}
@@ -212,9 +212,9 @@ export default function AllRooms() {
 
         {meta.totalPages > 1 && (
           <div>
-            Page <span className="font-bold text-[#141D18]">{meta.page}</span>{" "}
+            Page <span className="font-bold text-[#231419]">{meta.page}</span>{" "}
             of{" "}
-            <span className="font-bold text-[#141D18]">{meta.totalPages}</span>
+            <span className="font-bold text-[#231419]">{meta.totalPages}</span>
           </div>
         )}
       </div>
@@ -225,18 +225,18 @@ export default function AllRooms() {
           {[1, 2, 3, 4, 5, 6, 7, 8].map((idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-[#EBE5D8] bg-white p-4 space-y-4 animate-pulse shadow-[0_2px_10px_rgba(28,100,64,0.03)]"
+              className="rounded-2xl border border-[#EFE7DD] bg-white p-4 space-y-4 animate-pulse shadow-[0_2px_10px_rgba(74,18,36,0.03)]"
             >
-              <div className="h-44 bg-[#FAF7F0] rounded-xl w-full" />
+              <div className="h-44 bg-[#FBF6EE] rounded-xl w-full" />
               <div className="space-y-2">
-                <div className="h-4 bg-[#EBE5D8] rounded w-2/3" />
-                <div className="h-3 bg-[#FAF7F0] rounded w-1/2" />
+                <div className="h-4 bg-[#EFE7DD] rounded w-2/3" />
+                <div className="h-3 bg-[#FBF6EE] rounded w-1/2" />
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <div className="h-12 bg-[#FAF7F0] rounded-xl" />
-                <div className="h-12 bg-[#FAF7F0] rounded-xl" />
+                <div className="h-12 bg-[#FBF6EE] rounded-xl" />
+                <div className="h-12 bg-[#FBF6EE] rounded-xl" />
               </div>
-              <div className="h-9 bg-[#DCEFE0] rounded-xl w-full" />
+              <div className="h-9 bg-[#F4E1E4] rounded-xl w-full" />
             </div>
           ))}
         </div>
@@ -244,12 +244,12 @@ export default function AllRooms() {
 
       {/* Error State */}
       {!isLoading && isError && (
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-10 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-          <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-10 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#B84A58] flex items-center justify-center mx-auto">
             <AlertCircle className="size-7" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#141D18]">
+            <h3 className="text-base font-bold text-[#231419]">
               Failed to Load Rooms
             </h3>
             <p className="text-xs md:text-sm text-[#6B7280]">
@@ -260,7 +260,7 @@ export default function AllRooms() {
           <Button
             size="sm"
             onClick={() => refetch()}
-            className="rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs font-semibold px-5 cursor-pointer"
+            className="rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-xs font-semibold px-5 cursor-pointer"
           >
             Try Again
           </Button>
@@ -269,12 +269,12 @@ export default function AllRooms() {
 
       {/* Empty State */}
       {!isLoading && !isError && rooms.length === 0 && (
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-12 sm:p-16 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-          <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-12 sm:p-16 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center mx-auto">
             <DoorOpen className="size-7" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#141D18]">
+            <h3 className="text-base font-bold text-[#231419]">
               No Rooms Found
             </h3>
             <p className="text-xs md:text-sm text-[#6B7280] leading-relaxed">
@@ -289,7 +289,7 @@ export default function AllRooms() {
                 variant="outline"
                 size="sm"
                 onClick={handleResetFilters}
-                className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 text-xs font-semibold cursor-pointer"
+                className="rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 text-xs font-semibold cursor-pointer"
               >
                 Clear All Filters
               </Button>
@@ -322,13 +322,13 @@ export default function AllRooms() {
             return (
               <div
                 key={room.id}
-                className="group rounded-2xl border border-[#EBE5D8] bg-white overflow-hidden shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_10px_24px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 hover:border-[#D6CFC0] transition-all duration-200 flex flex-col justify-between"
+                className="group rounded-2xl border border-[#EFE7DD] bg-white overflow-hidden shadow-[0_2px_10px_rgba(74,18,36,0.03)] hover:shadow-[0_10px_24px_rgba(74,18,36,0.08)] hover:-translate-y-0.5 hover:border-[#DFD3C6] transition-all duration-200 flex flex-col justify-between"
               >
                 {/* Image & Badges Container */}
                 <div className="relative">
                   <Link
                     href={`/room/${room.id}`}
-                    className="block relative h-48 sm:h-52 w-full overflow-hidden bg-[#FAF7F0]"
+                    className="block relative h-48 sm:h-52 w-full overflow-hidden bg-[#FBF6EE]"
                   >
                     {propertyImage ? (
                       <Image
@@ -338,7 +338,7 @@ export default function AllRooms() {
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-[#1C6440]/50 gap-2 bg-[#DCEFE0]/35">
+                      <div className="w-full h-full flex flex-col items-center justify-center text-[#4A1224]/50 gap-2 bg-[#F4E1E4]/35">
                         <DoorOpen className="w-10 h-10" />
                         <span className="text-xs font-medium">
                           Room Unit {room.roomNumber}
@@ -346,7 +346,7 @@ export default function AllRooms() {
                       </div>
                     )}
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#141D18]/65 via-transparent to-[#141D18]/20 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#231419]/65 via-transparent to-[#231419]/20 pointer-events-none" />
                   </Link>
 
                   {/* Availability Badge (Top-Left) */}
@@ -355,8 +355,8 @@ export default function AllRooms() {
                       className={cn(
                         "text-xs font-semibold px-2.5 py-0.5 rounded-full shadow-xs",
                         isAvailable
-                          ? "bg-[#DCEFE0] text-[#1C6440]"
-                          : "bg-[#F4DAD5] text-[#DF6153]",
+                          ? "bg-[#F4E1E4] text-[#4A1224]"
+                          : "bg-[#F4E1E4] text-[#B84A58]",
                       )}
                     >
                       {isAvailable ? "Available" : "Booked"}
@@ -364,8 +364,8 @@ export default function AllRooms() {
                   </div>
 
                   {/* Rent Price Pill (Top-Right) */}
-                  <div className="absolute top-3 right-3 bg-[#141D18]/80 backdrop-blur-xs text-white text-xs px-2.5 py-1 rounded-full font-bold shadow-xs flex items-center gap-0.5 tabular-nums">
-                    <span className="text-[#FBE9C4]">৳</span>
+                  <div className="absolute top-3 right-3 bg-[#231419]/80 backdrop-blur-xs text-white text-xs px-2.5 py-1 rounded-full font-bold shadow-xs flex items-center gap-0.5 tabular-nums">
+                    <span className="text-[#F6EAD9]">৳</span>
                     <span>{room.rentAmount?.toLocaleString()}</span>
                     <span className="text-[10px] text-white/75 font-normal">
                       /mo
@@ -373,8 +373,8 @@ export default function AllRooms() {
                   </div>
 
                   {/* Room Number Badge (Bottom-Left) */}
-                  <div className="absolute bottom-3 left-3 bg-[#141D18]/80 backdrop-blur-xs text-white text-xs px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1.5">
-                    <DoorOpen className="w-3.5 h-3.5 text-[#EBAF3E]" />
+                  <div className="absolute bottom-3 left-3 bg-[#231419]/80 backdrop-blur-xs text-white text-xs px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1.5">
+                    <DoorOpen className="w-3.5 h-3.5 text-[#C99E64]" />
                     <span>Room {room.roomNumber}</span>
                   </div>
                 </div>
@@ -384,9 +384,9 @@ export default function AllRooms() {
                   <div className="space-y-1.5">
                     <Link
                       href={`/room/${room.id}`}
-                      className="group-hover:text-[#1C6440] transition-colors block"
+                      className="group-hover:text-[#4A1224] transition-colors block"
                     >
-                      <h3 className="font-bold text-base text-[#141D18] group-hover:text-[#1C6440] tracking-tight line-clamp-1 transition-colors">
+                      <h3 className="font-bold text-base text-[#231419] group-hover:text-[#4A1224] tracking-tight line-clamp-1 transition-colors">
                         Room {room.roomNumber}
                         {property?.title ? ` - ${property.title}` : ""}
                       </h3>
@@ -394,7 +394,7 @@ export default function AllRooms() {
 
                     {property && (
                       <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
-                        <MapPin className="w-3.5 h-3.5 text-[#DF6153] shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-[#B84A58] shrink-0" />
                         <span className="truncate">
                           {property.city ? `${property.city}, ` : ""}
                           {property.address}
@@ -405,25 +405,25 @@ export default function AllRooms() {
 
                   {/* Room Specifications Grid */}
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="p-2.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] flex items-center gap-2">
-                      <span className="size-7 rounded-lg bg-[#DCEAF8] text-[#5E99D1] flex items-center justify-center shrink-0">
+                    <div className="p-2.5 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD] flex items-center gap-2">
+                      <span className="size-7 rounded-lg bg-[#F5E9DC] text-[#8C3246] flex items-center justify-center shrink-0">
                         <BedDouble className="w-3.5 h-3.5" />
                       </span>
                       <div className="min-w-0">
                         <p className="text-[10px] text-[#6B7280]">Capacity</p>
-                        <p className="text-xs font-bold text-[#141D18] truncate">
+                        <p className="text-xs font-bold text-[#231419] truncate">
                           {totalCapacity} {totalCapacity === 1 ? "Bed" : "Beds"}
                         </p>
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] flex items-center gap-2">
+                    <div className="p-2.5 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD] flex items-center gap-2">
                       <span
                         className={cn(
                           "size-7 rounded-lg flex items-center justify-center shrink-0",
                           availableSeatsCount > 0
-                            ? "bg-[#DCEFE0] text-[#1C6440]"
-                            : "bg-[#F4DAD5] text-[#DF6153]",
+                            ? "bg-[#F4E1E4] text-[#4A1224]"
+                            : "bg-[#F4E1E4] text-[#B84A58]",
                         )}
                       >
                         <Users className="w-3.5 h-3.5" />
@@ -434,8 +434,8 @@ export default function AllRooms() {
                           className={cn(
                             "text-xs font-bold truncate",
                             availableSeatsCount > 0
-                              ? "text-[#1C6440]"
-                              : "text-[#DF6153]",
+                              ? "text-[#4A1224]"
+                              : "text-[#B84A58]",
                           )}
                         >
                           {availableSeatsCount} Seats
@@ -446,10 +446,10 @@ export default function AllRooms() {
 
                   {/* Landlord Snippet */}
                   {landlord && (
-                    <div className="flex items-center justify-between text-xs pt-2 border-t border-[#F0ECE3]">
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-[#F3ECE4]">
                       <div className="flex items-center gap-2 min-w-0">
-                        <Avatar className="h-6 w-6 text-[10px] border border-[#EBE5D8]">
-                          <AvatarFallback className="bg-[#DCEFE0] text-[#1C6440] font-bold">
+                        <Avatar className="h-6 w-6 text-[10px] border border-[#EFE7DD]">
+                          <AvatarFallback className="bg-[#F4E1E4] text-[#4A1224] font-bold">
                             {(landlord.name || "L").slice(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
@@ -458,7 +458,7 @@ export default function AllRooms() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1 text-[11px] text-[#1C6440] shrink-0">
+                      <div className="flex items-center gap-1 text-[11px] text-[#4A1224] shrink-0">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span className="font-semibold">Verified</span>
                       </div>
@@ -469,7 +469,7 @@ export default function AllRooms() {
                   <div className="pt-1">
                     <Link
                       href={`/room/${room.id}`}
-                      className="w-full h-10 text-xs md:text-sm font-semibold rounded-xl gap-1.5 justify-center flex items-center border border-[#EBE5D8] bg-[#FAF7F0] text-[#1C6440] group-hover:bg-[#1C6440] group-hover:text-white group-hover:border-[#1C6440] transition-colors"
+                      className="w-full h-10 text-xs md:text-sm font-semibold rounded-xl gap-1.5 justify-center flex items-center border border-[#EFE7DD] bg-[#FBF6EE] text-[#4A1224] group-hover:bg-[#4A1224] group-hover:text-white group-hover:border-[#4A1224] transition-colors"
                     >
                       <span>View &amp; Book Room</span>
                       <ArrowRight className="w-4 h-4" />
@@ -484,11 +484,11 @@ export default function AllRooms() {
 
       {/* Pagination Footer */}
       {!isLoading && !isError && meta.totalPages > 1 && (
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)] flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs md:text-sm text-[#6B7280]">
             Showing Page{" "}
-            <span className="font-bold text-[#141D18]">{meta.page}</span> of{" "}
-            <span className="font-bold text-[#141D18]">{meta.totalPages}</span>{" "}
+            <span className="font-bold text-[#231419]">{meta.page}</span> of{" "}
+            <span className="font-bold text-[#231419]">{meta.totalPages}</span>{" "}
             ({meta.total} rooms)
           </p>
 
@@ -498,7 +498,7 @@ export default function AllRooms() {
               size="sm"
               onClick={() => handlePageChange(meta.page - 1)}
               disabled={meta.page <= 1}
-              className="text-xs h-9 px-3 gap-1 rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+              className="text-xs h-9 px-3 gap-1 rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
               Previous
@@ -528,8 +528,8 @@ export default function AllRooms() {
                         className={cn(
                           "w-9 h-9 p-0 text-xs font-bold rounded-xl cursor-pointer",
                           meta.page === p
-                            ? "bg-[#1C6440] text-white border-[#1C6440] hover:bg-[#165134] hover:text-white"
-                            : "border-[#EBE5D8] text-[#2A332E] hover:bg-[#DCEFE0]/60 hover:text-[#1C6440]",
+                            ? "bg-[#4A1224] text-white border-[#4A1224] hover:bg-[#3B0D1D] hover:text-white"
+                            : "border-[#EFE7DD] text-[#3B282E] hover:bg-[#F4E1E4]/60 hover:text-[#4A1224]",
                         )}
                       >
                         {p}
@@ -544,7 +544,7 @@ export default function AllRooms() {
               size="sm"
               onClick={() => handlePageChange(meta.page + 1)}
               disabled={meta.page >= meta.totalPages}
-              className="text-xs h-9 px-3 gap-1 rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+              className="text-xs h-9 px-3 gap-1 rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 cursor-pointer"
             >
               Next
               <ChevronRight className="h-4 w-4" />

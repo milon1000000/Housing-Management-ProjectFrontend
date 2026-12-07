@@ -148,22 +148,22 @@ export default function AdminAnalytic() {
     {
       label: "Approved",
       value: stats.totalApprovedBookings,
-      color: "#1C6440",
+      color: "#451122",
     },
     {
       label: "Pending",
       value: stats.totalPendingBookings,
-      color: "#EBAF3E",
+      color: "#C99E64",
     },
     {
       label: "Cancelled",
       value: stats.totalCancelledBookings,
-      color: "#5E99D1",
+      color: "#8C3246",
     },
     {
       label: "Rejected",
       value: stats.totalRejectedBookings,
-      color: "#DF6153",
+      color: "#C6727E",
     },
   ];
 
@@ -176,12 +176,12 @@ export default function AdminAnalytic() {
           {
             label: "Booking Approval",
             percentage: bookingApprovalRate,
-            ringColor: "#F4DAD5",
+            ringColor: "#C97A86",
           },
           {
             label: "Verified Landlords",
             percentage: landlordApprovalRate,
-            ringColor: "#EBAF3E",
+            ringColor: "#C99E64",
           },
         ]}
         onRefresh={() => refetch()}

@@ -91,9 +91,9 @@ export default function ContactPage() {
       href: getGmailUrl("HousingManagement Support Inquiry"),
       actionText: "Open in Gmail",
       isExternal: true,
-      badgeBg: "#DCEFE0",
-      badgeText: "#1C6440",
-      linkColor: "text-[#1C6440]",
+      badgeBg: "#F4E1E4",
+      badgeText: "#4A1224",
+      linkColor: "text-[#4A1224]",
     },
     {
       title: "Landlord Inquiries",
@@ -103,9 +103,9 @@ export default function ContactPage() {
       href: "/landloard-apply",
       actionText: "Apply as Landlord",
       isExternal: false,
-      badgeBg: "#DCEAF8",
-      badgeText: "#5E99D1",
-      linkColor: "text-[#427AB1]",
+      badgeBg: "#F5E9DC",
+      badgeText: "#8C3246",
+      linkColor: "text-[#7A283C]",
     },
     {
       title: "Payment & Booking",
@@ -115,9 +115,9 @@ export default function ContactPage() {
       href: getGmailUrl("bKash Payment & Refund Inquiry"),
       actionText: "Email via Gmail",
       isExternal: true,
-      badgeBg: "#FBE9C4",
-      badgeText: "#B87D14",
-      linkColor: "text-[#B87D14]",
+      badgeBg: "#F6EAD9",
+      badgeText: "#9A6E35",
+      linkColor: "text-[#9A6E35]",
     },
     {
       title: "General Inquiries",
@@ -127,9 +127,9 @@ export default function ContactPage() {
       href: getGmailUrl("HousingManagement General Inquiry"),
       actionText: "Open in Gmail",
       isExternal: true,
-      badgeBg: "#F4DAD5",
-      badgeText: "#DF6153",
-      linkColor: "text-[#DF6153]",
+      badgeBg: "#F4E1E4",
+      badgeText: "#B84A58",
+      linkColor: "text-[#B84A58]",
     },
   ];
 
@@ -157,14 +157,14 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#141D18] pb-16 space-y-12 sm:space-y-16">
+    <div className="min-h-screen bg-[#FBF6EE] text-[#231419] pb-16 space-y-12 sm:space-y-16">
       {/* 1. Dashboard-Style Hero Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         <div
-          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-[0_12px_36px_rgba(28,100,64,0.18)]"
+          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-[0_12px_36px_rgba(74,18,36,0.18)]"
           style={{
             background:
-              "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+              "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
           }}
         >
           <div
@@ -172,7 +172,7 @@ export default function ContactPage() {
             className="pointer-events-none absolute -top-24 -right-16 size-80 rounded-full opacity-20"
             style={{
               background:
-                "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+                "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
             }}
           />
           <div
@@ -180,20 +180,20 @@ export default function ContactPage() {
             className="pointer-events-none absolute -bottom-28 left-1/3 size-96 rounded-full opacity-15"
             style={{
               background:
-                "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+                "radial-gradient(circle, #C99E64 0%, transparent 72%)",
             }}
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 text-[#DCEFE0] text-xs md:text-sm font-medium border border-white/15">
-                <MessageSquare className="size-4 text-[#EBAF3E]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 text-[#F4E1E4] text-xs md:text-sm font-medium border border-white/15">
+                <MessageSquare className="size-4 text-[#C99E64]" />
                 <span>Support &amp; Administration</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
                 Contact{" "}
-                <span className="text-[#FBE9C4]">HousingManagement</span>
+                <span className="text-[#F6EAD9]">HousingManagement</span>
               </h1>
 
               <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
@@ -205,13 +205,13 @@ export default function ContactPage() {
               {/* Quick Copy Email Pill */}
               <div className="pt-2 flex flex-wrap items-center gap-2.5">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.1] border border-white/15 text-xs md:text-sm font-mono text-white backdrop-blur-[2px]">
-                  <Mail className="size-4 text-[#EBAF3E] shrink-0" />
+                  <Mail className="size-4 text-[#C99E64] shrink-0" />
                   <span className="break-all">{adminEmail}</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EBAF3E] hover:bg-[#DF9E28] text-[#141D18] text-xs md:text-sm font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C99E64] hover:bg-[#B78A4F] text-[#231419] text-xs md:text-sm font-bold transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -238,7 +238,7 @@ export default function ContactPage() {
                     Verified inquiries &amp; bookings
                   </p>
                 </div>
-                <div className="size-10 rounded-xl bg-[#DCEFE0]/20 text-[#DCEFE0] flex items-center justify-center shrink-0">
+                <div className="size-10 rounded-xl bg-[#F4E1E4]/20 text-[#F4E1E4] flex items-center justify-center shrink-0">
                   <ShieldCheck className="size-5" />
                 </div>
               </div>
@@ -251,7 +251,7 @@ export default function ContactPage() {
                     bKash receipts &amp; refunds
                   </p>
                 </div>
-                <div className="size-10 rounded-xl bg-[#EBAF3E]/20 text-[#FBE9C4] flex items-center justify-center shrink-0">
+                <div className="size-10 rounded-xl bg-[#C99E64]/20 text-[#F6EAD9] flex items-center justify-center shrink-0">
                   <CreditCard className="size-5" />
                 </div>
               </div>
@@ -269,7 +269,7 @@ export default function ContactPage() {
             return (
               <div
                 key={card.title}
-                className="group rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_10px_24px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+                className="group rounded-2xl border border-[#EFE7DD] bg-white p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)] hover:shadow-[0_10px_24px_rgba(74,18,36,0.08)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
               >
                 <div className="space-y-3.5">
                   <div
@@ -285,7 +285,7 @@ export default function ContactPage() {
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                       {card.title}
                     </h3>
-                    <p className="text-sm sm:text-base font-bold text-[#141D18] mt-1 truncate">
+                    <p className="text-sm sm:text-base font-bold text-[#231419] mt-1 truncate">
                       {card.detail}
                     </p>
                     <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
@@ -294,7 +294,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-[#F0ECE3]">
+                <div className="pt-4 mt-4 border-t border-[#F3ECE4]">
                   {card.isExternal ? (
                     <a
                       href={card.href}
@@ -329,32 +329,32 @@ export default function ContactPage() {
         {/* 3. Form and Support Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Inquiry Form */}
-          <div className="lg:col-span-7 rounded-2xl border border-[#EBE5D8] bg-white p-6 sm:p-9 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-6">
+          <div className="lg:col-span-7 rounded-2xl border border-[#EFE7DD] bg-white p-6 sm:p-9 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-6">
             <div className="space-y-1.5">
-              <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
+              <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#4A1224]">
                 Send a Message
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#141D18] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#231419] tracking-tight">
                 Submit an Inquiry
               </h2>
               <p className="text-xs md:text-sm text-[#6B7280]">
                 Inquiries are sent directly to the project administrator at{" "}
-                <strong className="text-[#141D18]">{adminEmail}</strong>.
+                <strong className="text-[#231419]">{adminEmail}</strong>.
               </p>
             </div>
 
             {submitted ? (
-              <div className="rounded-2xl border border-[#1C6440]/20 bg-[#DCEFE0]/50 p-8 text-center space-y-4">
-                <div className="size-14 rounded-2xl bg-[#1C6440] text-white flex items-center justify-center mx-auto">
+              <div className="rounded-2xl border border-[#4A1224]/20 bg-[#F4E1E4]/50 p-8 text-center space-y-4">
+                <div className="size-14 rounded-2xl bg-[#4A1224] text-white flex items-center justify-center mx-auto">
                   <CheckCircle2 className="size-7" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#141D18]">
+                  <h3 className="text-lg font-bold text-[#231419]">
                     Message Sent Successfully
                   </h3>
                   <p className="text-xs md:text-sm text-[#374151] mt-1 max-w-md mx-auto">
                     Your inquiry has been delivered to{" "}
-                    <span className="font-semibold text-[#1C6440]">
+                    <span className="font-semibold text-[#4A1224]">
                       {adminEmail}
                     </span>
                     . We will review and respond to your email as soon as
@@ -365,7 +365,7 @@ export default function ContactPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => setSubmitted(false)}
-                  className="rounded-xl border-[#EBE5D8] bg-white text-[#1C6440] hover:bg-[#DCEFE0]/50 font-semibold cursor-pointer"
+                  className="rounded-xl border-[#EFE7DD] bg-white text-[#4A1224] hover:bg-[#F4E1E4]/50 font-semibold cursor-pointer"
                 >
                   Send Another Message
                 </Button>
@@ -377,9 +377,9 @@ export default function ContactPage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-name"
-                      className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                      className="text-xs md:text-sm font-semibold text-[#3B282E]"
                     >
-                      Your Name <span className="text-[#DF6153]">*</span>
+                      Your Name <span className="text-[#B84A58]">*</span>
                     </label>
                     <Input
                       id="contact-name"
@@ -389,7 +389,7 @@ export default function ContactPage() {
                         setFormData({ ...formData, name: e.target.value })
                       }
                       required
-                      className="h-11 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-11 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                   </div>
 
@@ -397,9 +397,9 @@ export default function ContactPage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-email"
-                      className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                      className="text-xs md:text-sm font-semibold text-[#3B282E]"
                     >
-                      Your Email <span className="text-[#DF6153]">*</span>
+                      Your Email <span className="text-[#B84A58]">*</span>
                     </label>
                     <Input
                       id="contact-email"
@@ -410,7 +410,7 @@ export default function ContactPage() {
                         setFormData({ ...formData, email: e.target.value })
                       }
                       required
-                      className="h-11 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-11 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                   </div>
                 </div>
@@ -420,7 +420,7 @@ export default function ContactPage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-phone"
-                      className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                      className="text-xs md:text-sm font-semibold text-[#3B282E]"
                     >
                       Contact Number (Optional)
                     </label>
@@ -432,7 +432,7 @@ export default function ContactPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="h-11 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-11 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                   </div>
 
@@ -440,7 +440,7 @@ export default function ContactPage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-category"
-                      className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                      className="text-xs md:text-sm font-semibold text-[#3B282E]"
                     >
                       Inquiry Category
                     </label>
@@ -451,7 +451,7 @@ export default function ContactPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, category: e.target.value })
                       }
-                      className="w-full h-11 px-3.5 rounded-xl border border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm font-medium text-[#141D18] focus:outline-none focus:border-[#1C6440] focus:ring-2 focus:ring-[#1C6440]/20"
+                      className="w-full h-11 px-3.5 rounded-xl border border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm font-medium text-[#231419] focus:outline-none focus:border-[#4A1224] focus:ring-2 focus:ring-[#4A1224]/20"
                     >
                       <option value="booking">
                         Room Booking &amp; Reservation
@@ -473,7 +473,7 @@ export default function ContactPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-subject"
-                    className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                    className="text-xs md:text-sm font-semibold text-[#3B282E]"
                   >
                     Subject
                   </label>
@@ -484,7 +484,7 @@ export default function ContactPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, subject: e.target.value })
                     }
-                    className="h-11 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                    className="h-11 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                   />
                 </div>
 
@@ -492,9 +492,9 @@ export default function ContactPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-message"
-                    className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                    className="text-xs md:text-sm font-semibold text-[#3B282E]"
                   >
-                    Message <span className="text-[#DF6153]">*</span>
+                    Message <span className="text-[#B84A58]">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -505,7 +505,7 @@ export default function ContactPage() {
                       setFormData({ ...formData, message: e.target.value })
                     }
                     required
-                    className="w-full rounded-xl border border-[#EBE5D8] bg-[#FAF7F0]/70 p-3.5 text-sm text-[#141D18] placeholder:text-[#6B7280] focus:outline-none focus:border-[#1C6440] focus:ring-2 focus:ring-[#1C6440]/20 resize-none"
+                    className="w-full rounded-xl border border-[#EFE7DD] bg-[#FBF6EE]/70 p-3.5 text-sm text-[#231419] placeholder:text-[#6B7280] focus:outline-none focus:border-[#4A1224] focus:ring-2 focus:ring-[#4A1224]/20 resize-none"
                   />
                 </div>
 
@@ -513,7 +513,7 @@ export default function ContactPage() {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto h-11 px-8 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white font-semibold gap-2 cursor-pointer"
+                    className="w-full sm:w-auto h-11 px-8 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white font-semibold gap-2 cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
@@ -534,7 +534,7 @@ export default function ContactPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs md:text-sm text-[#1C6440] hover:underline font-semibold"
+                    className="inline-flex items-center gap-1.5 text-xs md:text-sm text-[#4A1224] hover:underline font-semibold"
                   >
                     <span>Or compose directly in Gmail</span>
                     <ExternalLink className="size-3.5" />
@@ -547,14 +547,14 @@ export default function ContactPage() {
           {/* Right Column: Platform Information */}
           <div className="lg:col-span-5 space-y-6">
             <div
-              className="relative overflow-hidden rounded-2xl p-6 sm:p-8 text-white shadow-[0_8px_28px_rgba(28,100,64,0.16)] space-y-5"
+              className="relative overflow-hidden rounded-2xl p-6 sm:p-8 text-white shadow-[0_8px_28px_rgba(74,18,36,0.16)] space-y-5"
               style={{
                 background:
-                  "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+                  "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
               }}
             >
               <div className="flex items-center gap-3.5">
-                <div className="size-11 rounded-xl bg-white/15 text-[#DCEFE0] flex items-center justify-center shrink-0">
+                <div className="size-11 rounded-xl bg-white/15 text-[#F4E1E4] flex items-center justify-center shrink-0">
                   <ShieldCheck className="size-6" />
                 </div>
                 <div>
@@ -576,61 +576,61 @@ export default function ContactPage() {
               <div className="space-y-3 pt-3 border-t border-white/15 text-xs md:text-sm">
                 <div className="flex items-center justify-between gap-2 text-white font-medium flex-wrap">
                   <div className="flex items-center gap-2 min-w-0">
-                    <CheckCircle2 className="size-4 text-[#EBAF3E] shrink-0" />
+                    <CheckCircle2 className="size-4 text-[#C99E64] shrink-0" />
                     <span className="truncate">{adminEmail}</span>
                   </div>
                   <a
                     href={getGmailUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-[#FBE9C4] hover:underline font-semibold inline-flex items-center gap-1 shrink-0"
+                    className="text-xs text-[#F6EAD9] hover:underline font-semibold inline-flex items-center gap-1 shrink-0"
                   >
                     <span>Gmail</span>
                     <ExternalLink className="size-3" />
                   </a>
                 </div>
                 <div className="flex items-center gap-2 text-white/90">
-                  <CheckCircle2 className="size-4 text-[#DCEFE0] shrink-0" />
+                  <CheckCircle2 className="size-4 text-[#F4E1E4] shrink-0" />
                   <span>
                     Landlord identity &amp; property verification review
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-white/90">
-                  <CheckCircle2 className="size-4 text-[#DCEAF8] shrink-0" />
+                  <CheckCircle2 className="size-4 text-[#F5E9DC] shrink-0" />
                   <span>bKash payment monitoring and refund management</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#EBE5D8] bg-white p-6 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
-              <h3 className="font-bold text-base text-[#141D18]">
+            <div className="rounded-2xl border border-[#EFE7DD] bg-white p-6 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-4">
+              <h3 className="font-bold text-base text-[#231419]">
                 Platform Shortcuts
               </h3>
               <div className="space-y-2.5">
                 <Link
                   href="/all-rooms"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 border border-[#EBE5D8] transition-colors text-xs md:text-sm font-semibold text-[#141D18] group"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-[#FBF6EE] hover:bg-[#F4E1E4]/60 border border-[#EFE7DD] transition-colors text-xs md:text-sm font-semibold text-[#231419] group"
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className="size-8 rounded-lg bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center">
+                    <span className="size-8 rounded-lg bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center">
                       <Building2 className="size-4" />
                     </span>
                     Browse All Rental Rooms
                   </span>
-                  <ArrowRight className="size-4 text-[#1C6440] group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="size-4 text-[#4A1224] group-hover:translate-x-0.5 transition-transform" />
                 </Link>
 
                 <Link
                   href="/landloard-apply"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF7F0] hover:bg-[#FBE9C4]/50 border border-[#EBE5D8] transition-colors text-xs md:text-sm font-semibold text-[#141D18] group"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-[#FBF6EE] hover:bg-[#F6EAD9]/50 border border-[#EFE7DD] transition-colors text-xs md:text-sm font-semibold text-[#231419] group"
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className="size-8 rounded-lg bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center">
+                    <span className="size-8 rounded-lg bg-[#F6EAD9] text-[#9A6E35] flex items-center justify-center">
                       <UserCheck className="size-4" />
                     </span>
                     Landlord Application Portal
                   </span>
-                  <ArrowRight className="size-4 text-[#B87D14] group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="size-4 text-[#9A6E35] group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -638,12 +638,12 @@ export default function ContactPage() {
         </div>
 
         {/* 4. FAQs */}
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-6 sm:p-10 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-6">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-6 sm:p-10 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
+            <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#4A1224]">
               FAQ
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#141D18] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#231419] tracking-tight">
               Frequently Asked Questions
             </h2>
             <p className="text-xs md:text-sm text-[#6B7280]">
@@ -652,7 +652,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="max-w-3xl mx-auto divide-y divide-[#F0ECE3]">
+          <div className="max-w-3xl mx-auto divide-y divide-[#F3ECE4]">
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
@@ -660,15 +660,15 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-[#141D18] hover:text-[#1C6440] transition-colors cursor-pointer py-1"
+                    className="w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-[#231419] hover:text-[#4A1224] transition-colors cursor-pointer py-1"
                   >
                     <span>{faq.question}</span>
                     <span
                       className={cn(
                         "size-7 rounded-lg flex items-center justify-center shrink-0 transition-colors",
                         isOpen
-                          ? "bg-[#DCEFE0] text-[#1C6440]"
-                          : "bg-[#FAF7F0] text-[#6B7280]",
+                          ? "bg-[#F4E1E4] text-[#4A1224]"
+                          : "bg-[#FBF6EE] text-[#6B7280]",
                       )}
                     >
                       <ChevronDown

@@ -109,14 +109,14 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#EBE5D8] bg-[#FAF7F0]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-[#EFE7DD] bg-[#FBF6EE]/95 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand / Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#1C6440] group"
+          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#4A1224] group"
         >
-          <span className="flex size-8 items-center justify-center rounded-xl bg-[#1C6440] text-[#DCEFE0] transition-transform duration-200 group-hover:scale-105">
+          <span className="flex size-8 items-center justify-center rounded-xl bg-[#4A1224] text-[#F4E1E4] transition-transform duration-200 group-hover:scale-105">
             <Home className="size-4" />
           </span>
           <span>HousingManagement</span>
@@ -140,8 +140,8 @@ export function Header() {
                     className={cn(
                       "px-3.5 py-2 rounded-xl text-sm font-medium transition-colors",
                       isActive
-                        ? "bg-[#DCEFE0] text-[#1C6440] font-semibold"
-                        : "text-[#4B5563] hover:text-[#1C6440] hover:bg-[#DCEFE0]/50",
+                        ? "bg-[#F4E1E4] text-[#4A1224] font-semibold"
+                        : "text-[#4B5563] hover:text-[#4A1224] hover:bg-[#F4E1E4]/50",
                     )}
                   >
                     {item.label}
@@ -157,23 +157,23 @@ export function Header() {
           <div className="hidden lg:block">
             {isLoading ? (
               <div className="flex items-center gap-3">
-                <Skeleton className="h-10 w-10 rounded-full bg-[#EBE5D8]" />
+                <Skeleton className="h-10 w-10 rounded-full bg-[#EFE7DD]" />
               </div>
             ) : isLoggedIn ? (
               <div className="flex items-center gap-3">
                 <Link
                   href={dashboardHref}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#DCEFE0] hover:bg-[#CBE6D1] text-[#1C6440] px-3.5 py-2 text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#F4E1E4] hover:bg-[#EAD1D6] text-[#4A1224] px-3.5 py-2 text-sm font-semibold transition-colors"
                 >
                   <LayoutDashboard className="size-4" />
                   <span>Dashboard</span>
                 </Link>
 
                 <DropdownMenu>
-                  <DropdownMenuTrigger className="rounded-full focus:outline-none focus:ring-2 focus:ring-[#1C6440] focus:ring-offset-2">
-                    <Avatar className="h-10 w-10 cursor-pointer border-2 border-[#DCEFE0] transition hover:border-[#1C6440]">
+                  <DropdownMenuTrigger className="rounded-full focus:outline-none focus:ring-2 focus:ring-[#4A1224] focus:ring-offset-2">
+                    <Avatar className="h-10 w-10 cursor-pointer border-2 border-[#F4E1E4] transition hover:border-[#4A1224]">
                       <AvatarImage src={profileImage} alt={displayName} />
-                      <AvatarFallback className="bg-[#1C6440] text-white font-bold text-sm">
+                      <AvatarFallback className="bg-[#4A1224] text-white font-bold text-sm">
                         {avatarFallback}
                       </AvatarFallback>
                     </Avatar>
@@ -181,11 +181,11 @@ export function Header() {
 
                   <DropdownMenuContent
                     align="end"
-                    className="w-60 rounded-2xl p-2 shadow-xl border-[#EBE5D8] bg-white"
+                    className="w-60 rounded-2xl p-2 shadow-xl border-[#EFE7DD] bg-white"
                   >
                     <DropdownMenuGroup>
                       <DropdownMenuLabel className="font-normal px-3 py-2">
-                        <p className="font-bold text-sm text-[#141D18]">
+                        <p className="font-bold text-sm text-[#231419]">
                           {displayName}
                         </p>
                         <p className="text-xs md:text-sm text-[#6B7280] truncate">
@@ -194,27 +194,27 @@ export function Header() {
                       </DropdownMenuLabel>
                     </DropdownMenuGroup>
 
-                    <DropdownMenuSeparator className="bg-[#EBE5D8]" />
+                    <DropdownMenuSeparator className="bg-[#EFE7DD]" />
 
                     <DropdownMenuGroup>
                       {userMenuItems.map((item) => (
                         <DropdownMenuItem
                           key={item.href}
                           onClick={() => router.push(item.href)}
-                          className="rounded-xl px-3 py-2.5 cursor-pointer focus:bg-[#DCEFE0]/60 focus:text-[#1C6440] flex items-center text-sm font-medium text-[#141D18]"
+                          className="rounded-xl px-3 py-2.5 cursor-pointer focus:bg-[#F4E1E4]/60 focus:text-[#4A1224] flex items-center text-sm font-medium text-[#231419]"
                         >
-                          <item.icon className="mr-2.5 h-4 w-4 text-[#1C6440]" />
+                          <item.icon className="mr-2.5 h-4 w-4 text-[#4A1224]" />
                           {item.label}
                         </DropdownMenuItem>
                       ))}
                     </DropdownMenuGroup>
 
-                    <DropdownMenuSeparator className="bg-[#EBE5D8]" />
+                    <DropdownMenuSeparator className="bg-[#EFE7DD]" />
 
                     <DropdownMenuItem
                       disabled={isLoggingOut}
                       onClick={handleLogout}
-                      className="rounded-xl px-3 py-2.5 cursor-pointer text-[#DF6153] focus:bg-[#F4DAD5]/60 focus:text-[#DF6153] text-sm font-medium flex items-center"
+                      className="rounded-xl px-3 py-2.5 cursor-pointer text-[#B84A58] focus:bg-[#F4E1E4]/60 focus:text-[#B84A58] text-sm font-medium flex items-center"
                     >
                       {isLoggingOut ? (
                         <Loader2 className="mr-2.5 h-4 w-4 animate-spin" />
@@ -230,13 +230,13 @@ export function Header() {
               <div className="flex items-center gap-2.5">
                 <Link
                   href="/login"
-                  className="px-4 py-2 rounded-xl text-sm font-semibold text-[#1C6440] hover:bg-[#DCEFE0]/60 transition-colors"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold text-[#4A1224] hover:bg-[#F4E1E4]/60 transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   href="/register"
-                  className="px-4 py-2 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-sm font-semibold transition-colors shadow-xs"
+                  className="px-4 py-2 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-sm font-semibold transition-colors shadow-xs"
                 >
                   Get Started
                 </Link>
@@ -248,19 +248,19 @@ export function Header() {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger
               aria-label="Open menu"
-              className="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-[#1C6440] hover:bg-[#DCEFE0]/60 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1C6440]"
+              className="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-[#4A1224] hover:bg-[#F4E1E4]/60 transition-colors focus:outline-none focus:ring-2 focus:ring-[#4A1224]"
             >
               <Menu className="h-6 w-6" />
             </SheetTrigger>
 
             <SheetContent
               side="right"
-              className="w-[300px] sm:w-[350px] p-0 flex flex-col h-full border-l-[#EBE5D8] bg-[#FAF7F0]"
+              className="w-[300px] sm:w-[350px] p-0 flex flex-col h-full border-l-[#EFE7DD] bg-[#FBF6EE]"
             >
-              <div className="p-6 pb-4 border-b border-[#EBE5D8] bg-[#1C6440] text-white">
+              <div className="p-6 pb-4 border-b border-[#EFE7DD] bg-[#4A1224] text-white">
                 <SheetHeader className="text-left">
                   <SheetTitle className="text-lg font-bold text-white flex items-center gap-2">
-                    <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#DCEFE0]">
+                    <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#F4E1E4]">
                       <Home className="size-4" />
                     </span>
                     <span>HousingManagement</span>
@@ -285,8 +285,8 @@ export function Header() {
                       className={cn(
                         "block text-base font-medium px-4 py-2.5 rounded-xl transition-colors",
                         isActive
-                          ? "bg-[#DCEFE0] text-[#1C6440] font-semibold"
-                          : "text-[#374151] hover:text-[#1C6440] hover:bg-[#DCEFE0]/50",
+                          ? "bg-[#F4E1E4] text-[#4A1224] font-semibold"
+                          : "text-[#374151] hover:text-[#4A1224] hover:bg-[#F4E1E4]/50",
                       )}
                     >
                       {item.label}
@@ -295,7 +295,7 @@ export function Header() {
                 })}
               </div>
 
-              <div className="border-t border-[#EBE5D8] p-6 bg-white">
+              <div className="border-t border-[#EFE7DD] p-6 bg-white">
                 {isLoading ? (
                   <div className="flex items-center gap-3 px-2">
                     <Skeleton className="h-10 w-10 rounded-full" />
@@ -307,14 +307,14 @@ export function Header() {
                 ) : isLoggedIn ? (
                   <div className="space-y-4">
                     <div className="flex items-center gap-3 px-2">
-                      <Avatar className="h-10 w-10 border border-[#EBE5D8]">
+                      <Avatar className="h-10 w-10 border border-[#EFE7DD]">
                         <AvatarImage src={profileImage} alt={displayName} />
-                        <AvatarFallback className="bg-[#1C6440] text-white font-bold">
+                        <AvatarFallback className="bg-[#4A1224] text-white font-bold">
                           {avatarFallback}
                         </AvatarFallback>
                       </Avatar>
                       <div className="overflow-hidden">
-                        <p className="font-bold text-sm text-[#141D18] truncate">
+                        <p className="font-bold text-sm text-[#231419] truncate">
                           {displayName}
                         </p>
                         <p className="text-xs text-[#6B7280] truncate">
@@ -329,9 +329,9 @@ export function Header() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setIsOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium text-[#141D18] hover:bg-[#DCEFE0]/60 hover:text-[#1C6440] transition-colors"
+                          className="flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium text-[#231419] hover:bg-[#F4E1E4]/60 hover:text-[#4A1224] transition-colors"
                         >
-                          <item.icon className="h-4 w-4 text-[#1C6440]" />
+                          <item.icon className="h-4 w-4 text-[#4A1224]" />
                           {item.label}
                         </Link>
                       ))}
@@ -340,7 +340,7 @@ export function Header() {
                         type="button"
                         disabled={isLoggingOut}
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium text-[#DF6153] hover:bg-[#F4DAD5]/60 transition-colors text-left disabled:opacity-50"
+                        className="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium text-[#B84A58] hover:bg-[#F4E1E4]/60 transition-colors text-left disabled:opacity-50"
                       >
                         {isLoggingOut ? (
                           <Loader2 className="h-4 w-4 animate-spin" />
@@ -360,7 +360,7 @@ export function Header() {
                     >
                       <Button
                         variant="outline"
-                        className="w-full rounded-xl font-semibold py-5 border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/50"
+                        className="w-full rounded-xl font-semibold py-5 border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/50"
                       >
                         Login
                       </Button>
@@ -370,7 +370,7 @@ export function Header() {
                       onClick={() => setIsOpen(false)}
                       className="block"
                     >
-                      <Button className="w-full rounded-xl font-semibold py-5 bg-[#1C6440] hover:bg-[#165134] text-white">
+                      <Button className="w-full rounded-xl font-semibold py-5 bg-[#4A1224] hover:bg-[#3B0D1D] text-white">
                         Get Started
                       </Button>
                     </Link>

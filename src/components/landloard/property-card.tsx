@@ -81,7 +81,7 @@ export default function PropertyCard() {
   return (
     <div ref={containerRef} className="w-full space-y-6">
       {/* Search & Filter Toolbar */}
-      <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Search input */}
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B7280] pointer-events-none" />
@@ -89,14 +89,14 @@ export default function PropertyCard() {
             placeholder="Search properties by title, city, address, or description..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            className="pl-10 pr-9 text-xs sm:text-sm h-11 bg-[#FAF7F0]/70 border-[#EBE5D8] text-[#141D18] placeholder:text-[#6B7280] rounded-xl focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+            className="pl-10 pr-9 text-xs sm:text-sm h-11 bg-[#FBF6EE]/70 border-[#EFE7DD] text-[#231419] placeholder:text-[#6B7280] rounded-xl focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
           />
           {searchInput && (
             <button
               type="button"
               onClick={handleResetSearch}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#141D18] p-0.5 rounded-full cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#231419] p-0.5 rounded-full cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -111,7 +111,7 @@ export default function PropertyCard() {
             onClick={() =>
               setSortOrder((prev) => (prev === "desc" ? "asc" : "desc"))
             }
-            className="h-11 px-4 text-xs md:text-sm font-semibold gap-2 rounded-xl border-[#EBE5D8] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 text-[#1C6440] hover:text-[#1C6440] cursor-pointer"
+            className="h-11 px-4 text-xs md:text-sm font-semibold gap-2 rounded-xl border-[#EFE7DD] bg-[#FBF6EE] hover:bg-[#F4E1E4]/60 text-[#4A1224] hover:text-[#4A1224] cursor-pointer"
           >
             <ArrowUpDown className="h-3.5 w-3.5" />
             <span>
@@ -119,7 +119,7 @@ export default function PropertyCard() {
             </span>
           </Button>
 
-          <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-xs font-semibold">
+          <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#F4E1E4] text-[#4A1224] text-xs font-semibold">
             {isLoading
               ? "Loading..."
               : `${meta.total} ${meta.total === 1 ? "Property" : "Properties"}`}
@@ -133,32 +133,32 @@ export default function PropertyCard() {
           {[1, 2, 3, 4, 5, 6].map((idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-[#EBE5D8] overflow-hidden bg-white shadow-[0_2px_10px_rgba(28,100,64,0.03)] animate-pulse space-y-4"
+              className="rounded-2xl border border-[#EFE7DD] overflow-hidden bg-white shadow-[0_2px_10px_rgba(74,18,36,0.03)] animate-pulse space-y-4"
             >
-              <div className="h-52 bg-[#FAF7F0] w-full" />
+              <div className="h-52 bg-[#FBF6EE] w-full" />
               <div className="p-5 space-y-3">
-                <div className="h-5 bg-[#EBE5D8] rounded w-3/4" />
-                <div className="h-4 bg-[#FAF7F0] rounded w-1/2" />
-                <div className="h-3 bg-[#FAF7F0] rounded w-full" />
-                <div className="h-3 bg-[#FAF7F0] rounded w-5/6" />
-                <div className="pt-4 border-t border-[#F0ECE3] flex items-center justify-between">
+                <div className="h-5 bg-[#EFE7DD] rounded w-3/4" />
+                <div className="h-4 bg-[#FBF6EE] rounded w-1/2" />
+                <div className="h-3 bg-[#FBF6EE] rounded w-full" />
+                <div className="h-3 bg-[#FBF6EE] rounded w-5/6" />
+                <div className="pt-4 border-t border-[#F3ECE4] flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-[#EBE5D8]" />
-                    <div className="h-3 bg-[#EBE5D8] rounded w-20" />
+                    <div className="w-8 h-8 rounded-full bg-[#EFE7DD]" />
+                    <div className="h-3 bg-[#EFE7DD] rounded w-20" />
                   </div>
-                  <div className="h-8 bg-[#DCEFE0] rounded-xl w-20" />
+                  <div className="h-8 bg-[#F4E1E4] rounded-xl w-20" />
                 </div>
               </div>
             </div>
           ))}
         </div>
       ) : isError ? (
-        <div className="rounded-2xl border border-[#EBE5D8] p-12 text-center bg-white shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
-          <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+        <div className="rounded-2xl border border-[#EFE7DD] p-12 text-center bg-white shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-4">
+          <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#B84A58] flex items-center justify-center mx-auto">
             <Building2 className="size-7" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#141D18]">
+            <h3 className="text-base font-bold text-[#231419]">
               Failed to load properties
             </h3>
             <p className="text-xs md:text-sm text-[#6B7280] max-w-sm mx-auto">
@@ -170,18 +170,18 @@ export default function PropertyCard() {
             variant="outline"
             size="sm"
             onClick={() => refetch()}
-            className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 font-semibold cursor-pointer"
+            className="rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 font-semibold cursor-pointer"
           >
             Try Again
           </Button>
         </div>
       ) : properties.length === 0 ? (
-        <div className="rounded-2xl border border-[#EBE5D8] p-12 text-center bg-white shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
-          <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
+        <div className="rounded-2xl border border-[#EFE7DD] p-12 text-center bg-white shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-4">
+          <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center mx-auto">
             <Home className="size-7" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#141D18]">
+            <h3 className="text-base font-bold text-[#231419]">
               {searchTerm
                 ? "No matching properties found"
                 : "No properties listed yet"}
@@ -197,7 +197,7 @@ export default function PropertyCard() {
               variant="outline"
               size="sm"
               onClick={handleResetSearch}
-              className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 font-semibold cursor-pointer"
+              className="rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 font-semibold cursor-pointer"
             >
               Clear Search Filter
             </Button>
@@ -217,13 +217,13 @@ export default function PropertyCard() {
             return (
               <div
                 key={property.id}
-                className="group rounded-2xl border border-[#EBE5D8] overflow-hidden bg-white shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_10px_24px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 hover:border-[#D6CFC0] transition-all duration-200 flex flex-col justify-between"
+                className="group rounded-2xl border border-[#EFE7DD] overflow-hidden bg-white shadow-[0_2px_10px_rgba(74,18,36,0.03)] hover:shadow-[0_10px_24px_rgba(74,18,36,0.08)] hover:-translate-y-0.5 hover:border-[#DFD3C6] transition-all duration-200 flex flex-col justify-between"
               >
                 {/* Card Top: Image Area */}
                 <div>
                   <Link
                     href={`/properties/${property.id}`}
-                    className="block relative h-52 w-full bg-[#FAF7F0] overflow-hidden cursor-pointer"
+                    className="block relative h-52 w-full bg-[#FBF6EE] overflow-hidden cursor-pointer"
                   >
                     {thumbnail ? (
                       <Image
@@ -233,13 +233,13 @@ export default function PropertyCard() {
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#1C6440]/40 bg-[#DCEFE0]/40">
+                      <div className="w-full h-full flex items-center justify-center text-[#4A1224]/40 bg-[#F4E1E4]/40">
                         <Building2 className="w-10 h-10" />
                       </div>
                     )}
 
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#141D18]/65 via-transparent to-[#141D18]/20 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#231419]/65 via-transparent to-[#231419]/20 pointer-events-none" />
 
                     {/* Top Badges: Availability & Photo count */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
@@ -247,23 +247,23 @@ export default function PropertyCard() {
                         className={cn(
                           "text-xs font-semibold px-2.5 py-0.5 rounded-full shadow-xs",
                           property.isAvailable
-                            ? "bg-[#DCEFE0] text-[#1C6440]"
-                            : "bg-[#F4DAD5] text-[#DF6153]",
+                            ? "bg-[#F4E1E4] text-[#4A1224]"
+                            : "bg-[#F4E1E4] text-[#B84A58]",
                         )}
                       >
                         {property.isAvailable ? "Available" : "Booked"}
                       </span>
 
                       {property.imageUrl && property.imageUrl.length > 1 && (
-                        <span className="flex items-center gap-1 bg-[#141D18]/75 backdrop-blur-xs text-white text-xs px-2.5 py-0.5 rounded-full font-medium">
-                          <ImageIcon className="w-3 h-3 text-[#FBE9C4]" />
+                        <span className="flex items-center gap-1 bg-[#231419]/75 backdrop-blur-xs text-white text-xs px-2.5 py-0.5 rounded-full font-medium">
+                          <ImageIcon className="w-3 h-3 text-[#F6EAD9]" />
                           {property.imageUrl.length} Photos
                         </span>
                       )}
                     </div>
 
                     {/* Bottom Rent Badge inside Image */}
-                    <div className="absolute bottom-3 left-3 bg-[#141D18]/80 backdrop-blur-xs text-white px-3 py-1 rounded-xl">
+                    <div className="absolute bottom-3 left-3 bg-[#231419]/80 backdrop-blur-xs text-white px-3 py-1 rounded-xl">
                       <span className="text-base font-bold tracking-tight text-white tabular-nums">
                         ৳{property.rentPrice?.toLocaleString()}
                       </span>
@@ -278,7 +278,7 @@ export default function PropertyCard() {
                   <div className="p-5 space-y-3">
                     <Link href={`/properties/${property.id}`}>
                       <h3
-                        className="font-bold text-base text-[#141D18] line-clamp-1 group-hover:text-[#1C6440] transition-colors cursor-pointer"
+                        className="font-bold text-base text-[#231419] line-clamp-1 group-hover:text-[#4A1224] transition-colors cursor-pointer"
                         title={property.title}
                       >
                         {property.title}
@@ -286,19 +286,19 @@ export default function PropertyCard() {
                     </Link>
 
                     <div className="flex items-center gap-1.5 text-xs md:text-sm text-[#6B7280]">
-                      <MapPin className="size-3.5 text-[#DF6153] shrink-0" />
+                      <MapPin className="size-3.5 text-[#B84A58] shrink-0" />
                       <span className="truncate">
                         {property.address}, {property.city}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2 pt-0.5">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#DCEAF8]/75 text-xs text-[#427AB1] font-semibold">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5E9DC]/75 text-xs text-[#7A283C] font-semibold">
                         <BedDouble className="size-3.5" />
                         <span>{property.totalRooms} Rooms</span>
                       </span>
                       {property.city && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FBE9C4]/75 text-xs text-[#B87D14] font-semibold">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F6EAD9]/75 text-xs text-[#9A6E35] font-semibold">
                           {property.city}
                         </span>
                       )}
@@ -313,14 +313,14 @@ export default function PropertyCard() {
                         {property.amenities.slice(0, 3).map((amenity) => (
                           <span
                             key={amenity}
-                            className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-[#FAF7F0] text-[#4B5563] font-medium border border-[#EBE5D8]"
+                            className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-[#FBF6EE] text-[#4B5563] font-medium border border-[#EFE7DD]"
                           >
-                            <Sparkles className="w-2.5 h-2.5 text-[#1C6440]" />
+                            <Sparkles className="w-2.5 h-2.5 text-[#4A1224]" />
                             {amenity}
                           </span>
                         ))}
                         {property.amenities.length > 3 && (
-                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#DCEFE0]/60 text-[#1C6440] font-semibold">
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F4E1E4]/60 text-[#4A1224] font-semibold">
                             +{property.amenities.length - 3}
                           </span>
                         )}
@@ -331,20 +331,20 @@ export default function PropertyCard() {
 
                 {/* Card Bottom: Landlord Info & View Button */}
                 <div className="p-5 pt-0">
-                  <div className="pt-3.5 border-t border-[#F0ECE3] flex items-center justify-between gap-3">
+                  <div className="pt-3.5 border-t border-[#F3ECE4] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <Avatar className="h-8 w-8 border border-[#EBE5D8] shrink-0">
+                      <Avatar className="h-8 w-8 border border-[#EFE7DD] shrink-0">
                         {landlordAvatar && <AvatarImage src={landlordAvatar} />}
-                        <AvatarFallback className="text-[11px] font-bold bg-[#DCEFE0] text-[#1C6440]">
+                        <AvatarFallback className="text-[11px] font-bold bg-[#F4E1E4] text-[#4A1224]">
                           {landlordName.slice(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1">
-                          <p className="text-xs font-bold text-[#141D18] truncate max-w-[110px]">
+                          <p className="text-xs font-bold text-[#231419] truncate max-w-[110px]">
                             {landlordName}
                           </p>
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#1C6440] shrink-0" />
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#4A1224] shrink-0" />
                         </div>
                         <p className="text-[11px] text-[#6B7280]">
                           Verified Landlord
@@ -354,7 +354,7 @@ export default function PropertyCard() {
 
                     <Link
                       href={`/properties/${property.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs md:text-sm h-9 px-4 font-semibold rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white transition-colors shrink-0"
+                      className="inline-flex items-center gap-1.5 text-xs md:text-sm h-9 px-4 font-semibold rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white transition-colors shrink-0"
                     >
                       <span>View</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -369,11 +369,11 @@ export default function PropertyCard() {
 
       {/* Pagination Controls */}
       {meta.totalPages > 1 && (
-        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)] flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs md:text-sm text-[#6B7280]">
             Showing Page{" "}
-            <span className="font-bold text-[#141D18]">{meta.page}</span> of{" "}
-            <span className="font-bold text-[#141D18]">{meta.totalPages}</span>{" "}
+            <span className="font-bold text-[#231419]">{meta.page}</span> of{" "}
+            <span className="font-bold text-[#231419]">{meta.totalPages}</span>{" "}
             (Total {meta.total} properties)
           </p>
 
@@ -383,7 +383,7 @@ export default function PropertyCard() {
               size="sm"
               disabled={meta.page <= 1}
               onClick={() => handlePageChange(meta.page - 1)}
-              className="h-9 px-3 text-xs gap-1 rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+              className="h-9 px-3 text-xs gap-1 rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span>Previous</span>
@@ -406,8 +406,8 @@ export default function PropertyCard() {
                       className={cn(
                         "h-9 w-9 text-xs p-0 font-bold rounded-xl cursor-pointer",
                         pageNumber === meta.page
-                          ? "bg-[#1C6440] text-white border-[#1C6440] hover:bg-[#165134] hover:text-white"
-                          : "border-[#EBE5D8] text-[#2A332E] hover:bg-[#DCEFE0]/60 hover:text-[#1C6440]",
+                          ? "bg-[#4A1224] text-white border-[#4A1224] hover:bg-[#3B0D1D] hover:text-white"
+                          : "border-[#EFE7DD] text-[#3B282E] hover:bg-[#F4E1E4]/60 hover:text-[#4A1224]",
                       )}
                     >
                       {pageNumber}
@@ -436,7 +436,7 @@ export default function PropertyCard() {
               size="sm"
               disabled={meta.page >= meta.totalPages}
               onClick={() => handlePageChange(meta.page + 1)}
-              className="h-9 px-3 text-xs gap-1 rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+              className="h-9 px-3 text-xs gap-1 rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" />

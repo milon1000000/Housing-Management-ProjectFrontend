@@ -166,13 +166,13 @@ export function UpdateProfileDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[480px] p-0 overflow-hidden rounded-2xl border border-[#EBE5D8] bg-white">
+      <DialogContent className="sm:max-w-[480px] p-0 overflow-hidden rounded-2xl border border-[#EFE7DD] bg-white">
         {/* Dark Forest Green Header */}
         <div
           className="p-6 text-white"
           style={{
             background:
-              "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+              "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
           }}
         >
           <DialogHeader className="text-left space-y-1">
@@ -187,15 +187,15 @@ export function UpdateProfileDialog({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {/* Avatar Upload & Preview */}
-          <div className="flex flex-col items-center justify-center gap-3 p-4 rounded-2xl bg-[#FAF7F0] border border-[#EBE5D8]">
+          <div className="flex flex-col items-center justify-center gap-3 p-4 rounded-2xl bg-[#FBF6EE] border border-[#EFE7DD]">
             <div className="relative">
-              <Avatar className="h-24 w-24 border-2 border-[#DCEFE0] shadow-sm">
+              <Avatar className="h-24 w-24 border-2 border-[#F4E1E4] shadow-sm">
                 <AvatarImage
                   src={previewUrl || user?.imageUrl}
                   alt={user?.name}
                   className="object-cover"
                 />
-                <AvatarFallback className="bg-[#DCEFE0] text-xl font-bold text-[#1C6440]">
+                <AvatarFallback className="bg-[#F4E1E4] text-xl font-bold text-[#4A1224]">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -204,7 +204,7 @@ export function UpdateProfileDialog({
                 type="button"
                 aria-label="Upload profile image"
                 onClick={() => fileInputRef.current?.click()}
-                className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full bg-[#1C6440] text-white shadow transition hover:bg-[#165134] focus:outline-none focus:ring-2 focus:ring-[#1C6440] cursor-pointer"
+                className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full bg-[#4A1224] text-white shadow transition hover:bg-[#3B0D1D] focus:outline-none focus:ring-2 focus:ring-[#4A1224] cursor-pointer"
               >
                 <Camera className="h-4 w-4" />
               </button>
@@ -227,7 +227,7 @@ export function UpdateProfileDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="name"
-                className="text-xs font-semibold text-[#2A332E]"
+                className="text-xs font-semibold text-[#3B282E]"
               >
                 Full Name
               </Label>
@@ -237,14 +237,14 @@ export function UpdateProfileDialog({
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your full name"
                 required
-                className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
               />
             </div>
 
             <div className="space-y-1.5">
               <Label
                 htmlFor="contactNumber"
-                className="text-xs font-semibold text-[#2A332E]"
+                className="text-xs font-semibold text-[#3B282E]"
               >
                 Contact Number
               </Label>
@@ -253,14 +253,14 @@ export function UpdateProfileDialog({
                 value={contactNumber}
                 onChange={(e) => setContactNumber(e.target.value)}
                 placeholder="e.g. +8801700000000"
-                className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
               />
             </div>
 
             <div className="space-y-1.5">
               <Label
                 htmlFor="address"
-                className="text-xs font-semibold text-[#2A332E]"
+                className="text-xs font-semibold text-[#3B282E]"
               >
                 Address
               </Label>
@@ -269,25 +269,25 @@ export function UpdateProfileDialog({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g. Dhaka, Bangladesh"
-                className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
               />
             </div>
           </div>
 
-          <DialogFooter className="pt-3 border-t border-[#F0ECE3] gap-2">
+          <DialogFooter className="pt-3 border-t border-[#F3ECE4] gap-2">
             <Button
               type="button"
               variant="outline"
               disabled={isPending}
               onClick={() => onOpenChange(false)}
-              className="rounded-xl border-[#EBE5D8] text-[#4B5563] hover:bg-[#FAF7F0] cursor-pointer"
+              className="rounded-xl border-[#EFE7DD] text-[#4B5563] hover:bg-[#FBF6EE] cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={isPending}
-              className="rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white font-semibold gap-1.5 cursor-pointer"
+              className="rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white font-semibold gap-1.5 cursor-pointer"
             >
               {isPending ? (
                 <>

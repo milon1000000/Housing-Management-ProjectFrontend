@@ -28,36 +28,36 @@ const tonePalette: Record<
   }
 > = {
   green: {
-    badgeBg: "#DCEFE0",
-    badgeText: "#1C6440",
-    stroke: "#1C6440",
-    fill: "#DCEFE0",
+    badgeBg: "#F5E9DC",
+    badgeText: "#6E3F2C",
+    stroke: "#4A1224",
+    fill: "#EAD3D8",
   },
   coral: {
-    badgeBg: "#F4DAD5",
-    badgeText: "#DF6153",
-    stroke: "#DF6153",
-    fill: "#F4DAD5",
+    badgeBg: "#F4E1E4",
+    badgeText: "#A44458",
+    stroke: "#A44458",
+    fill: "#F4E1E4",
   },
   blue: {
-    badgeBg: "#DCEAF8",
-    badgeText: "#5E99D1",
-    stroke: "#5E99D1",
-    fill: "#DCEAF8",
+    badgeBg: "#F6EAD9",
+    badgeText: "#8F6432",
+    stroke: "#8C3246",
+    fill: "#F4E1E4",
   },
   amber: {
-    badgeBg: "#FBE9C4",
-    badgeText: "#EBAF3E",
-    stroke: "#EBAF3E",
-    fill: "#FBE9C4",
+    badgeBg: "#F6EAD9",
+    badgeText: "#9A6E35",
+    stroke: "#C99E64",
+    fill: "#F6EAD9",
   },
 };
 
 const subToneClass: Record<NonNullable<StatCardProps["subTone"]>, string> = {
-  positive: "text-[#1C6440]",
-  negative: "text-[#DF6153]",
-  amber: "text-[#B87D14]",
-  blue: "text-[#427AB1]",
+  positive: "text-[#3D6E4E]",
+  negative: "text-[#B84A58]",
+  amber: "text-[#9A6E35]",
+  blue: "text-[#8C3246]",
   neutral: "text-[#6B7280]",
 };
 
@@ -128,7 +128,7 @@ function MiniSparkline({
   );
 }
 
-const barColors = ["#DCEFE0", "#5E99D1", "#1C6440", "#DF6153", "#EBAF3E"];
+const barColors = ["#D8B78E", "#B68B56", "#7C2D42", "#451122", "#C99E64"];
 
 function MiniBars({ values }: { values: number[] }) {
   const safe = values.length >= 4 ? values.slice(0, 5) : [45, 72, 95, 58, 82];
@@ -172,14 +172,14 @@ export function StatCard({
   const card = (
     <div
       className={cn(
-        "group rounded-2xl border border-[#EBE5D8] bg-white p-5 transition-all duration-200",
-        "shadow-[0_2px_10px_rgba(28,100,64,0.03)]",
+        "group rounded-2xl border border-[#EFE7DD] bg-white p-5 transition-all duration-200",
+        "shadow-[0_2px_10px_rgba(74,18,36,0.03)]",
         href &&
-          "hover:shadow-[0_8px_22px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 hover:border-[#D6CFC0]",
+          "hover:shadow-[0_8px_22px_rgba(74,18,36,0.08)] hover:-translate-y-0.5 hover:border-[#DFD3C6]",
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs md:text-sm font-medium text-[#2A332E] truncate">
+        <span className="text-xs md:text-sm font-medium text-[#3B282E] truncate">
           {title}
         </span>
         <div
@@ -194,7 +194,7 @@ export function StatCard({
       </div>
 
       <div className="mt-3 flex items-end justify-between gap-3">
-        <div className="text-[26px] font-bold tracking-tight text-[#141D18] tabular-nums leading-none truncate">
+        <div className="text-[26px] font-bold tracking-tight text-[#231419] tabular-nums leading-none truncate">
           {value}
         </div>
 

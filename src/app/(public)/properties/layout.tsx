@@ -8,7 +8,7 @@ export default function PropertiesLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF7F0] text-[#141D18]">
+    <div className="flex flex-col min-h-screen bg-[#FBF6EE] text-[#231419]">
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

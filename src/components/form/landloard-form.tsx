@@ -76,22 +76,22 @@ export default function LandlordForm() {
         className="relative overflow-hidden px-6 py-6 text-white text-center"
         style={{
           background:
-            "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+            "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
         }}
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-12 -right-12 size-40 rounded-full opacity-20"
           style={{
-            background: "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+            background: "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
           }}
         />
         <div className="relative z-10 flex flex-col items-center gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#FBE9C4] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#F6EAD9] hover:text-white transition-colors"
           >
-            <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#DCEFE0]">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#F4E1E4]">
               <Home className="size-4" />
             </span>
             <span>HousingManagement</span>
@@ -115,8 +115,8 @@ export default function LandlordForm() {
           }}
         >
           <FieldGroup className="gap-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1C6440]">
-              <span className="size-6 rounded-lg bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4A1224]">
+              <span className="size-6 rounded-lg bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center">
                 <UserCheck className="size-3.5" />
               </span>
               <span>Personal Information</span>
@@ -133,7 +133,7 @@ export default function LandlordForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Full Name
                     </FieldLabel>
@@ -145,7 +145,7 @@ export default function LandlordForm() {
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -166,7 +166,7 @@ export default function LandlordForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Email Address
                     </FieldLabel>
@@ -180,7 +180,7 @@ export default function LandlordForm() {
                       onChange={(e) => field.handleChange(e.target.value)}
                       autoComplete="email"
                       aria-invalid={isInvalid}
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -201,7 +201,7 @@ export default function LandlordForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Contact Number
                     </FieldLabel>
@@ -214,7 +214,7 @@ export default function LandlordForm() {
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -224,10 +224,10 @@ export default function LandlordForm() {
               }}
             </form.Field>
 
-            <div className="h-px bg-[#F0ECE3] my-1" />
+            <div className="h-px bg-[#F3ECE4] my-1" />
 
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B87D14]">
-              <span className="size-6 rounded-lg bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#9A6E35]">
+              <span className="size-6 rounded-lg bg-[#F6EAD9] text-[#9A6E35] flex items-center justify-center">
                 <ShieldCheck className="size-3.5" />
               </span>
               <span>Verification &amp; Address</span>
@@ -244,7 +244,7 @@ export default function LandlordForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       Address
                     </FieldLabel>
@@ -256,7 +256,7 @@ export default function LandlordForm() {
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -277,7 +277,7 @@ export default function LandlordForm() {
                   <Field data-invalid={isInvalid}>
                     <FieldLabel
                       htmlFor={field.name}
-                      className="text-xs font-semibold text-[#2A332E]"
+                      className="text-xs font-semibold text-[#3B282E]"
                     >
                       NID or Passport Number
                     </FieldLabel>
@@ -289,7 +289,7 @@ export default function LandlordForm() {
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
-                      className="h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
+                      className="h-10 rounded-xl border-[#EFE7DD] bg-[#FBF6EE]/70 text-sm text-[#231419] placeholder:text-[#6B7280] focus-visible:border-[#4A1224] focus-visible:ring-[#4A1224]/20"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -302,7 +302,7 @@ export default function LandlordForm() {
             <Button
               disabled={isPending}
               type="submit"
-              className="w-full h-11 mt-2 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white font-semibold cursor-pointer"
+              className="w-full h-11 mt-2 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white font-semibold cursor-pointer"
             >
               {isPending ? (
                 <span className="flex items-center gap-2">
@@ -319,7 +319,7 @@ export default function LandlordForm() {
           Already registered?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#1C6440] underline-offset-4 hover:underline"
+            className="font-semibold text-[#4A1224] underline-offset-4 hover:underline"
           >
             Login
           </Link>

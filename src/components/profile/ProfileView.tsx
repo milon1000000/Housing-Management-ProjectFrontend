@@ -32,20 +32,20 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0]">
+      <div className="min-h-screen bg-[#FBF6EE]">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-6 animate-pulse">
-          <div className="h-48 rounded-2xl sm:rounded-3xl bg-[#1C6440]/15" />
+          <div className="h-48 rounded-2xl sm:rounded-3xl bg-[#4A1224]/15" />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((n) => (
               <div
                 key={n}
-                className="h-28 rounded-2xl bg-white border border-[#EBE5D8]"
+                className="h-28 rounded-2xl bg-white border border-[#EFE7DD]"
               />
             ))}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="h-72 rounded-2xl bg-white border border-[#EBE5D8]" />
-            <div className="h-72 rounded-2xl bg-white border border-[#EBE5D8]" />
+            <div className="h-72 rounded-2xl bg-white border border-[#EFE7DD]" />
+            <div className="h-72 rounded-2xl bg-white border border-[#EFE7DD]" />
           </div>
         </div>
       </div>
@@ -54,12 +54,12 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
 
   if (!user) {
     return (
-      <div className="min-h-[65vh] bg-[#FAF7F0] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full rounded-2xl border border-[#EBE5D8] bg-white p-10 text-center space-y-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
-          <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+      <div className="min-h-[65vh] bg-[#FBF6EE] flex items-center justify-center px-4 py-16">
+        <div className="max-w-md w-full rounded-2xl border border-[#EFE7DD] bg-white p-10 text-center space-y-4 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#F4E1E4] text-[#B84A58] flex items-center justify-center mx-auto">
             <AlertCircle className="size-7" />
           </div>
-          <h2 className="text-xl font-bold text-[#141D18]">
+          <h2 className="text-xl font-bold text-[#231419]">
             User Data Not Found
           </h2>
           <p className="text-xs md:text-sm text-[#6B7280]">
@@ -69,13 +69,13 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
             <Button
               variant="outline"
               onClick={() => window.location.reload()}
-              className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 font-semibold cursor-pointer"
+              className="rounded-xl border-[#EFE7DD] text-[#4A1224] hover:bg-[#F4E1E4]/60 font-semibold cursor-pointer"
             >
               Try Again
             </Button>
             <Link
               href="/login"
-              className="inline-flex items-center px-5 py-2 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center px-5 py-2 rounded-xl bg-[#4A1224] hover:bg-[#3B0D1D] text-white text-sm font-semibold transition-colors"
             >
               Sign In
             </Link>
@@ -120,14 +120,14 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
   const isActive = user.status === "ACTIVE";
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#141D18] pb-16">
+    <div className="min-h-screen bg-[#FBF6EE] text-[#231419] pb-16">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:py-8 sm:px-6 lg:px-8 space-y-6">
         {/* 1. Dashboard-Style Dark Forest Green Profile Hero Banner */}
         <section
-          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-9 text-white shadow-[0_12px_36px_rgba(28,100,64,0.18)]"
+          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-9 text-white shadow-[0_12px_36px_rgba(74,18,36,0.18)]"
           style={{
             background:
-              "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+              "linear-gradient(135deg, #3A0D1C 0%, #4E1528 52%, #6E283D 100%)",
           }}
         >
           <div
@@ -135,7 +135,7 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
             className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
             style={{
               background:
-                "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+                "radial-gradient(circle, #F4E1E4 0%, transparent 70%)",
             }}
           />
           <div
@@ -143,7 +143,7 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
             className="pointer-events-none absolute -bottom-24 left-1/3 size-80 rounded-full opacity-15"
             style={{
               background:
-                "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+                "radial-gradient(circle, #C99E64 0%, transparent 72%)",
             }}
           />
 
@@ -155,7 +155,7 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
                   alt={user.name}
                   className="object-cover"
                 />
-                <AvatarFallback className="rounded-2xl bg-white/15 text-2xl font-bold text-[#FBE9C4]">
+                <AvatarFallback className="rounded-2xl bg-white/15 text-2xl font-bold text-[#F6EAD9]">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -166,26 +166,26 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
                     className={cn(
                       "inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full capitalize",
                       isActive
-                        ? "bg-[#DCEFE0] text-[#1C6440]"
-                        : "bg-[#F4DAD5] text-[#DF6153]",
+                        ? "bg-[#F4E1E4] text-[#4A1224]"
+                        : "bg-[#F4E1E4] text-[#B84A58]",
                     )}
                   >
                     <span
                       className={cn(
                         "size-1.5 rounded-full",
-                        isActive ? "bg-[#1C6440]" : "bg-[#DF6153]",
+                        isActive ? "bg-[#4A1224]" : "bg-[#B84A58]",
                       )}
                     />
                     {user.status.toLowerCase()}
                   </span>
 
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-[#FBE9C4] border border-white/15">
-                    <UserCheck className="size-3.5 text-[#EBAF3E]" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-[#F6EAD9] border border-white/15">
+                    <UserCheck className="size-3.5 text-[#C99E64]" />
                     {user.role}
                   </span>
 
                   {user.emailVerified && (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-white/10 text-[#DCEFE0] border border-white/15">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-white/10 text-[#F4E1E4] border border-white/15">
                       <CheckCircle2 className="size-3.5" />
                       Verified Email
                     </span>
@@ -197,7 +197,7 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
                 </h1>
 
                 <p className="text-xs sm:text-sm text-white/80 flex items-center justify-center sm:justify-start gap-1.5">
-                  <Mail className="size-4 text-[#EBAF3E] shrink-0" />
+                  <Mail className="size-4 text-[#C99E64] shrink-0" />
                   <span>{user.email}</span>
                 </p>
               </div>
@@ -207,7 +207,7 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
               <Button
                 type="button"
                 onClick={() => setIsEditDialogOpen(true)}
-                className="h-10 px-5 rounded-xl bg-[#EBAF3E] hover:bg-[#DF9E28] text-[#141D18] font-bold text-xs sm:text-sm gap-2 cursor-pointer"
+                className="h-10 px-5 rounded-xl bg-[#C99E64] hover:bg-[#B78A4F] text-[#231419] font-bold text-xs sm:text-sm gap-2 cursor-pointer"
               >
                 <Edit3 className="size-4" />
                 <span>Edit Profile</span>
@@ -217,7 +217,7 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
                 href={dashboardHref}
                 className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm transition-colors"
               >
-                <LayoutDashboard className="size-4 text-[#DCEFE0]" />
+                <LayoutDashboard className="size-4 text-[#F4E1E4]" />
                 <span>Dashboard</span>
               </Link>
             </div>
@@ -226,24 +226,24 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
 
         {/* 2. 4-Tone Dashboard KPI Summary Row */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-[#6B7280]">
                 Account Role
               </span>
-              <span className="size-8 rounded-lg bg-[#DCEAF8] text-[#5E99D1] flex items-center justify-center">
+              <span className="size-8 rounded-lg bg-[#F5E9DC] text-[#8C3246] flex items-center justify-center">
                 <UserCheck className="size-4" />
               </span>
             </div>
-            <p className="mt-2.5 text-lg sm:text-xl font-bold text-[#141D18] capitalize">
+            <p className="mt-2.5 text-lg sm:text-xl font-bold text-[#231419] capitalize">
               {user.role.toLowerCase()}
             </p>
-            <p className="mt-1 text-xs font-medium text-[#427AB1]">
+            <p className="mt-1 text-xs font-medium text-[#7A283C]">
               Portal access level
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-[#6B7280]">
                 Email Status
@@ -252,8 +252,8 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
                 className={cn(
                   "size-8 rounded-lg flex items-center justify-center",
                   user.emailVerified
-                    ? "bg-[#DCEFE0] text-[#1C6440]"
-                    : "bg-[#FBE9C4] text-[#B87D14]",
+                    ? "bg-[#F4E1E4] text-[#4A1224]"
+                    : "bg-[#F6EAD9] text-[#9A6E35]",
                 )}
               >
                 {user.emailVerified ? (
@@ -266,7 +266,7 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
             <p
               className={cn(
                 "mt-2.5 text-lg sm:text-xl font-bold",
-                user.emailVerified ? "text-[#1C6440]" : "text-[#B87D14]",
+                user.emailVerified ? "text-[#4A1224]" : "text-[#9A6E35]",
               )}
             >
               {user.emailVerified ? "Verified" : "Unverified"}
@@ -276,36 +276,36 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-[#6B7280]">
                 Sign-In Method
               </span>
-              <span className="size-8 rounded-lg bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center">
+              <span className="size-8 rounded-lg bg-[#F6EAD9] text-[#9A6E35] flex items-center justify-center">
                 <KeyRound className="size-4" />
               </span>
             </div>
-            <p className="mt-2.5 text-lg sm:text-xl font-bold text-[#141D18] truncate">
+            <p className="mt-2.5 text-lg sm:text-xl font-bold text-[#231419] truncate">
               {user.authProvider === "GOOGLE" ? "Google" : "Email"}
             </p>
-            <p className="mt-1 text-xs font-medium text-[#B87D14]">
+            <p className="mt-1 text-xs font-medium text-[#9A6E35]">
               Auth provider
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="rounded-2xl border border-[#EFE7DD] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(74,18,36,0.03)]">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-[#6B7280]">
                 Member Since
               </span>
-              <span className="size-8 rounded-lg bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center">
+              <span className="size-8 rounded-lg bg-[#F4E1E4] text-[#B84A58] flex items-center justify-center">
                 <Calendar className="size-4" />
               </span>
             </div>
-            <p className="mt-2.5 text-lg sm:text-xl font-bold text-[#141D18] truncate">
+            <p className="mt-2.5 text-lg sm:text-xl font-bold text-[#231419] truncate">
               {joinDate}
             </p>
-            <p className="mt-1 text-xs font-medium text-[#DF6153]">
+            <p className="mt-1 text-xs font-medium text-[#B84A58]">
               Registration date
             </p>
           </div>
@@ -314,13 +314,13 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
         {/* 3. Detailed Info Cards */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Account Details Card */}
-          <div className="rounded-2xl border border-[#EBE5D8] bg-white p-6 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-5">
-            <div className="flex items-center gap-3 pb-4 border-b border-[#F0ECE3]">
-              <div className="size-10 rounded-xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center shrink-0">
+          <div className="rounded-2xl border border-[#EFE7DD] bg-white p-6 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-5">
+            <div className="flex items-center gap-3 pb-4 border-b border-[#F3ECE4]">
+              <div className="size-10 rounded-xl bg-[#F4E1E4] text-[#4A1224] flex items-center justify-center shrink-0">
                 <UserCheck className="size-5" />
               </div>
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-[#141D18]">
+                <h2 className="text-base sm:text-lg font-bold text-[#231419]">
                   Account Details
                 </h2>
                 <p className="text-xs text-[#6B7280]">
@@ -330,47 +330,47 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                 <span className="text-xs text-[#6B7280] font-medium">
                   User Role
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#DCEAF8] text-[#427AB1] text-xs font-bold tracking-wide">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F5E9DC] text-[#7A283C] text-xs font-bold tracking-wide">
                   {user.role}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                 <span className="text-xs text-[#6B7280] font-medium flex items-center gap-2">
-                  <Phone className="size-3.5 text-[#5E99D1]" /> Contact Number
+                  <Phone className="size-3.5 text-[#8C3246]" /> Contact Number
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-[#141D18] font-mono">
+                <span className="text-xs sm:text-sm font-bold text-[#231419] font-mono">
                   {contactNumber || "Not provided"}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                 <span className="text-xs text-[#6B7280] font-medium flex items-center gap-2 shrink-0">
-                  <MapPin className="size-3.5 text-[#DF6153]" /> Address
+                  <MapPin className="size-3.5 text-[#B84A58]" /> Address
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-[#141D18] text-right truncate max-w-[220px]">
+                <span className="text-xs sm:text-sm font-bold text-[#231419] text-right truncate max-w-[220px]">
                   {address || "Not provided"}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                 <span className="text-xs text-[#6B7280] font-medium">
                   Auth Provider
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-[#141D18]">
+                <span className="text-xs sm:text-sm font-bold text-[#231419]">
                   {user.authProvider}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                 <span className="text-xs text-[#6B7280] font-medium flex items-center gap-2">
-                  <Calendar className="size-3.5 text-[#1C6440]" /> Joined Date
+                  <Calendar className="size-3.5 text-[#4A1224]" /> Joined Date
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-[#141D18]">
+                <span className="text-xs sm:text-sm font-bold text-[#231419]">
                   {joinDate}
                 </span>
               </div>
@@ -378,14 +378,14 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
           </div>
 
           {/* Security & Status Card */}
-          <div className="rounded-2xl border border-[#EBE5D8] bg-white p-6 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-5 flex flex-col justify-between">
+          <div className="rounded-2xl border border-[#EFE7DD] bg-white p-6 shadow-[0_2px_10px_rgba(74,18,36,0.03)] space-y-5 flex flex-col justify-between">
             <div className="space-y-5">
-              <div className="flex items-center gap-3 pb-4 border-b border-[#F0ECE3]">
-                <div className="size-10 rounded-xl bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 pb-4 border-b border-[#F3ECE4]">
+                <div className="size-10 rounded-xl bg-[#F6EAD9] text-[#9A6E35] flex items-center justify-center shrink-0">
                   <ShieldCheck className="size-5" />
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-lg font-bold text-[#141D18]">
+                  <h2 className="text-base sm:text-lg font-bold text-[#231419]">
                     Security &amp; Status
                   </h2>
                   <p className="text-xs text-[#6B7280]">
@@ -395,37 +395,37 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
               </div>
 
               <div className="space-y-3 text-sm">
-                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                   <span className="text-xs text-[#6B7280] font-medium">
                     Email Verified
                   </span>
                   {user.emailVerified ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F4E1E4] text-[#4A1224] text-xs font-semibold">
                       <CheckCircle2 className="size-3.5" /> Verified
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBE9C4] text-[#B87D14] text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F6EAD9] text-[#9A6E35] text-xs font-semibold">
                       <XCircle className="size-3.5" /> Unverified
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                   <span className="text-xs text-[#6B7280] font-medium">
                     Password Update
                   </span>
                   {user.needPasswordChange ? (
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F4DAD5] text-[#DF6153] text-xs font-semibold">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F4E1E4] text-[#B84A58] text-xs font-semibold">
                       Required
                     </span>
                   ) : (
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-xs font-semibold">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F4E1E4] text-[#4A1224] text-xs font-semibold">
                       Up to Date
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FBF6EE] border border-[#EFE7DD]">
                   <span className="text-xs text-[#6B7280] font-medium">
                     Account Status
                   </span>
@@ -433,8 +433,8 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
                     className={cn(
                       "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold",
                       isActive
-                        ? "bg-[#DCEFE0] text-[#1C6440]"
-                        : "bg-[#F4DAD5] text-[#DF6153]",
+                        ? "bg-[#F4E1E4] text-[#4A1224]"
+                        : "bg-[#F4E1E4] text-[#B84A58]",
                     )}
                   >
                     {user.status}
@@ -443,10 +443,10 @@ export function ProfileView({ user, isLoading }: ProfileViewProps) {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#DCEFE0]/45 border border-[#1C6440]/15 flex items-start gap-3">
-              <ShieldCheck className="size-5 text-[#1C6440] shrink-0 mt-0.5" />
+            <div className="p-4 rounded-xl bg-[#F4E1E4]/45 border border-[#4A1224]/15 flex items-start gap-3">
+              <ShieldCheck className="size-5 text-[#4A1224] shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <p className="text-xs font-bold text-[#141D18]">
+                <p className="text-xs font-bold text-[#231419]">
                   Profile Protection Active
                 </p>
                 <p className="text-xs text-[#4B5563] leading-relaxed">
