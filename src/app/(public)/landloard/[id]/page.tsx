@@ -8,8 +8,8 @@ export default async function SingleLandlordPage({ params }: PageProps) {
   const { id } = await params;
 
   return (
-    <main className="min-h-screen bg-slate-50/50 dark:bg-background py-10">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#141D18] py-6 sm:py-8">
       <SingleLandlord id={id} />
-    </main>
+    </div>
   );
 }

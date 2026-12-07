@@ -777,7 +777,7 @@ export default function MyPayments() {
               <div className="p-5 rounded-2xl border bg-muted/30 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1">
                   <p className="text-xs font-medium text-muted-foreground">Paid Amount</p>
-                  <p className="text-3xl font-black text-foreground">
+                  <p className="text-3xl font-bold text-foreground">
                     ৳{Number(selectedPayment.amount || 0).toLocaleString()}
                   </p>
                 </div>

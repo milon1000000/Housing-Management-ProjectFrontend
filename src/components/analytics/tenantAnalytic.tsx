@@ -1,32 +1,31 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Calendar,
+  Home,
+  TrendingUp,
+} from "lucide-react";
 import { useGetTenantAnalytics } from "@/hooks/analytics.hook";
-import { TenantAnalyticsData } from "@/types/analytics.type";
-import { StatCard } from "./stat-card";
+import { useGetMyBookings } from "@/hooks/booking.hook";
+import { useGetMyPayments } from "@/hooks/payment.hook";
+import type { TenantAnalyticsData } from "@/types/analytics.type";
+import type { Booking } from "@/types/booking.type";
+import type { PaymentRecord } from "@/types/payment.type";
+import { AnalyticsError } from "./analytics-error";
 import { AnalyticsHeader } from "./analytics-header";
 import { AnalyticsSkeleton } from "./analytics-skeleton";
-import { AnalyticsError } from "./analytics-error";
-import {
-  Calendar,
-  CheckCircle2,
-  Clock,
-  CreditCard,
-  XCircle,
-  AlertOctagon,
-  ArrowRight,
-  Receipt,
-  Home,
-  ShieldCheck,
-  TrendingDown,
-} from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "cn";
+import { buildMonthlyTrendPoints, extractArray } from "./chart-helpers";
+import { DonutBreakdownCard } from "./donut-breakdown-card";
+import { StatCard } from "./stat-card";
+import { TrendAreaChartCard, type TrendSeriesView } from "./trend-area-chart";
 
 export default function TenantAnalytic() {
   const { data, isPending, isError, refetch, isFetching } =
     useGetTenantAnalytics();
+  const { data: myBookingsRes } = useGetMyBookings({ page: 1, limit: 100 });
+  const { data: myPaymentsRes } = useGetMyPayments({ page: 1, limit: 100 });
 
   if (isPending) {
     return <AnalyticsSkeleton />;
@@ -53,364 +52,224 @@ export default function TenantAnalytic() {
   };
 
   const netSpent = Math.max(0, stats.totalAmountSpent - stats.totalRefunded);
-  const totalBookingsCount = stats.totalBookings || 1; // avoid division by zero
   const approvalRate = stats.totalBookings
     ? Math.round((stats.approvedBookings / stats.totalBookings) * 100)
     : 0;
+  const completedPaymentPct =
+    stats.totalAmountSpent > 0
+      ? Math.round((netSpent / stats.totalAmountSpent) * 100)
+      : 0;
 
-  const statusRows = [
+  const bookings = extractArray<Booking>(myBookingsRes);
+  const payments = extractArray<PaymentRecord>(myPaymentsRes);
+
+  const paidPayments = payments.filter((p) => p.status === "PAID");
+  const monthlyPoints = buildMonthlyTrendPoints(
+    paidPayments.map((p) => ({ createdAt: p.createdAt, amount: p.amount })),
+    bookings.map((b) => ({
+      createdAt: b.createdAt,
+      totalAmount: b.totalAmount,
+    })),
+    7,
+  );
+
+  const hasMonthlyTotals = monthlyPoints.some(
+    (p) => p.primary > 0 || p.secondary > 0,
+  );
+
+  const chartViews: TrendSeriesView[] = [
+    ...(hasMonthlyTotals
+      ? [
+          {
+            key: "monthly",
+            label: "Monthly",
+            primaryName: "Paid",
+            secondaryName: "Booked",
+            points: monthlyPoints,
+            valuePrefix: "৳ ",
+          },
+        ]
+      : []),
     {
-      label: "Approved Bookings",
-      count: stats.approvedBookings,
-      percentage: Math.round((stats.approvedBookings / totalBookingsCount) * 100),
-      color: "bg-emerald-500",
-      textColor: "text-emerald-600 dark:text-emerald-400",
-      bgColor: "bg-emerald-500/10",
-      icon: CheckCircle2,
+      key: "status",
+      label: "Booking Status",
+      primaryName: "Bookings",
+      secondaryName: "Total",
+      points: [
+        {
+          label: "Total",
+          primary: stats.totalBookings,
+          secondary: stats.totalBookings,
+        },
+        {
+          label: "Approved",
+          primary: stats.approvedBookings,
+          secondary: stats.totalBookings,
+        },
+        {
+          label: "Pending",
+          primary: stats.pendingBookings,
+          secondary: stats.totalBookings,
+        },
+        {
+          label: "Cancelled",
+          primary: stats.cancelledBookings,
+          secondary: stats.rejectedBookings,
+        },
+        {
+          label: "Rejected",
+          primary: stats.rejectedBookings,
+          secondary: stats.cancelledBookings,
+        },
+      ],
+    },
+  ];
+
+  const donutSegments = [
+    {
+      label: "Approved",
+      value: stats.approvedBookings,
+      color: "#1C6440",
     },
     {
-      label: "Pending Review",
-      count: stats.pendingBookings,
-      percentage: Math.round((stats.pendingBookings / totalBookingsCount) * 100),
-      color: "bg-amber-500",
-      textColor: "text-amber-600 dark:text-amber-400",
-      bgColor: "bg-amber-500/10",
-      icon: Clock,
+      label: "Pending",
+      value: stats.pendingBookings,
+      color: "#EBAF3E",
     },
     {
-      label: "Cancelled by You",
-      count: stats.cancelledBookings,
-      percentage: Math.round((stats.cancelledBookings / totalBookingsCount) * 100),
-      color: "bg-rose-500",
-      textColor: "text-rose-600 dark:text-rose-400",
-      bgColor: "bg-rose-500/10",
-      icon: XCircle,
+      label: "Cancelled",
+      value: stats.cancelledBookings,
+      color: "#5E99D1",
     },
     {
-      label: "Rejected by Landlord",
-      count: stats.rejectedBookings,
-      percentage: Math.round((stats.rejectedBookings / totalBookingsCount) * 100),
-      color: "bg-slate-400",
-      textColor: "text-muted-foreground",
-      bgColor: "bg-muted",
-      icon: AlertOctagon,
+      label: "Rejected",
+      value: stats.rejectedBookings,
+      color: "#DF6153",
     },
   ];
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
+    <div className="space-y-5">
       <AnalyticsHeader
-        badge={{
-          icon: ShieldCheck,
-          label: "Tenant Analytics Portal",
-        }}
-        title="My Rental Overview"
-        description="Monitor your rental booking history, approval statuses, and payments directly from your tenant dashboard."
+        fallbackName="Tenant"
+        description="Track your room reservations, landlord approvals, and bKash rental payment history in one place."
+        gauges={[
+          {
+            label: "Booking Approval",
+            percentage: approvalRate,
+            ringColor: "#F4DAD5",
+          },
+          {
+            label: "Net Payment",
+            percentage: completedPaymentPct,
+            ringColor: "#EBAF3E",
+          },
+        ]}
         onRefresh={() => refetch()}
         isRefreshing={isFetching}
         primaryAction={{
           label: "Browse Rooms",
-          href: "/",
+          href: "/all-rooms",
           icon: Home,
         }}
+        alertBadge={
+          stats.pendingBookings > 0
+            ? {
+                label: `${stats.pendingBookings} Pending Approval`,
+                href: "/user/my-booking",
+              }
+            : undefined
+        }
       />
 
-      {/* Primary Metric Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard
-          title="Total Bookings"
-          value={stats.totalBookings}
-          description="All-time booking requests"
+          title="Approved Bookings"
+          value={stats.approvedBookings.toLocaleString()}
+          subLabel={`${approvalRate}% confirmation rate`}
+          subTone="positive"
+          icon={ArrowUpRight}
+          tone="green"
+          visual="sparkline"
+          sparklinePoints={[
+            Math.max(1, Math.round(stats.approvedBookings * 0.3)),
+            Math.max(2, Math.round(stats.approvedBookings * 0.55)),
+            Math.max(1, Math.round(stats.approvedBookings * 0.5)),
+            Math.max(2, Math.round(stats.approvedBookings * 0.85)),
+            Math.max(3, stats.approvedBookings),
+          ]}
+          href="/user/my-booking"
+        />
+
+        <StatCard
+          title="Cancelled & Rejected"
+          value={(
+            stats.cancelledBookings + stats.rejectedBookings
+          ).toLocaleString()}
+          subLabel={`${stats.cancelledBookings} cancelled · ${stats.rejectedBookings} rejected`}
+          subTone="negative"
+          icon={ArrowDownRight}
+          tone="coral"
+          visual="sparkline"
+          sparklinePoints={[
+            Math.max(2, stats.totalBookings),
+            Math.max(1, stats.cancelledBookings + stats.rejectedBookings + 1),
+            Math.max(1, stats.cancelledBookings + 1),
+            Math.max(0, stats.cancelledBookings + stats.rejectedBookings),
+          ]}
+          href="/user/my-booking"
+        />
+
+        <StatCard
+          title="Pending Review"
+          value={stats.pendingBookings.toLocaleString()}
+          subLabel={`${stats.totalBookings} total requests`}
+          subTone="neutral"
           icon={Calendar}
-          color="blue"
-          badge={{
-            text: `${stats.totalBookings} Total`,
-            variant: "blue",
-          }}
-          subValue="Lifetime reservation records"
+          tone="blue"
+          visual="bars"
+          barValues={[
+            stats.approvedBookings || 2,
+            stats.pendingBookings || 1,
+            stats.totalBookings || 3,
+            stats.cancelledBookings || 1,
+            stats.rejectedBookings || 1,
+          ]}
           href="/user/my-booking"
         />
 
         <StatCard
-          title="Approved"
-          value={stats.approvedBookings}
-          description="Confirmed reservations"
-          icon={CheckCircle2}
-          color="emerald"
-          badge={{
-            text: stats.approvedBookings > 0 ? "Active" : "None",
-            variant: stats.approvedBookings > 0 ? "emerald" : "default",
-          }}
-          subValue={
-            stats.totalBookings > 0
-              ? `${approvalRate}% confirmation rate`
-              : "No bookings yet"
-          }
-          href="/user/my-booking"
-        />
-
-        <StatCard
-          title="Pending Approval"
-          value={stats.pendingBookings}
-          description="Waiting for landlord response"
-          icon={Clock}
-          color="amber"
-          badge={{
-            text: stats.pendingBookings > 0 ? "In Review" : "Clear",
-            variant: stats.pendingBookings > 0 ? "amber" : "default",
-          }}
-          subValue={
-            stats.pendingBookings > 0
-              ? "Landlord will review soon"
-              : "No pending requests"
-          }
-          href="/user/my-booking"
-        />
-
-        <StatCard
-          title="Total Amount Spent"
+          title="Total Spent"
           value={`৳ ${stats.totalAmountSpent.toLocaleString()}`}
-          description={`Refunded: ৳ ${stats.totalRefunded.toLocaleString()}`}
-          icon={CreditCard}
-          color="purple"
-          badge={{
-            text: "bKash Paid",
-            variant: "purple",
-          }}
-          subValue={`Net Spent: ৳ ${netSpent.toLocaleString()}`}
+          subLabel={`Net: ৳ ${netSpent.toLocaleString()} · ৳ ${stats.totalRefunded.toLocaleString()} refunded`}
+          subTone="positive"
+          icon={TrendingUp}
+          tone="amber"
+          visual="sparkline"
+          sparklinePoints={[
+            Math.max(10, Math.round(stats.totalAmountSpent * 0.35)),
+            Math.max(15, Math.round(stats.totalAmountSpent * 0.52)),
+            Math.max(12, Math.round(stats.totalAmountSpent * 0.48)),
+            Math.max(20, Math.round(stats.totalAmountSpent * 0.78)),
+            Math.max(24, stats.totalAmountSpent),
+          ]}
           href="/user/my-payments"
         />
       </div>
 
-      {/* Detailed Breakdown Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Booking Status Progress */}
-        <div className="lg:col-span-2 rounded-2xl border border-border/60 bg-card p-6 shadow-xs flex flex-col justify-between">
-          <div className="space-y-6">
-            <div className="flex items-center justify-between border-b border-border/40 pb-4">
-              <div>
-                <h2 className="text-base font-bold text-foreground">
-                  Booking Status Breakdown
-                </h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Detailed distribution of all your room reservation attempts
-                </p>
-              </div>
-              <div className="text-right">
-                <span className="text-xl font-extrabold text-foreground">
-                  {approvalRate}%
-                </span>
-                <p className="text-[10px] text-muted-foreground uppercase font-semibold">
-                  Approval Rate
-                </p>
-              </div>
-            </div>
-
-            {/* Distribution Stacked Bar */}
-            <div className="space-y-2">
-              <div className="h-3 w-full rounded-full bg-muted overflow-hidden flex">
-                {stats.totalBookings > 0 ? (
-                  <>
-                    <div
-                      style={{
-                        width: `${(stats.approvedBookings / stats.totalBookings) * 100}%`,
-                      }}
-                      className="bg-emerald-500 transition-all duration-500"
-                      title={`Approved: ${stats.approvedBookings}`}
-                    />
-                    <div
-                      style={{
-                        width: `${(stats.pendingBookings / stats.totalBookings) * 100}%`,
-                      }}
-                      className="bg-amber-500 transition-all duration-500"
-                      title={`Pending: ${stats.pendingBookings}`}
-                    />
-                    <div
-                      style={{
-                        width: `${(stats.cancelledBookings / stats.totalBookings) * 100}%`,
-                      }}
-                      className="bg-rose-500 transition-all duration-500"
-                      title={`Cancelled: ${stats.cancelledBookings}`}
-                    />
-                    <div
-                      style={{
-                        width: `${(stats.rejectedBookings / stats.totalBookings) * 100}%`,
-                      }}
-                      className="bg-slate-400 transition-all duration-500"
-                      title={`Rejected: ${stats.rejectedBookings}`}
-                    />
-                  </>
-                ) : (
-                  <div className="w-full bg-muted" />
-                )}
-              </div>
-
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-emerald-500" />
-                  Approved
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-amber-500" />
-                  Pending
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-rose-500" />
-                  Cancelled
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-slate-400" />
-                  Rejected
-                </span>
-              </div>
-            </div>
-
-            {/* Status Item Rows */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              {statusRows.map((row) => {
-                const RowIcon = row.icon;
-                return (
-                  <div
-                    key={row.label}
-                    className="flex items-center justify-between p-3 rounded-xl border border-border/40 bg-muted/20 hover:bg-muted/40 transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className={cn(
-                          "size-8 rounded-lg flex items-center justify-center shrink-0",
-                          row.bgColor,
-                          row.textColor
-                        )}
-                      >
-                        <RowIcon className="size-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-semibold text-foreground">
-                          {row.label}
-                        </div>
-                        <div className="text-[11px] text-muted-foreground">
-                          {stats.totalBookings > 0
-                            ? `${row.percentage}% of total`
-                            : "0%"}
-                        </div>
-                      </div>
-                    </div>
-                    <span className="text-base font-extrabold text-foreground">
-                      {row.count}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">
-              Need to check booking details or cancel a pending request?
-            </span>
-            <Link
-              href="/user/my-booking"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "gap-1 font-medium"
-              )}
-            >
-              <span>Manage Bookings</span>
-              <ArrowRight className="size-3" />
-            </Link>
-          </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-7">
+          <TrendAreaChartCard
+            title="Rental Spend & Booking Trend"
+            views={chartViews}
+          />
         </div>
-
-        {/* Financial Overview & Quick Links */}
-        <div className="space-y-6 flex flex-col justify-between">
-          {/* Financial Summary Card */}
-          <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-xs space-y-5">
-            <div className="flex items-center justify-between border-b border-border/40 pb-3">
-              <h2 className="text-base font-bold text-foreground">
-                Payment Summary
-              </h2>
-              <Receipt className="size-4 text-muted-foreground" />
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-purple-500/10 border border-purple-500/20">
-                <span className="text-xs font-medium text-purple-700 dark:text-purple-300">
-                  Gross Amount Paid
-                </span>
-                <span className="text-sm font-bold text-foreground">
-                  ৳ {stats.totalAmountSpent.toLocaleString()}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
-                <div className="flex items-center gap-1.5">
-                  <TrendingDown className="size-3.5 text-rose-600 dark:text-rose-400" />
-                  <span className="text-xs font-medium text-rose-700 dark:text-rose-300">
-                    Total Refunded
-                  </span>
-                </div>
-                <span className="text-sm font-bold text-foreground">
-                  ৳ {stats.totalRefunded.toLocaleString()}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  Net Rental Spent
-                </span>
-                <span className="text-base font-extrabold text-foreground">
-                  ৳ {netSpent.toLocaleString()}
-                </span>
-              </div>
-            </div>
-
-            <p className="text-[11px] text-muted-foreground leading-relaxed">
-              Payments are recorded automatically upon completed bKash transactions.
-              Refunds for cancelled bookings are credited back to your account.
-            </p>
-
-            <Link
-              href="/user/my-payments"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "w-full justify-center gap-1 font-medium"
-              )}
-            >
-              <span>View Payment Receipts</span>
-              <ArrowRight className="size-3" />
-            </Link>
-          </div>
-
-          {/* Quick Shortcuts */}
-          <div className="rounded-2xl border border-border/60 bg-muted/30 p-5 space-y-3">
-            <span className="text-xs font-bold text-foreground uppercase tracking-wider">
-              Quick Shortcuts
-            </span>
-            <div className="space-y-2">
-              <Link
-                href="/user/my-booking"
-                className="flex items-center justify-between p-2.5 rounded-xl bg-card border border-border/40 hover:border-primary/40 hover:bg-muted/50 transition-all text-xs font-medium text-foreground"
-              >
-                <span className="flex items-center gap-2">
-                  <Calendar className="size-3.5 text-blue-500" />
-                  My Booking History
-                </span>
-                <ArrowRight className="size-3 text-muted-foreground" />
-              </Link>
-
-              <Link
-                href="/"
-                className="flex items-center justify-between p-2.5 rounded-xl bg-card border border-border/40 hover:border-primary/40 hover:bg-muted/50 transition-all text-xs font-medium text-foreground"
-              >
-                <span className="flex items-center gap-2">
-                  <Home className="size-3.5 text-emerald-500" />
-                  Browse Rental Properties
-                </span>
-                <ArrowRight className="size-3 text-muted-foreground" />
-              </Link>
-            </div>
-          </div>
+        <div className="lg:col-span-5">
+          <DonutBreakdownCard
+            title="Reservation Status Breakdown"
+            segments={donutSegments}
+            emptyLabel="No bookings yet"
+          />
         </div>
       </div>
     </div>

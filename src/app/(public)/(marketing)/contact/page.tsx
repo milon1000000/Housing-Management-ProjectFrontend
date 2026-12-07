@@ -1,26 +1,28 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
 import {
+  ArrowRight,
+  Building2,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Copy,
+  CreditCard,
+  ExternalLink,
+  Loader2,
   Mail,
   MessageSquare,
-  ShieldCheck,
-  CheckCircle2,
-  Building2,
-  CreditCard,
-  UserCheck,
-  ChevronDown,
-  Loader2,
   Send,
-  Copy,
-  Check,
-  ExternalLink,
+  ShieldCheck,
+  UserCheck,
 } from "lucide-react";
+import Link from "next/link";
+import type React from "react";
+import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -42,7 +44,7 @@ export default function ContactPage() {
   // Opens directly in Google Chrome / Gmail Web in a new tab
   const getGmailUrl = (subject?: string) => {
     return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-      adminEmail
+      adminEmail,
     )}${subject ? `&su=${encodeURIComponent(subject)}` : ""}`;
   };
 
@@ -67,7 +69,7 @@ export default function ContactPage() {
       setIsSubmitting(false);
       setSubmitted(true);
       toast.success(
-        `Thank you! Your message has been sent to our administrator at ${adminEmail}.`
+        `Thank you! Your message has been sent to our administrator at ${adminEmail}.`,
       );
       setFormData({
         name: "",
@@ -87,8 +89,11 @@ export default function ContactPage() {
       subDetail: "Opens directly in Gmail / Google Chrome",
       icon: Mail,
       href: getGmailUrl("HousingManagement Support Inquiry"),
-      actionText: "Open in Gmail / Google",
+      actionText: "Open in Gmail",
       isExternal: true,
+      badgeBg: "#DCEFE0",
+      badgeText: "#1C6440",
+      linkColor: "text-[#1C6440]",
     },
     {
       title: "Landlord Inquiries",
@@ -98,24 +103,33 @@ export default function ContactPage() {
       href: "/landloard-apply",
       actionText: "Apply as Landlord",
       isExternal: false,
+      badgeBg: "#DCEAF8",
+      badgeText: "#5E99D1",
+      linkColor: "text-[#427AB1]",
     },
     {
-      title: "Payment & Booking Support",
+      title: "Payment & Booking",
       detail: "bKash Transactions & Refunds",
       subDetail: "Direct resolution for payments via Google / Gmail",
       icon: CreditCard,
       href: getGmailUrl("bKash Payment & Refund Inquiry"),
       actionText: "Email via Gmail",
       isExternal: true,
+      badgeBg: "#FBE9C4",
+      badgeText: "#B87D14",
+      linkColor: "text-[#B87D14]",
     },
     {
-      title: "General Platform Inquiries",
+      title: "General Inquiries",
       detail: "HousingManagement Support",
       subDetail: "Feedback, suggestions, and account assistance",
       icon: ShieldCheck,
       href: getGmailUrl("HousingManagement General Inquiry"),
       actionText: "Open in Gmail",
       isExternal: true,
+      badgeBg: "#F4DAD5",
+      badgeText: "#DF6153",
+      linkColor: "text-[#DF6153]",
     },
   ];
 
@@ -143,100 +157,167 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Header */}
-      <section className="relative border-b border-border/60 bg-gradient-to-b from-primary/10 via-muted/20 to-background py-16 sm:py-20 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
-        <div className="relative z-10 max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/15 text-primary text-xs font-semibold border border-primary/25 shadow-xs">
-            <MessageSquare className="size-3.5" />
-            <span>Support & Administration</span>
-          </div>
+    <div className="min-h-screen bg-[#FAF7F0] text-[#141D18] pb-16 space-y-12 sm:space-y-16">
+      {/* 1. Dashboard-Style Hero Banner */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        <div
+          className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-[0_12px_36px_rgba(28,100,64,0.18)]"
+          style={{
+            background:
+              "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+          }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-16 size-80 rounded-full opacity-20"
+            style={{
+              background:
+                "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 left-1/3 size-96 rounded-full opacity-15"
+            style={{
+              background:
+                "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+            }}
+          />
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-            Contact HousingManagement
-          </h1>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 text-[#DCEFE0] text-xs md:text-sm font-medium border border-white/15">
+                <MessageSquare className="size-4 text-[#EBAF3E]" />
+                <span>Support &amp; Administration</span>
+              </div>
 
-          <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Have questions about rental rooms, need help with a bKash booking,
-            or require administrative assistance? Reach out directly to the
-            platform administrator.
-          </p>
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+                Contact{" "}
+                <span className="text-[#FBE9C4]">HousingManagement</span>
+              </h1>
 
-          {/* Quick copy email bar */}
-          <div className="pt-2 flex items-center justify-center gap-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-border/60 bg-card text-xs font-mono text-foreground shadow-xs">
-              <Mail className="size-3.5 text-primary" />
-              <span>{adminEmail}</span>
+              <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
+                Have questions about rental rooms, need help with a bKash
+                booking, or require administrative assistance? Reach out
+                directly to the platform administrator.
+              </p>
+
+              {/* Quick Copy Email Pill */}
+              <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.1] border border-white/15 text-xs md:text-sm font-mono text-white backdrop-blur-[2px]">
+                  <Mail className="size-4 text-[#EBAF3E] shrink-0" />
+                  <span className="break-all">{adminEmail}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EBAF3E] hover:bg-[#DF9E28] text-[#141D18] text-xs md:text-sm font-bold transition-colors cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="size-4" />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="size-4" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleCopyEmail}
-              className="gap-1.5 text-xs rounded-xl cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="size-3 text-emerald-500" />
-                  <span>Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="size-3" />
-                  <span>Copy</span>
-                </>
-              )}
-            </Button>
+
+            <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+              <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-5 py-4 backdrop-blur-[2px] flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs md:text-sm font-semibold text-white">
+                    Direct Admin Support
+                  </p>
+                  <p className="text-xs text-white/75">
+                    Verified inquiries &amp; bookings
+                  </p>
+                </div>
+                <div className="size-10 rounded-xl bg-[#DCEFE0]/20 text-[#DCEFE0] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="size-5" />
+                </div>
+              </div>
+              <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-5 py-4 backdrop-blur-[2px] flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs md:text-sm font-semibold text-white">
+                    Payment Assistance
+                  </p>
+                  <p className="text-xs text-white/75">
+                    bKash receipts &amp; refunds
+                  </p>
+                </div>
+                <div className="size-10 rounded-xl bg-[#EBAF3E]/20 text-[#FBE9C4] flex items-center justify-center shrink-0">
+                  <CreditCard className="size-5" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Main Content Area */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-        {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+        {/* 2. Contact Info Cards (Dashboard 4-Tone Style) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {contactCards.map((card) => {
             const Icon = card.icon;
             return (
               <div
                 key={card.title}
-                className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_10px_24px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
               >
-                <div className="space-y-3">
-                  <div className="size-10 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center transition-transform group-hover:scale-110">
+                <div className="space-y-3.5">
+                  <div
+                    className="size-11 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
+                    style={{
+                      backgroundColor: card.badgeBg,
+                      color: card.badgeText,
+                    }}
+                  >
                     <Icon className="size-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                       {card.title}
                     </h3>
-                    <p className="text-sm sm:text-base font-extrabold text-foreground mt-1 truncate">
+                    <p className="text-sm sm:text-base font-bold text-[#141D18] mt-1 truncate">
                       {card.detail}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
+                    <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
                       {card.subDetail}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-border/40">
+                <div className="pt-4 mt-4 border-t border-[#F0ECE3]">
                   {card.isExternal ? (
                     <a
                       href={card.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1.5 cursor-pointer"
+                      className={cn(
+                        "text-xs md:text-sm font-semibold hover:underline inline-flex items-center gap-1.5 cursor-pointer",
+                        card.linkColor,
+                      )}
                     >
                       <span>{card.actionText}</span>
-                      <ExternalLink className="size-3" />
+                      <ExternalLink className="size-3.5" />
                     </a>
                   ) : (
                     <Link
                       href={card.href}
-                      className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1"
+                      className={cn(
+                        "text-xs md:text-sm font-semibold hover:underline inline-flex items-center gap-1.5",
+                        card.linkColor,
+                      )}
                     >
                       <span>{card.actionText}</span>
-                      <span>&rarr;</span>
+                      <ArrowRight className="size-3.5" />
                     </Link>
                   )}
                 </div>
@@ -245,35 +326,35 @@ export default function ContactPage() {
           })}
         </div>
 
-        {/* Form and Support Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* 3. Form and Support Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Inquiry Form */}
-          <div className="lg:col-span-7 rounded-3xl border border-border/60 bg-card p-6 sm:p-10 shadow-xs space-y-6">
-            <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-primary">
+          <div className="lg:col-span-7 rounded-2xl border border-[#EBE5D8] bg-white p-6 sm:p-9 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-6">
+            <div className="space-y-1.5">
+              <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
                 Send a Message
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#141D18] tracking-tight">
                 Submit an Inquiry
               </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
+              <p className="text-xs md:text-sm text-[#6B7280]">
                 Inquiries are sent directly to the project administrator at{" "}
-                <strong className="text-foreground">{adminEmail}</strong>.
+                <strong className="text-[#141D18]">{adminEmail}</strong>.
               </p>
             </div>
 
             {submitted ? (
-              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4 animate-in fade-in-50">
-                <div className="size-14 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="size-8" />
+              <div className="rounded-2xl border border-[#1C6440]/20 bg-[#DCEFE0]/50 p-8 text-center space-y-4">
+                <div className="size-14 rounded-2xl bg-[#1C6440] text-white flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="size-7" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-foreground">
+                  <h3 className="text-lg font-bold text-[#141D18]">
                     Message Sent Successfully
                   </h3>
-                  <p className="text-xs text-muted-foreground mt-1 max-w-md mx-auto">
+                  <p className="text-xs md:text-sm text-[#374151] mt-1 max-w-md mx-auto">
                     Your inquiry has been delivered to{" "}
-                    <span className="font-semibold text-foreground">
+                    <span className="font-semibold text-[#1C6440]">
                       {adminEmail}
                     </span>
                     . We will review and respond to your email as soon as
@@ -284,7 +365,7 @@ export default function ContactPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => setSubmitted(false)}
-                  className="rounded-xl cursor-pointer"
+                  className="rounded-xl border-[#EBE5D8] bg-white text-[#1C6440] hover:bg-[#DCEFE0]/50 font-semibold cursor-pointer"
                 >
                   Send Another Message
                 </Button>
@@ -294,26 +375,34 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-foreground">
-                      Your Name <span className="text-destructive">*</span>
+                    <label
+                      htmlFor="contact-name"
+                      className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                    >
+                      Your Name <span className="text-[#DF6153]">*</span>
                     </label>
                     <Input
+                      id="contact-name"
                       placeholder="Enter your name"
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
                       required
-                      className="h-10 rounded-xl bg-background/60 text-xs"
+                      className="h-11 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
                     />
                   </div>
 
                   {/* Email */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-foreground">
-                      Your Email <span className="text-destructive">*</span>
+                    <label
+                      htmlFor="contact-email"
+                      className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                    >
+                      Your Email <span className="text-[#DF6153]">*</span>
                     </label>
                     <Input
+                      id="contact-email"
                       type="email"
                       placeholder="Enter your email"
                       value={formData.email}
@@ -321,7 +410,7 @@ export default function ContactPage() {
                         setFormData({ ...formData, email: e.target.value })
                       }
                       required
-                      className="h-10 rounded-xl bg-background/60 text-xs"
+                      className="h-11 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
                     />
                   </div>
                 </div>
@@ -329,62 +418,86 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Phone */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-foreground">
+                    <label
+                      htmlFor="contact-phone"
+                      className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                    >
                       Contact Number (Optional)
                     </label>
                     <Input
+                      id="contact-phone"
                       type="tel"
                       placeholder="Your phone number"
                       value={formData.phone}
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="h-10 rounded-xl bg-background/60 text-xs"
+                      className="h-11 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
                     />
                   </div>
 
                   {/* Category */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-foreground">
+                    <label
+                      htmlFor="contact-category"
+                      className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                    >
                       Inquiry Category
                     </label>
                     <select
+                      id="contact-category"
                       aria-label="Inquiry Category"
                       value={formData.category}
                       onChange={(e) =>
                         setFormData({ ...formData, category: e.target.value })
                       }
-                      className="w-full h-10 px-3 rounded-xl border border-input bg-background/60 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+                      className="w-full h-11 px-3.5 rounded-xl border border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm font-medium text-[#141D18] focus:outline-none focus:border-[#1C6440] focus:ring-2 focus:ring-[#1C6440]/20"
                     >
-                      <option value="booking">Room Booking & Reservation</option>
-                      <option value="landlord">Landlord Verification & Listing</option>
-                      <option value="payment">bKash Payment & Refund</option>
-                      <option value="general">General Administrative Query</option>
+                      <option value="booking">
+                        Room Booking &amp; Reservation
+                      </option>
+                      <option value="landlord">
+                        Landlord Verification &amp; Listing
+                      </option>
+                      <option value="payment">
+                        bKash Payment &amp; Refund
+                      </option>
+                      <option value="general">
+                        General Administrative Query
+                      </option>
                     </select>
                   </div>
                 </div>
 
                 {/* Subject */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-foreground">
+                  <label
+                    htmlFor="contact-subject"
+                    className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                  >
                     Subject
                   </label>
                   <Input
+                    id="contact-subject"
                     placeholder="Brief description of inquiry..."
                     value={formData.subject}
                     onChange={(e) =>
                       setFormData({ ...formData, subject: e.target.value })
                     }
-                    className="h-10 rounded-xl bg-background/60 text-xs"
+                    className="h-11 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
                   />
                 </div>
 
                 {/* Message */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-foreground">
-                    Message <span className="text-destructive">*</span>
+                  <label
+                    htmlFor="contact-message"
+                    className="text-xs md:text-sm font-semibold text-[#2A332E]"
+                  >
+                    Message <span className="text-[#DF6153]">*</span>
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={5}
                     placeholder="Write your message here..."
                     value={formData.message}
@@ -392,15 +505,15 @@ export default function ContactPage() {
                       setFormData({ ...formData, message: e.target.value })
                     }
                     required
-                    className="w-full rounded-xl border border-input bg-background/60 p-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
+                    className="w-full rounded-xl border border-[#EBE5D8] bg-[#FAF7F0]/70 p-3.5 text-sm text-[#141D18] placeholder:text-[#6B7280] focus:outline-none focus:border-[#1C6440] focus:ring-2 focus:ring-[#1C6440]/20 resize-none"
                   />
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto h-11 px-8 rounded-xl font-bold gap-2 cursor-pointer"
+                    className="w-full sm:w-auto h-11 px-8 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white font-semibold gap-2 cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
@@ -416,13 +529,15 @@ export default function ContactPage() {
                   </Button>
 
                   <a
-                    href={getGmailUrl(formData.subject || "HousingManagement Inquiry")}
+                    href={getGmailUrl(
+                      formData.subject || "HousingManagement Inquiry",
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-semibold"
+                    className="inline-flex items-center gap-1.5 text-xs md:text-sm text-[#1C6440] hover:underline font-semibold"
                   >
-                    <span>Or compose directly in Gmail / Google Chrome</span>
-                    <ExternalLink className="size-3" />
+                    <span>Or compose directly in Gmail</span>
+                    <ExternalLink className="size-3.5" />
                   </a>
                 </div>
               </form>
@@ -431,101 +546,113 @@ export default function ContactPage() {
 
           {/* Right Column: Platform Information */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl border border-border/60 bg-gradient-to-br from-primary/10 via-card to-background p-6 sm:p-8 space-y-5 shadow-xs">
-              <div className="flex items-center gap-3">
-                <div className="size-11 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center font-bold">
+            <div
+              className="relative overflow-hidden rounded-2xl p-6 sm:p-8 text-white shadow-[0_8px_28px_rgba(28,100,64,0.16)] space-y-5"
+              style={{
+                background:
+                  "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+              }}
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="size-11 rounded-xl bg-white/15 text-[#DCEFE0] flex items-center justify-center shrink-0">
                   <ShieldCheck className="size-6" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-base text-foreground">
+                  <h3 className="font-bold text-base text-white">
                     Administrative Oversight
                   </h3>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-white/75">
                     HousingManagement Platform
                   </p>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs md:text-sm text-white/80 leading-relaxed">
                 HousingManagement provides a dedicated administrative system to
                 verify landlords, oversee room reservations, and ensure fair,
                 secure transactions between tenants and property owners.
               </p>
 
-              <div className="space-y-3 pt-2 border-t border-border/40 text-xs">
-                <div className="flex items-center justify-between gap-2 text-foreground font-medium">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
-                    <span>Admin: {adminEmail}</span>
+              <div className="space-y-3 pt-3 border-t border-white/15 text-xs md:text-sm">
+                <div className="flex items-center justify-between gap-2 text-white font-medium flex-wrap">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <CheckCircle2 className="size-4 text-[#EBAF3E] shrink-0" />
+                    <span className="truncate">{adminEmail}</span>
                   </div>
                   <a
                     href={getGmailUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-primary hover:underline font-bold inline-flex items-center gap-1"
+                    className="text-xs text-[#FBE9C4] hover:underline font-semibold inline-flex items-center gap-1 shrink-0"
                   >
-                    <span>Open in Gmail</span>
+                    <span>Gmail</span>
                     <ExternalLink className="size-3" />
                   </a>
                 </div>
-                <div className="flex items-center gap-2 text-foreground font-medium">
-                  <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
-                  <span>Landlord identity & property verification review</span>
+                <div className="flex items-center gap-2 text-white/90">
+                  <CheckCircle2 className="size-4 text-[#DCEFE0] shrink-0" />
+                  <span>
+                    Landlord identity &amp; property verification review
+                  </span>
                 </div>
-                <div className="flex items-center gap-2 text-foreground font-medium">
-                  <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
+                <div className="flex items-center gap-2 text-white/90">
+                  <CheckCircle2 className="size-4 text-[#DCEAF8] shrink-0" />
                   <span>bKash payment monitoring and refund management</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-border/60 bg-card p-6 shadow-xs space-y-4">
-              <h3 className="font-bold text-sm text-foreground">
+            <div className="rounded-2xl border border-[#EBE5D8] bg-white p-6 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
+              <h3 className="font-bold text-base text-[#141D18]">
                 Platform Shortcuts
               </h3>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <Link
                   href="/all-rooms"
-                  className="flex items-center justify-between p-3 rounded-xl bg-muted/30 hover:bg-muted/60 transition-colors text-xs font-semibold text-foreground"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 border border-[#EBE5D8] transition-colors text-xs md:text-sm font-semibold text-[#141D18] group"
                 >
-                  <span className="flex items-center gap-2">
-                    <Building2 className="size-4 text-primary" />
+                  <span className="flex items-center gap-2.5">
+                    <span className="size-8 rounded-lg bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center">
+                      <Building2 className="size-4" />
+                    </span>
                     Browse All Rental Rooms
                   </span>
-                  <span>&rarr;</span>
+                  <ArrowRight className="size-4 text-[#1C6440] group-hover:translate-x-0.5 transition-transform" />
                 </Link>
 
                 <Link
                   href="/landloard-apply"
-                  className="flex items-center justify-between p-3 rounded-xl bg-muted/30 hover:bg-muted/60 transition-colors text-xs font-semibold text-foreground"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF7F0] hover:bg-[#FBE9C4]/50 border border-[#EBE5D8] transition-colors text-xs md:text-sm font-semibold text-[#141D18] group"
                 >
-                  <span className="flex items-center gap-2">
-                    <UserCheck className="size-4 text-emerald-500" />
+                  <span className="flex items-center gap-2.5">
+                    <span className="size-8 rounded-lg bg-[#FBE9C4] text-[#B87D14] flex items-center justify-center">
+                      <UserCheck className="size-4" />
+                    </span>
                     Landlord Application Portal
                   </span>
-                  <span>&rarr;</span>
+                  <ArrowRight className="size-4 text-[#B87D14] group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* FAQs */}
-        <div className="rounded-3xl border border-border/60 bg-card p-6 sm:p-10 shadow-xs space-y-6">
+        {/* 4. FAQs */}
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-6 sm:p-10 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-primary">
+            <span className="text-xs md:text-sm font-semibold uppercase tracking-wider text-[#1C6440]">
               FAQ
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#141D18] tracking-tight">
               Frequently Asked Questions
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground">
+            <p className="text-xs md:text-sm text-[#6B7280]">
               Common questions regarding room bookings, landlord approvals, and
               payment transactions.
             </p>
           </div>
 
-          <div className="max-w-3xl mx-auto divide-y divide-border/40">
+          <div className="max-w-3xl mx-auto divide-y divide-[#F0ECE3]">
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
@@ -533,18 +660,27 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full flex items-center justify-between text-left font-bold text-sm text-foreground hover:text-primary transition-colors cursor-pointer py-1"
+                    className="w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-[#141D18] hover:text-[#1C6440] transition-colors cursor-pointer py-1"
                   >
                     <span>{faq.question}</span>
-                    <ChevronDown
+                    <span
                       className={cn(
-                        "size-4 shrink-0 transition-transform duration-200 text-muted-foreground",
-                        isOpen && "rotate-180 text-primary"
+                        "size-7 rounded-lg flex items-center justify-center shrink-0 transition-colors",
+                        isOpen
+                          ? "bg-[#DCEFE0] text-[#1C6440]"
+                          : "bg-[#FAF7F0] text-[#6B7280]",
                       )}
-                    />
+                    >
+                      <ChevronDown
+                        className={cn(
+                          "size-4 transition-transform duration-200",
+                          isOpen && "rotate-180",
+                        )}
+                      />
+                    </span>
                   </button>
                   {isOpen && (
-                    <p className="text-xs sm:text-sm text-muted-foreground pt-2.5 leading-relaxed animate-in fade-in-50">
+                    <p className="text-xs md:text-sm text-[#6B7280] pt-3 leading-relaxed">
                       {faq.answer}
                     </p>
                   )}
@@ -553,7 +689,7 @@ export default function ContactPage() {
             })}
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

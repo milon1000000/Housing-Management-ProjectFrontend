@@ -1,10 +1,9 @@
 import AllLandlords from "@/components/landloard/allLandloard";
-import React from "react";
 
 export default function LandlordPage() {
   return (
-    <main className="min-h-screen bg-slate-50/50 dark:bg-background">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#141D18]">
       <AllLandlords />
-    </main>
+    </div>
   );
 }

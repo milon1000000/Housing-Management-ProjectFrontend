@@ -933,7 +933,7 @@ export default function AllBooking() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                     <div className="p-4 rounded-xl bg-muted/40 border space-y-1">
                       <p className="text-muted-foreground text-xs font-medium">Total Rent Amount</p>
-                      <p className="text-2xl font-black text-foreground">
+                      <p className="text-2xl font-bold text-foreground">
                         ৳{Number(selectedBooking.totalAmount || 0).toLocaleString()}
                       </p>
                     </div>

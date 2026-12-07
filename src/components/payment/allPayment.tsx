@@ -797,7 +797,7 @@ export default function AllPayments() {
                   <p className="text-xs font-medium text-muted-foreground">
                     Transaction Amount
                   </p>
-                  <p className="text-3xl font-black text-foreground">
+                  <p className="text-3xl font-bold text-foreground">
                     ৳{Number(selectedPayment.amount || 0).toLocaleString()}
                   </p>
                 </div>

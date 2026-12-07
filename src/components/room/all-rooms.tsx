@@ -1,38 +1,36 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { useGetAllRooms } from "@/hooks";
-import { Room } from "@/types/room.type";
-import { Input } from "@/components/ui/input";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "cn";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
-  Search,
-  MapPin,
+  AlertCircle,
+  ArrowRight,
+  ArrowUpDown,
   BedDouble,
-  Building2,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
-  X,
-  ArrowUpDown,
   DoorOpen,
+  MapPin,
+  Search,
+  ShieldCheck,
   Users,
-  Banknote,
-  Sparkles,
-  AlertCircle,
-  Hash,
-  Home,
-  CheckCircle2,
+  X,
 } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useGetAllRooms } from "@/hooks";
+import { cn } from "@/lib/utils";
+import type { Room } from "@/types/room.type";
 
 export default function AllRooms() {
-  const [searchInput, setSearchInput] = useState("");
-  const [searchTerm, setSearchTerm] = useState("");
+  const searchParams = useSearchParams();
+  const initialSearch = searchParams.get("searchTerm") || "";
+
+  const [searchInput, setSearchInput] = useState(initialSearch);
+  const [searchTerm, setSearchTerm] = useState(initialSearch);
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [sortBy, setSortBy] = useState<"createdAt" | "rentAmount">("createdAt");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
@@ -45,7 +43,7 @@ export default function AllRooms() {
   useEffect(() => {
     const handler = setTimeout(() => {
       setSearchTerm(searchInput.trim());
-      setPage(1); // Reset to page 1 on search
+      setPage(1);
     }, 400);
 
     return () => clearTimeout(handler);
@@ -65,15 +63,16 @@ export default function AllRooms() {
   const rooms: Room[] = Array.isArray(rawRooms)
     ? rawRooms
     : Array.isArray(rawRooms?.data)
-    ? rawRooms.data
-    : [];
+      ? rawRooms.data
+      : [];
 
-  const meta = data?.meta || data?.data?.meta || {
-    page: 1,
-    limit,
-    total: rooms.length,
-    totalPages: Math.max(1, Math.ceil(rooms.length / limit)),
-  };
+  const meta = data?.meta ||
+    data?.data?.meta || {
+      page: 1,
+      limit,
+      total: rooms.length,
+      totalPages: Math.max(1, Math.ceil(rooms.length / limit)),
+    };
 
   const handlePageChange = (newPage: number) => {
     if (newPage < 1 || newPage > meta.totalPages) return;
@@ -91,20 +90,23 @@ export default function AllRooms() {
   };
 
   const hasActiveFilters =
-    Boolean(searchTerm) || statusFilter !== "ALL" || sortBy !== "createdAt" || sortOrder !== "desc";
+    Boolean(searchTerm) ||
+    statusFilter !== "ALL" ||
+    sortBy !== "createdAt" ||
+    sortOrder !== "desc";
 
   return (
     <div ref={containerRef} className="w-full space-y-6">
       {/* Search & Filter Toolbar */}
-      <div className="bg-card border rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         {/* Search input */}
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B7280] pointer-events-none" />
           <Input
             placeholder="Search by room unit, property title, city, or address..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            className="pl-10 pr-9 text-xs sm:text-sm h-11 bg-background rounded-xl"
+            className="pl-10 pr-9 text-xs sm:text-sm h-11 bg-[#FAF7F0]/70 border-[#EBE5D8] text-[#141D18] placeholder:text-[#6B7280] rounded-xl focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
           />
           {searchInput && (
             <button
@@ -114,7 +116,8 @@ export default function AllRooms() {
                 setSearchTerm("");
                 setPage(1);
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 rounded-full"
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#141D18] p-0.5 rounded-full cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -124,52 +127,29 @@ export default function AllRooms() {
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Status Filter */}
-          <div className="inline-flex rounded-xl border bg-muted/40 p-1">
-            <button
-              type="button"
-              onClick={() => {
-                setStatusFilter("ALL");
-                setPage(1);
-              }}
-              className={cn(
-                "px-3 py-1.5 text-xs font-semibold rounded-lg transition-all",
-                statusFilter === "ALL"
-                  ? "bg-background text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              All
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setStatusFilter("AVAILABLE");
-                setPage(1);
-              }}
-              className={cn(
-                "px-3 py-1.5 text-xs font-semibold rounded-lg transition-all",
-                statusFilter === "AVAILABLE"
-                  ? "bg-background text-emerald-600 dark:text-emerald-400 shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              Available
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setStatusFilter("BOOKED");
-                setPage(1);
-              }}
-              className={cn(
-                "px-3 py-1.5 text-xs font-semibold rounded-lg transition-all",
-                statusFilter === "BOOKED"
-                  ? "bg-background text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              Booked
-            </button>
+          <div className="inline-flex rounded-xl border border-[#EBE5D8] bg-[#FAF7F0] p-1">
+            {[
+              { value: "ALL", label: "All" },
+              { value: "AVAILABLE", label: "Available" },
+              { value: "BOOKED", label: "Booked" },
+            ].map((tab) => (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(tab.value);
+                  setPage(1);
+                }}
+                className={cn(
+                  "px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer",
+                  statusFilter === tab.value
+                    ? "bg-[#1C6440] text-white shadow-xs"
+                    : "text-[#4B5563] hover:text-[#1C6440]",
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
           {/* Sort By Rent / Date */}
@@ -188,15 +168,15 @@ export default function AllRooms() {
               }
               setPage(1);
             }}
-            className="h-10 text-xs px-3 font-semibold rounded-xl gap-2 bg-background hover:bg-muted/50"
+            className="h-10 text-xs px-3.5 font-semibold rounded-xl gap-2 border-[#EBE5D8] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 text-[#1C6440] hover:text-[#1C6440] cursor-pointer"
           >
-            <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
+            <ArrowUpDown className="h-3.5 w-3.5" />
             <span>
               {sortBy === "createdAt"
                 ? "Newest First"
                 : sortOrder === "asc"
-                ? "Rent: Low to High"
-                : "Rent: High to Low"}
+                  ? "Rent: Low to High"
+                  : "Rent: High to Low"}
             </span>
           </Button>
 
@@ -206,7 +186,7 @@ export default function AllRooms() {
               variant="ghost"
               size="sm"
               onClick={handleResetFilters}
-              className="h-10 text-xs px-3 font-medium text-muted-foreground hover:text-foreground gap-1.5 rounded-xl"
+              className="h-10 text-xs px-3 font-semibold text-[#DF6153] hover:bg-[#F4DAD5]/60 hover:text-[#DF6153] gap-1.5 rounded-xl cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
               Reset
@@ -216,22 +196,25 @@ export default function AllRooms() {
       </div>
 
       {/* Stats & Search Info Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted-foreground px-1">
-        <div className="flex items-center gap-2">
-          <Badge variant="secondary" className="text-xs font-semibold px-2.5 py-0.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs md:text-sm text-[#6B7280] px-1">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#DCEFE0] text-[#1C6440] text-xs font-semibold">
             {meta.total} {meta.total === 1 ? "Room" : "Rooms"} Total
-          </Badge>
+          </span>
           {searchTerm && (
             <span>
-              Matching &ldquo;<span className="text-foreground font-semibold">{searchTerm}</span>&rdquo;
+              Matching &ldquo;
+              <span className="text-[#141D18] font-semibold">{searchTerm}</span>
+              &rdquo;
             </span>
           )}
         </div>
 
         {meta.totalPages > 1 && (
           <div>
-            Page <span className="font-semibold text-foreground">{meta.page}</span> of{" "}
-            <span className="font-semibold text-foreground">{meta.totalPages}</span>
+            Page <span className="font-bold text-[#141D18]">{meta.page}</span>{" "}
+            of{" "}
+            <span className="font-bold text-[#141D18]">{meta.totalPages}</span>
           </div>
         )}
       </div>
@@ -239,21 +222,21 @@ export default function AllRooms() {
       {/* Loading Skeleton Grid */}
       {isLoading && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {Array.from({ length: 8 }).map((_, index) => (
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((idx) => (
             <div
-              key={index}
-              className="rounded-3xl border bg-card p-4 space-y-4 animate-pulse shadow-xs"
+              key={idx}
+              className="rounded-2xl border border-[#EBE5D8] bg-white p-4 space-y-4 animate-pulse shadow-[0_2px_10px_rgba(28,100,64,0.03)]"
             >
-              <div className="h-44 bg-muted rounded-2xl w-full" />
+              <div className="h-44 bg-[#FAF7F0] rounded-xl w-full" />
               <div className="space-y-2">
-                <div className="h-4 bg-muted rounded w-2/3" />
-                <div className="h-3 bg-muted rounded w-1/2" />
+                <div className="h-4 bg-[#EBE5D8] rounded w-2/3" />
+                <div className="h-3 bg-[#FAF7F0] rounded w-1/2" />
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <div className="h-12 bg-muted rounded-xl" />
-                <div className="h-12 bg-muted rounded-xl" />
+                <div className="h-12 bg-[#FAF7F0] rounded-xl" />
+                <div className="h-12 bg-[#FAF7F0] rounded-xl" />
               </div>
-              <div className="h-9 bg-muted rounded-xl w-full" />
+              <div className="h-9 bg-[#DCEFE0] rounded-xl w-full" />
             </div>
           ))}
         </div>
@@ -261,20 +244,23 @@ export default function AllRooms() {
 
       {/* Error State */}
       {!isLoading && isError && (
-        <div className="rounded-3xl border bg-destructive/5 p-10 text-center space-y-4 max-w-md mx-auto shadow-xs">
-          <div className="w-12 h-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
-            <AlertCircle className="w-6 h-6" />
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-10 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+            <AlertCircle className="size-7" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-foreground">Failed to Load Rooms</h3>
-            <p className="text-xs text-muted-foreground">
-              An error occurred while fetching the rooms. Please check your connection and try again.
+            <h3 className="text-base font-bold text-[#141D18]">
+              Failed to Load Rooms
+            </h3>
+            <p className="text-xs md:text-sm text-[#6B7280]">
+              An error occurred while fetching the rooms. Please check your
+              connection and try again.
             </p>
           </div>
           <Button
             size="sm"
             onClick={() => refetch()}
-            className="rounded-xl text-xs font-semibold px-4"
+            className="rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs font-semibold px-5 cursor-pointer"
           >
             Try Again
           </Button>
@@ -283,13 +269,15 @@ export default function AllRooms() {
 
       {/* Empty State */}
       {!isLoading && !isError && rooms.length === 0 && (
-        <div className="rounded-3xl border bg-card p-12 sm:p-16 text-center space-y-4 max-w-md mx-auto shadow-xs">
-          <div className="w-16 h-16 rounded-full bg-muted/60 text-muted-foreground flex items-center justify-center mx-auto">
-            <DoorOpen className="w-8 h-8" />
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-12 sm:p-16 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
+            <DoorOpen className="size-7" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-foreground">No Rooms Found</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
+            <h3 className="text-base font-bold text-[#141D18]">
+              No Rooms Found
+            </h3>
+            <p className="text-xs md:text-sm text-[#6B7280] leading-relaxed">
               {hasActiveFilters
                 ? "No rental rooms match your current search or filter criteria. Try adjusting your query."
                 : "There are currently no rooms listed in the system."}
@@ -301,7 +289,7 @@ export default function AllRooms() {
                 variant="outline"
                 size="sm"
                 onClick={handleResetFilters}
-                className="rounded-xl text-xs font-semibold"
+                className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 text-xs font-semibold cursor-pointer"
               >
                 Clear All Filters
               </Button>
@@ -326,86 +314,87 @@ export default function AllRooms() {
               room.availableSeats !== undefined
                 ? room.availableSeats
                 : isAvailable
-                ? 1
-                : 0;
+                  ? 1
+                  : 0;
 
             const landlord = property?.landlord;
 
             return (
               <div
                 key={room.id}
-                className="group rounded-3xl border bg-card overflow-hidden shadow-xs hover:shadow-lg hover:border-primary/40 transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl border border-[#EBE5D8] bg-white overflow-hidden shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_10px_24px_rgba(28,100,64,0.08)] hover:-translate-y-0.5 hover:border-[#D6CFC0] transition-all duration-200 flex flex-col justify-between"
               >
                 {/* Image & Badges Container */}
                 <div className="relative">
                   <Link
                     href={`/room/${room.id}`}
-                    className="block relative h-48 sm:h-52 w-full overflow-hidden bg-muted"
+                    className="block relative h-48 sm:h-52 w-full overflow-hidden bg-[#FAF7F0]"
                   >
                     {propertyImage ? (
                       <Image
                         src={propertyImage}
                         alt={`Room ${room.roomNumber} - ${property?.title || "Property"}`}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-muted-foreground gap-2 bg-gradient-to-br from-primary/5 via-muted to-muted/80">
-                        <DoorOpen className="w-10 h-10 text-primary/40" />
-                        <span className="text-[11px] font-medium">Room Unit {room.roomNumber}</span>
+                      <div className="w-full h-full flex flex-col items-center justify-center text-[#1C6440]/50 gap-2 bg-[#DCEFE0]/35">
+                        <DoorOpen className="w-10 h-10" />
+                        <span className="text-xs font-medium">
+                          Room Unit {room.roomNumber}
+                        </span>
                       </div>
                     )}
 
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141D18]/65 via-transparent to-[#141D18]/20 pointer-events-none" />
                   </Link>
 
                   {/* Availability Badge (Top-Left) */}
                   <div className="absolute top-3 left-3">
-                    <Badge
+                    <span
                       className={cn(
-                        "text-[10px] font-bold px-2.5 py-0.5 shadow-sm backdrop-blur-md",
+                        "text-xs font-semibold px-2.5 py-0.5 rounded-full shadow-xs",
                         isAvailable
-                          ? "bg-emerald-500/90 text-white border-transparent"
-                          : "bg-black/60 text-white/90 border-transparent"
+                          ? "bg-[#DCEFE0] text-[#1C6440]"
+                          : "bg-[#F4DAD5] text-[#DF6153]",
                       )}
                     >
                       {isAvailable ? "Available" : "Booked"}
-                    </Badge>
+                    </span>
                   </div>
 
                   {/* Rent Price Pill (Top-Right) */}
-                  <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-full font-extrabold shadow-sm flex items-center gap-1">
-                    <span className="text-primary font-bold">৳</span>
+                  <div className="absolute top-3 right-3 bg-[#141D18]/80 backdrop-blur-xs text-white text-xs px-2.5 py-1 rounded-full font-bold shadow-xs flex items-center gap-0.5 tabular-nums">
+                    <span className="text-[#FBE9C4]">৳</span>
                     <span>{room.rentAmount?.toLocaleString()}</span>
-                    <span className="text-[10px] text-white/70 font-normal">/mo</span>
+                    <span className="text-[10px] text-white/75 font-normal">
+                      /mo
+                    </span>
                   </div>
 
                   {/* Room Number Badge (Bottom-Left) */}
-                  <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-xl font-bold flex items-center gap-1.5 shadow-sm">
-                    <DoorOpen className="w-3.5 h-3.5 text-primary" />
+                  <div className="absolute bottom-3 left-3 bg-[#141D18]/80 backdrop-blur-xs text-white text-xs px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1.5">
+                    <DoorOpen className="w-3.5 h-3.5 text-[#EBAF3E]" />
                     <span>Room {room.roomNumber}</span>
                   </div>
                 </div>
 
                 {/* Card Content Body */}
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
-                  {/* Property Info & Title */}
                   <div className="space-y-1.5">
                     <Link
                       href={`/room/${room.id}`}
-                      className="group-hover:text-primary transition-colors block"
+                      className="group-hover:text-[#1C6440] transition-colors block"
                     >
-                      <h3 className="font-extrabold text-base text-foreground tracking-tight line-clamp-1">
+                      <h3 className="font-bold text-base text-[#141D18] group-hover:text-[#1C6440] tracking-tight line-clamp-1 transition-colors">
                         Room {room.roomNumber}
                         {property?.title ? ` - ${property.title}` : ""}
                       </h3>
                     </Link>
 
-                    {/* Location */}
                     {property && (
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
+                        <MapPin className="w-3.5 h-3.5 text-[#DF6153] shrink-0" />
                         <span className="truncate">
                           {property.city ? `${property.city}, ` : ""}
                           {property.address}
@@ -415,27 +404,38 @@ export default function AllRooms() {
                   </div>
 
                   {/* Room Specifications Grid */}
-                  <div className="grid grid-cols-2 gap-2 pt-1">
-                    <div className="p-2.5 rounded-2xl bg-muted/40 border border-border/50 flex items-center gap-2">
-                      <BedDouble className="w-4 h-4 text-primary shrink-0" />
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="p-2.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] flex items-center gap-2">
+                      <span className="size-7 rounded-lg bg-[#DCEAF8] text-[#5E99D1] flex items-center justify-center shrink-0">
+                        <BedDouble className="w-3.5 h-3.5" />
+                      </span>
                       <div className="min-w-0">
-                        <p className="text-[10px] text-muted-foreground">Capacity</p>
-                        <p className="text-xs font-bold text-foreground truncate">
+                        <p className="text-[10px] text-[#6B7280]">Capacity</p>
+                        <p className="text-xs font-bold text-[#141D18] truncate">
                           {totalCapacity} {totalCapacity === 1 ? "Bed" : "Beds"}
                         </p>
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-2xl bg-muted/40 border border-border/50 flex items-center gap-2">
-                      <Users className="w-4 h-4 text-primary shrink-0" />
+                    <div className="p-2.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] flex items-center gap-2">
+                      <span
+                        className={cn(
+                          "size-7 rounded-lg flex items-center justify-center shrink-0",
+                          availableSeatsCount > 0
+                            ? "bg-[#DCEFE0] text-[#1C6440]"
+                            : "bg-[#F4DAD5] text-[#DF6153]",
+                        )}
+                      >
+                        <Users className="w-3.5 h-3.5" />
+                      </span>
                       <div className="min-w-0">
-                        <p className="text-[10px] text-muted-foreground">Vacant</p>
+                        <p className="text-[10px] text-[#6B7280]">Vacant</p>
                         <p
                           className={cn(
                             "text-xs font-bold truncate",
                             availableSeatsCount > 0
-                              ? "text-emerald-600 dark:text-emerald-400"
-                              : "text-muted-foreground"
+                              ? "text-[#1C6440]"
+                              : "text-[#DF6153]",
                           )}
                         >
                           {availableSeatsCount} Seats
@@ -444,39 +444,35 @@ export default function AllRooms() {
                     </div>
                   </div>
 
-                  {/* Landlord & Property Link */}
+                  {/* Landlord Snippet */}
                   {landlord && (
-                    <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-[#F0ECE3]">
                       <div className="flex items-center gap-2 min-w-0">
-                        <Avatar className="h-6 w-6 text-[10px]">
-                          <AvatarFallback className="bg-primary/10 text-primary font-bold">
+                        <Avatar className="h-6 w-6 text-[10px] border border-[#EBE5D8]">
+                          <AvatarFallback className="bg-[#DCEFE0] text-[#1C6440] font-bold">
                             {(landlord.name || "L").slice(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
-                        <span className="text-xs text-muted-foreground truncate font-medium">
+                        <span className="text-xs text-[#4B5563] truncate font-medium">
                           {landlord.name || "Verified Landlord"}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1 text-[11px] text-primary shrink-0">
+                      <div className="flex items-center gap-1 text-[11px] text-[#1C6440] shrink-0">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span className="font-semibold">Verified</span>
                       </div>
                     </div>
                   )}
 
-                  {/* Action Button: View Room (Navigates to Single Room with ID) */}
-                  <div className="pt-2">
+                  {/* Action Button */}
+                  <div className="pt-1">
                     <Link
                       href={`/room/${room.id}`}
-                      className={cn(
-                        buttonVariants({ variant: "default", size: "sm" }),
-                        "w-full text-xs h-10 font-bold rounded-xl gap-2 shadow-xs justify-center flex items-center bg-primary text-primary-foreground hover:bg-primary/90 transition-all group-hover:scale-[1.01]"
-                      )}
+                      className="w-full h-10 text-xs md:text-sm font-semibold rounded-xl gap-1.5 justify-center flex items-center border border-[#EBE5D8] bg-[#FAF7F0] text-[#1C6440] group-hover:bg-[#1C6440] group-hover:text-white group-hover:border-[#1C6440] transition-colors"
                     >
-                      <DoorOpen className="w-4 h-4" />
-                      <span>View Room</span>
-                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      <span>View &amp; Book Room</span>
+                      <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
@@ -488,34 +484,34 @@ export default function AllRooms() {
 
       {/* Pagination Footer */}
       {!isLoading && !isError && meta.totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t">
-          <p className="text-xs text-muted-foreground">
-            Showing Page <span className="font-bold text-foreground">{meta.page}</span> of{" "}
-            <span className="font-bold text-foreground">{meta.totalPages}</span> ({meta.total} rooms)
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs md:text-sm text-[#6B7280]">
+            Showing Page{" "}
+            <span className="font-bold text-[#141D18]">{meta.page}</span> of{" "}
+            <span className="font-bold text-[#141D18]">{meta.totalPages}</span>{" "}
+            ({meta.total} rooms)
           </p>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <Button
               variant="outline"
               size="sm"
               onClick={() => handlePageChange(meta.page - 1)}
               disabled={meta.page <= 1}
-              className="text-xs h-9 px-3 gap-1.5 rounded-xl"
+              className="text-xs h-9 px-3 gap-1 rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
               Previous
             </Button>
 
-            {/* Page number buttons */}
             <div className="flex items-center gap-1">
               {Array.from({ length: meta.totalPages }, (_, i) => i + 1)
-                .filter((p) => {
-                  return (
+                .filter(
+                  (p) =>
                     p === 1 ||
                     p === meta.totalPages ||
-                    Math.abs(p - meta.page) <= 1
-                  );
-                })
+                    Math.abs(p - meta.page) <= 1,
+                )
                 .map((p, idx, arr) => {
                   const prev = arr[idx - 1];
                   const showEllipsis = prev && p - prev > 1;
@@ -523,17 +519,17 @@ export default function AllRooms() {
                   return (
                     <React.Fragment key={p}>
                       {showEllipsis && (
-                        <span className="px-1 text-xs text-muted-foreground">...</span>
+                        <span className="px-1 text-xs text-[#6B7280]">...</span>
                       )}
                       <Button
-                        variant={meta.page === p ? "default" : "outline"}
+                        variant="outline"
                         size="sm"
                         onClick={() => handlePageChange(p)}
                         className={cn(
-                          "w-9 h-9 p-0 text-xs font-semibold rounded-xl",
+                          "w-9 h-9 p-0 text-xs font-bold rounded-xl cursor-pointer",
                           meta.page === p
-                            ? "bg-primary text-primary-foreground shadow-xs"
-                            : "hover:bg-muted"
+                            ? "bg-[#1C6440] text-white border-[#1C6440] hover:bg-[#165134] hover:text-white"
+                            : "border-[#EBE5D8] text-[#2A332E] hover:bg-[#DCEFE0]/60 hover:text-[#1C6440]",
                         )}
                       >
                         {p}
@@ -548,7 +544,7 @@ export default function AllRooms() {
               size="sm"
               onClick={() => handlePageChange(meta.page + 1)}
               disabled={meta.page >= meta.totalPages}
-              className="text-xs h-9 px-3 gap-1.5 rounded-xl"
+              className="text-xs h-9 px-3 gap-1 rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
             >
               Next
               <ChevronRight className="h-4 w-4" />

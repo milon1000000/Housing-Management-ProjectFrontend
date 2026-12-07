@@ -1,16 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import {
-  User,
-  Crown,
+  Home,
   LayoutDashboard,
+  Loader2,
   LogOut,
   Menu,
-  Loader2,
-  Calendar,
+  User,
 } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,8 +24,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -30,10 +32,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useState } from "react";
-import { toast } from "sonner";
 import { useGetMe, useLogout } from "@/hooks";
-import { useQueryClient } from "@tanstack/react-query";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -46,6 +46,7 @@ const navItems = [
 
 export function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const queryClient = useQueryClient();
 
@@ -80,7 +81,6 @@ export function Header() {
     { label: "Profile", href: "/profile", icon: User },
   ];
 
-  // ২. প্রোডাকশন-গ্রেড লগআউট ফাংশন
   const handleLogout = () => {
     if (typeof window !== "undefined") {
       localStorage.removeItem("accessToken");
@@ -88,17 +88,20 @@ export function Header() {
     logout(undefined, {
       onSuccess: () => {
         toast.success("Logged out successfully");
-        // ক্যাশ রিমুভ ও পেজ রিফ্রেশ/রিডাইরেক্ট
         queryClient.removeQueries({ queryKey: ["user"] });
         queryClient.clear();
         setIsOpen(false);
         router.push("/login");
         router.refresh();
       },
-      onError: (error: any) => {
+      onError: (error: unknown) => {
+        const err = error as {
+          response?: { data?: { message?: string } };
+          message?: string;
+        };
         const errorMsg =
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "Something Went Wrong";
         toast.error(errorMsg);
       },
@@ -106,105 +109,137 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur shadow-sm">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-50 w-full border-b border-[#EBE5D8] bg-[#FAF7F0]/95 backdrop-blur-md">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand / Logo */}
         <Link
           href="/"
-          className="text-2xl font-extrabold tracking-tight text-primary flex items-center gap-2"
+          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#1C6440] group"
         >
-          HousingManagement
+          <span className="flex size-8 items-center justify-center rounded-xl bg-[#1C6440] text-[#DCEFE0] transition-transform duration-200 group-hover:scale-105">
+            <Home className="size-4" />
+          </span>
+          <span>HousingManagement</span>
         </Link>
 
         {/* Desktop Navigation Links */}
         <div className="hidden lg:block">
-          <ul className="flex items-center gap-8">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="flex items-center gap-1.5">
+            {navItems.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : item.href === "/all-rooms"
+                    ? pathname.startsWith("/all-rooms") ||
+                      pathname.startsWith("/room")
+                    : pathname.startsWith(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={cn(
+                      "px-3.5 py-2 rounded-xl text-sm font-medium transition-colors",
+                      isActive
+                        ? "bg-[#DCEFE0] text-[#1C6440] font-semibold"
+                        : "text-[#4B5563] hover:text-[#1C6440] hover:bg-[#DCEFE0]/50",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
         {/* Desktop Profile & Mobile Trigger */}
         <div className="flex items-center gap-3">
-          {/* Desktop User / Auth Buttons */}
           <div className="hidden lg:block">
             {isLoading ? (
-              /* ডেটা ফেচ হওয়ার সময়ের স্কেলিটন */
               <div className="flex items-center gap-3">
-                <Skeleton className="h-10 w-10 rounded-full" />
+                <Skeleton className="h-10 w-10 rounded-full bg-[#EBE5D8]" />
               </div>
             ) : isLoggedIn ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger className="rounded-full focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
-                  <Avatar className="h-10 w-10 cursor-pointer border-2 border-primary/20 transition hover:border-primary">
-                    <AvatarImage src={profileImage} alt={displayName} />
-                    <AvatarFallback className="bg-muted text-foreground font-bold">
-                      {avatarFallback}
-                    </AvatarFallback>
-                  </Avatar>
-                </DropdownMenuTrigger>
-
-                <DropdownMenuContent
-                  align="end"
-                  className="w-60 rounded-xl p-2 shadow-xl border-border"
+              <div className="flex items-center gap-3">
+                <Link
+                  href={dashboardHref}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#DCEFE0] hover:bg-[#CBE6D1] text-[#1C6440] px-3.5 py-2 text-sm font-semibold transition-colors"
                 >
-                  <DropdownMenuGroup>
-                    <DropdownMenuLabel className="font-normal px-3 py-2">
-                      <p className="font-bold text-foreground">{displayName}</p>
-                      <p className="text-xs text-muted-foreground truncate">
-                        {displayEmail}
-                      </p>
-                    </DropdownMenuLabel>
-                  </DropdownMenuGroup>
+                  <LayoutDashboard className="size-4" />
+                  <span>Dashboard</span>
+                </Link>
 
-                  <DropdownMenuSeparator className="bg-border" />
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="rounded-full focus:outline-none focus:ring-2 focus:ring-[#1C6440] focus:ring-offset-2">
+                    <Avatar className="h-10 w-10 cursor-pointer border-2 border-[#DCEFE0] transition hover:border-[#1C6440]">
+                      <AvatarImage src={profileImage} alt={displayName} />
+                      <AvatarFallback className="bg-[#1C6440] text-white font-bold text-sm">
+                        {avatarFallback}
+                      </AvatarFallback>
+                    </Avatar>
+                  </DropdownMenuTrigger>
 
-                  <DropdownMenuGroup>
-                    {userMenuItems.map((item) => (
-                      <DropdownMenuItem
-                        key={item.href}
-                        onClick={() => router.push(item.href)}
-                        className="rounded-lg px-3 py-2.5 cursor-pointer focus:bg-accent focus:text-accent-foreground flex items-center font-medium text-foreground"
-                      >
-                        <item.icon className="mr-2.5 h-4 w-4 text-muted-foreground" />
-                        {item.label}
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuGroup>
-
-                  <DropdownMenuSeparator className="bg-border" />
-
-                  <DropdownMenuItem
-                    disabled={isLoggingOut}
-                    onClick={handleLogout}
-                    className="rounded-lg px-3 py-2.5 cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive font-medium flex items-center"
+                  <DropdownMenuContent
+                    align="end"
+                    className="w-60 rounded-2xl p-2 shadow-xl border-[#EBE5D8] bg-white"
                   >
-                    {isLoggingOut ? (
-                      <Loader2 className="mr-2.5 h-4 w-4 animate-spin" />
-                    ) : (
-                      <LogOut className="mr-2.5 h-4 w-4" />
-                    )}
-                    {isLoggingOut ? "Logging out..." : "Logout"}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    <DropdownMenuGroup>
+                      <DropdownMenuLabel className="font-normal px-3 py-2">
+                        <p className="font-bold text-sm text-[#141D18]">
+                          {displayName}
+                        </p>
+                        <p className="text-xs md:text-sm text-[#6B7280] truncate">
+                          {displayEmail}
+                        </p>
+                      </DropdownMenuLabel>
+                    </DropdownMenuGroup>
+
+                    <DropdownMenuSeparator className="bg-[#EBE5D8]" />
+
+                    <DropdownMenuGroup>
+                      {userMenuItems.map((item) => (
+                        <DropdownMenuItem
+                          key={item.href}
+                          onClick={() => router.push(item.href)}
+                          className="rounded-xl px-3 py-2.5 cursor-pointer focus:bg-[#DCEFE0]/60 focus:text-[#1C6440] flex items-center text-sm font-medium text-[#141D18]"
+                        >
+                          <item.icon className="mr-2.5 h-4 w-4 text-[#1C6440]" />
+                          {item.label}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuGroup>
+
+                    <DropdownMenuSeparator className="bg-[#EBE5D8]" />
+
+                    <DropdownMenuItem
+                      disabled={isLoggingOut}
+                      onClick={handleLogout}
+                      className="rounded-xl px-3 py-2.5 cursor-pointer text-[#DF6153] focus:bg-[#F4DAD5]/60 focus:text-[#DF6153] text-sm font-medium flex items-center"
+                    >
+                      {isLoggingOut ? (
+                        <Loader2 className="mr-2.5 h-4 w-4 animate-spin" />
+                      ) : (
+                        <LogOut className="mr-2.5 h-4 w-4" />
+                      )}
+                      {isLoggingOut ? "Logging out..." : "Logout"}
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
             ) : (
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2.5">
                 <Link
                   href="/login"
-                  className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold text-[#1C6440] hover:bg-[#DCEFE0]/60 transition-colors"
                 >
                   Login
                 </Link>
-                <Link href="/register"></Link>
+                <Link
+                  href="/register"
+                  className="px-4 py-2 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-sm font-semibold transition-colors shadow-xs"
+                >
+                  Get Started
+                </Link>
               </div>
             )}
           </div>
@@ -213,39 +248,55 @@ export function Header() {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger
               aria-label="Open menu"
-              className="lg:hidden inline-flex items-center justify-center rounded-lg p-2 text-foreground hover:bg-muted transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
+              className="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-[#1C6440] hover:bg-[#DCEFE0]/60 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1C6440]"
             >
               <Menu className="h-6 w-6" />
             </SheetTrigger>
 
             <SheetContent
               side="right"
-              className="w-[300px] sm:w-[350px] p-0 flex flex-col h-full border-l-border"
+              className="w-[300px] sm:w-[350px] p-0 flex flex-col h-full border-l-[#EBE5D8] bg-[#FAF7F0]"
             >
-              <div className="p-6 pb-4 border-b border-border">
+              <div className="p-6 pb-4 border-b border-[#EBE5D8] bg-[#1C6440] text-white">
                 <SheetHeader className="text-left">
-                  <SheetTitle className="text-2xl font-extrabold text-primary">
-                    HousingManagement
+                  <SheetTitle className="text-lg font-bold text-white flex items-center gap-2">
+                    <span className="flex size-7 items-center justify-center rounded-lg bg-white/15 text-[#DCEFE0]">
+                      <Home className="size-4" />
+                    </span>
+                    <span>HousingManagement</span>
                   </SheetTitle>
                 </SheetHeader>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-6 py-4 space-y-2">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className="block text-base font-semibold text-muted-foreground hover:text-foreground hover:bg-accent px-4 py-2.5 rounded-lg transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+              <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
+                {navItems.map((item) => {
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : item.href === "/all-rooms"
+                        ? pathname.startsWith("/all-rooms") ||
+                          pathname.startsWith("/room")
+                        : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className={cn(
+                        "block text-base font-medium px-4 py-2.5 rounded-xl transition-colors",
+                        isActive
+                          ? "bg-[#DCEFE0] text-[#1C6440] font-semibold"
+                          : "text-[#374151] hover:text-[#1C6440] hover:bg-[#DCEFE0]/50",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
               </div>
 
-              <div className="border-t border-border p-6 bg-background">
+              <div className="border-t border-[#EBE5D8] p-6 bg-white">
                 {isLoading ? (
-                  /* মোবাইল ভিউ লোডিং স্কেলিটন */
                   <div className="flex items-center gap-3 px-2">
                     <Skeleton className="h-10 w-10 rounded-full" />
                     <div className="space-y-1.5 flex-1">
@@ -256,17 +307,17 @@ export function Header() {
                 ) : isLoggedIn ? (
                   <div className="space-y-4">
                     <div className="flex items-center gap-3 px-2">
-                      <Avatar className="h-10 w-10 border border-border">
+                      <Avatar className="h-10 w-10 border border-[#EBE5D8]">
                         <AvatarImage src={profileImage} alt={displayName} />
-                        <AvatarFallback className="bg-muted text-foreground font-bold">
+                        <AvatarFallback className="bg-[#1C6440] text-white font-bold">
                           {avatarFallback}
                         </AvatarFallback>
                       </Avatar>
                       <div className="overflow-hidden">
-                        <p className="font-bold text-sm text-foreground truncate">
+                        <p className="font-bold text-sm text-[#141D18] truncate">
                           {displayName}
                         </p>
-                        <p className="text-xs text-muted-foreground truncate">
+                        <p className="text-xs text-[#6B7280] truncate">
                           {displayEmail}
                         </p>
                       </div>
@@ -278,9 +329,9 @@ export function Header() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setIsOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2 rounded-lg text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                          className="flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium text-[#141D18] hover:bg-[#DCEFE0]/60 hover:text-[#1C6440] transition-colors"
                         >
-                          <item.icon className="h-4 w-4 text-muted-foreground" />
+                          <item.icon className="h-4 w-4 text-[#1C6440]" />
                           {item.label}
                         </Link>
                       ))}
@@ -289,7 +340,7 @@ export function Header() {
                         type="button"
                         disabled={isLoggingOut}
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors text-left disabled:opacity-50"
+                        className="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium text-[#DF6153] hover:bg-[#F4DAD5]/60 transition-colors text-left disabled:opacity-50"
                       >
                         {isLoggingOut ? (
                           <Loader2 className="h-4 w-4 animate-spin" />
@@ -301,7 +352,7 @@ export function Header() {
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     <Link
                       href="/login"
                       onClick={() => setIsOpen(false)}
@@ -309,7 +360,7 @@ export function Header() {
                     >
                       <Button
                         variant="outline"
-                        className="w-full rounded-lg font-semibold py-5"
+                        className="w-full rounded-xl font-semibold py-5 border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/50"
                       >
                         Login
                       </Button>
@@ -318,7 +369,11 @@ export function Header() {
                       href="/register"
                       onClick={() => setIsOpen(false)}
                       className="block"
-                    ></Link>
+                    >
+                      <Button className="w-full rounded-xl font-semibold py-5 bg-[#1C6440] hover:bg-[#165134] text-white">
+                        Get Started
+                      </Button>
+                    </Link>
                   </div>
                 )}
               </div>

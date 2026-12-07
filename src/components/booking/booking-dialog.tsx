@@ -1,38 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import {
+  AlertCircle,
+  Banknote,
+  Calendar,
+  CheckCircle2,
+  DoorOpen,
+  Info,
+  Loader2,
+  Users,
+} from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { useBooking, useGetMe } from "@/hooks";
-import { Room } from "@/types/room.type";
-import { Property } from "@/types/property.type";
+import { useRouter } from "next/navigation";
+import type React from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
-  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/ui/toast";
-import { cn } from "cn";
-import {
-  Calendar,
-  DoorOpen,
-  Users,
-  Banknote,
-  Building2,
-  CheckCircle2,
-  Loader2,
-  AlertCircle,
-  LogIn,
-  Info,
-} from "lucide-react";
+import { useBooking, useGetMe } from "@/hooks";
+import { cn } from "@/lib/utils";
+import type { Property } from "@/types/property.type";
+import type { Room } from "@/types/room.type";
 
 interface BookingDialogProps {
   room: Room;
@@ -54,12 +49,11 @@ export default function BookingDialog({
   const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen;
   const setIsOpen = setControlledOpen || setInternalOpen;
 
-  const { data: userData, isLoading: isUserLoading } = useGetMe();
+  const { data: userData } = useGetMe();
   const currentUser = userData?.data;
   const isLoggedIn = Boolean(currentUser);
   const isTenant = currentUser?.role === "TENANT";
 
-  // Form states
   const todayStr = new Date().toISOString().split("T")[0];
   const [startDate, setStartDate] = useState(todayStr);
 
@@ -70,9 +64,7 @@ export default function BookingDialog({
 
   const totalRent = (room.rentAmount || 0) * seatCount;
   const isRoomAvailable =
-    room.status === "AVAILABLE" ||
-    !room.status ||
-    room.status === "available";
+    room.status === "AVAILABLE" || !room.status || room.status === "available";
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,7 +96,7 @@ export default function BookingDialog({
     };
 
     createBooking(payload, {
-      onSuccess: (res: any) => {
+      onSuccess: (res: { message?: string }) => {
         toast.add({
           title: "Booking Requested",
           description:
@@ -113,13 +105,13 @@ export default function BookingDialog({
           type: "success",
         });
         setIsOpen(false);
-        // Navigate to my-booking page under user
         router.push("/user/my-booking");
       },
-      onError: (err: any) => {
+      onError: (err: unknown) => {
+        const parsed = err as { data?: { message?: string }; message?: string };
         const errorMsg =
-          err?.data?.message ||
-          err?.message ||
+          parsed?.data?.message ||
+          parsed?.message ||
           "Failed to submit booking. Please try again.";
         toast.add({
           title: "Booking Failed",
@@ -133,225 +125,261 @@ export default function BookingDialog({
   return (
     <>
       {trigger ? (
-        <div onClick={() => setIsOpen(true)} className="cursor-pointer">
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="w-full text-left cursor-pointer"
+        >
           {trigger}
-        </div>
+        </button>
       ) : (
         <Button
           type="button"
           size="lg"
           onClick={() => setIsOpen(true)}
-          disabled={!isRoomAvailable || (room.availableSeats !== undefined && room.availableSeats <= 0)}
-          className="w-full h-12 text-sm font-bold rounded-2xl gap-2 shadow-md bg-primary text-primary-foreground hover:bg-primary/90"
+          disabled={
+            !isRoomAvailable ||
+            (room.availableSeats !== undefined && room.availableSeats <= 0)
+          }
+          className="w-full h-12 text-sm font-bold rounded-xl gap-2 shadow-xs bg-[#1C6440] hover:bg-[#165134] text-white cursor-pointer"
         >
           <DoorOpen className="w-5 h-5" />
-          <span>{isRoomAvailable ? "Book This Room Now" : "Currently Unavailable"}</span>
+          <span>
+            {isRoomAvailable ? "Book This Room Now" : "Currently Unavailable"}
+          </span>
         </Button>
       )}
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogContent className="max-w-lg p-0 overflow-hidden rounded-2xl border border-[#EBE5D8] shadow-xl bg-white">
+          {/* Dashboard-Style Dark Forest Green Header Banner */}
+          <div
+            className="p-6 text-white space-y-2"
+            style={{
+              background:
+                "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={cn(
+                  "text-[11px] font-semibold px-2.5 py-0.5 rounded-full",
+                  isRoomAvailable
+                    ? "bg-[#DCEFE0] text-[#1C6440]"
+                    : "bg-[#F4DAD5] text-[#DF6153]",
+                )}
+              >
+                {isRoomAvailable ? "Available for Booking" : "Booked"}
+              </span>
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-[#FBE9C4] border border-white/15">
+                Unit {room.roomNumber}
+              </span>
+            </div>
 
-
-      <DialogContent className="max-w-lg p-0 overflow-hidden rounded-3xl border shadow-xl bg-card">
-        {/* Header Banner */}
-        <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-background p-6 border-b space-y-1.5">
-          <div className="flex items-center gap-2">
-            <Badge
-              className={cn(
-                "text-[10px] font-bold px-2 py-0.5",
-                isRoomAvailable
-                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                  : "bg-muted text-muted-foreground"
-              )}
-            >
-              {isRoomAvailable ? "Available for Booking" : "Booked"}
-            </Badge>
-            <Badge variant="outline" className="text-[10px] text-primary border-primary/30 font-semibold">
-              Unit {room.roomNumber}
-            </Badge>
+            <DialogTitle className="text-xl font-bold tracking-tight text-white">
+              Book Room {room.roomNumber}
+            </DialogTitle>
+            <DialogDescription className="text-xs text-white/80">
+              {property?.title || "Rental Property"} •{" "}
+              {property?.city || "City"}
+            </DialogDescription>
           </div>
 
-          <DialogTitle className="text-xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
-            <span>Book Room {room.roomNumber}</span>
-          </DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground">
-            {property?.title || "Rental Property"} • {property?.city || "City"}
-          </DialogDescription>
-        </div>
+          {/* Room Mini Summary & Form */}
+          <div className="p-6 space-y-5">
+            <div className="flex items-center gap-4 p-4 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+              <div className="relative h-16 w-20 rounded-xl overflow-hidden bg-[#DCEFE0]/40 shrink-0 border border-[#EBE5D8]">
+                {property?.imageUrl?.[0] ? (
+                  <Image
+                    src={property.imageUrl[0]}
+                    alt={`Room ${room.roomNumber}`}
+                    fill
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-[#1C6440]/50">
+                    <DoorOpen className="w-7 h-7" />
+                  </div>
+                )}
+              </div>
 
-        {/* Room Mini Summary */}
-        <div className="p-6 space-y-6">
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-muted/40 border border-border/50">
-            <div className="relative h-16 w-20 rounded-xl overflow-hidden bg-muted shrink-0 border">
-              {property?.imageUrl?.[0] ? (
-                <Image
-                  src={property.imageUrl[0]}
-                  alt={`Room ${room.roomNumber}`}
-                  fill
-                  className="object-cover"
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="text-sm font-bold text-[#141D18] truncate">
+                  {property?.title || `Room ${room.roomNumber}`}
+                </p>
+                <p className="text-xs text-[#6B7280] truncate">
+                  {property?.address || "Location details"}
+                </p>
+                <div className="flex items-center gap-2 pt-0.5 text-xs">
+                  <span className="font-bold text-[#1C6440] tabular-nums">
+                    ৳{room.rentAmount?.toLocaleString()}{" "}
+                    <span className="font-normal text-[11px] text-[#6B7280]">
+                      / seat / mo
+                    </span>
+                  </span>
+                  <span className="text-[#EBE5D8]">•</span>
+                  <span className="text-[#6B7280] text-[11px]">
+                    {maxSeats} {maxSeats === 1 ? "seat" : "seats"} vacant
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <form
+              id="booking-form"
+              onSubmit={handleBookingSubmit}
+              className="space-y-4"
+            >
+              {/* Start Date */}
+              <div className="space-y-1.5">
+                <Label
+                  htmlFor="startDate"
+                  className="text-xs font-semibold text-[#2A332E] flex items-center gap-1.5"
+                >
+                  <Calendar className="w-3.5 h-3.5 text-[#1C6440]" />
+                  Move-in / Start Date
+                </Label>
+                <Input
+                  id="startDate"
+                  type="date"
+                  min={todayStr}
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  required
+                  className="rounded-xl h-10 text-xs sm:text-sm bg-[#FAF7F0]/70 border-[#EBE5D8] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
                 />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-primary/40">
-                  <DoorOpen className="w-7 h-7" />
+                <p className="text-[11px] text-[#6B7280]">
+                  Select the starting date for your lease/occupancy.
+                </p>
+              </div>
+
+              {/* Seat Count */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <Label
+                    htmlFor="seatCount"
+                    className="text-xs font-semibold text-[#2A332E] flex items-center gap-1.5"
+                  >
+                    <Users className="w-3.5 h-3.5 text-[#5E99D1]" />
+                    Number of Seats
+                  </Label>
+                  <span className="text-[11px] text-[#6B7280]">
+                    Max: {maxSeats} {maxSeats === 1 ? "seat" : "seats"}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Input
+                    id="seatCount"
+                    type="number"
+                    min={1}
+                    max={maxSeats}
+                    value={seatCount}
+                    onChange={(e) => {
+                      const val = Number.parseInt(e.target.value, 10);
+                      if (!Number.isNaN(val)) {
+                        setSeatCount(Math.max(1, Math.min(val, maxSeats)));
+                      }
+                    }}
+                    className="rounded-xl h-10 text-xs sm:text-sm bg-[#FAF7F0]/70 border-[#EBE5D8] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20 w-28"
+                    required
+                  />
+                  <span className="text-xs text-[#6B7280]">
+                    {seatCount === 1 ? "Seat chosen" : "Seats chosen"}
+                  </span>
+                </div>
+              </div>
+
+              {/* Price Breakdown */}
+              <div className="p-4 rounded-xl bg-[#DCEFE0]/45 border border-[#1C6440]/15 space-y-2">
+                <div className="flex items-center justify-between text-xs text-[#4B5563]">
+                  <span>Monthly Rent per seat</span>
+                  <span className="font-semibold text-[#141D18] tabular-nums">
+                    ৳{room.rentAmount?.toLocaleString()}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between text-xs text-[#4B5563]">
+                  <span>Seats to book</span>
+                  <span className="font-semibold text-[#141D18]">
+                    × {seatCount}
+                  </span>
+                </div>
+
+                <div className="h-px bg-[#1C6440]/15 my-1" />
+
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#141D18] flex items-center gap-1.5">
+                    <Banknote className="w-4 h-4 text-[#1C6440]" />
+                    Total Monthly Rent
+                  </span>
+                  <span className="text-lg font-bold text-[#1C6440] tabular-nums">
+                    ৳{totalRent.toLocaleString()}{" "}
+                    <span className="text-xs font-normal text-[#4B5563]">
+                      BDT
+                    </span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Auth notices */}
+              {!isLoggedIn && (
+                <div className="p-3 rounded-xl bg-[#FBE9C4]/70 border border-[#EBAF3E]/40 text-xs text-[#8A5A0B] flex items-start gap-2">
+                  <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#B87D14]" />
+                  <p className="text-[11px] leading-relaxed">
+                    You must be logged in as a Tenant to book. If you confirm,
+                    you will be redirected to the login page.
+                  </p>
                 </div>
               )}
-            </div>
 
-            <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-xs font-semibold text-foreground truncate">
-                {property?.title || `Room ${room.roomNumber}`}
-              </p>
-              <p className="text-[11px] text-muted-foreground truncate">
-                {property?.address || "Location details"}
-              </p>
-              <div className="flex items-center gap-3 pt-0.5 text-xs">
-                <span className="font-extrabold text-primary">
-                  ৳{room.rentAmount?.toLocaleString()} <span className="font-normal text-[10px] text-muted-foreground">/ seat / mo</span>
-                </span>
-                <span className="text-muted-foreground">•</span>
-                <span className="text-muted-foreground text-[11px]">
-                  {maxSeats} {maxSeats === 1 ? "seat" : "seats"} vacant
-                </span>
-              </div>
-            </div>
+              {isLoggedIn && !isTenant && (
+                <div className="p-3 rounded-xl bg-[#F4DAD5]/70 border border-[#DF6153]/30 text-xs text-[#A3362B] flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#DF6153]" />
+                  <p className="text-[11px] leading-relaxed">
+                    You are currently logged in as {currentUser?.role}. Only
+                    tenants can book rental rooms.
+                  </p>
+                </div>
+              )}
+            </form>
           </div>
 
-          {/* Form */}
-          <form id="booking-form" onSubmit={handleBookingSubmit} className="space-y-4">
-            {/* Start Date */}
-            <div className="space-y-1.5">
-              <Label htmlFor="startDate" className="text-xs font-semibold flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-primary" />
-                Move-in / Start Date
-              </Label>
-              <Input
-                id="startDate"
-                type="date"
-                min={todayStr}
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                required
-                className="rounded-xl h-10 text-xs sm:text-sm bg-background"
-              />
-              <p className="text-[11px] text-muted-foreground">
-                Select the starting date for your lease/occupancy.
-              </p>
-            </div>
+          {/* Footer Actions */}
+          <div className="p-4 sm:p-5 bg-[#FAF7F0] border-t border-[#EBE5D8] flex items-center justify-end gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setIsOpen(false)}
+              disabled={isPending}
+              className="rounded-xl text-xs h-10 px-4 border-[#EBE5D8] bg-white text-[#4B5563] hover:bg-[#FAF7F0] cursor-pointer"
+            >
+              Cancel
+            </Button>
 
-            {/* Seat Count (if room has capacity > 1) */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="seatCount" className="text-xs font-semibold flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-primary" />
-                  Number of Seats
-                </Label>
-                <span className="text-[11px] text-muted-foreground">
-                  Max: {maxSeats} {maxSeats === 1 ? "seat" : "seats"}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Input
-                  id="seatCount"
-                  type="number"
-                  min={1}
-                  max={maxSeats}
-                  value={seatCount}
-                  onChange={(e) => {
-                    const val = parseInt(e.target.value, 10);
-                    if (!isNaN(val)) {
-                      setSeatCount(Math.max(1, Math.min(val, maxSeats)));
-                    }
-                  }}
-                  className="rounded-xl h-10 text-xs sm:text-sm bg-background w-28"
-                  required
-                />
-                <span className="text-xs text-muted-foreground">
-                  {seatCount === 1 ? "Seat chosen" : "Seats chosen"}
-                </span>
-              </div>
-            </div>
-
-            {/* Price Breakdown Calculation */}
-            <div className="p-4 rounded-2xl bg-primary/5 border border-primary/10 space-y-2">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>Monthly Rent per seat</span>
-                <span className="font-medium text-foreground">৳{room.rentAmount?.toLocaleString()}</span>
-              </div>
-
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>Seats to book</span>
-                <span className="font-medium text-foreground">× {seatCount}</span>
-              </div>
-
-              <div className="h-px bg-border my-1" />
-
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                  <Banknote className="w-4 h-4 text-primary" />
-                  Total Monthly Rent
-                </span>
-                <span className="text-lg font-extrabold text-primary">
-                  ৳{totalRent.toLocaleString()}{" "}
-                  <span className="text-xs font-normal text-muted-foreground">BDT</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Auth notice if not logged in */}
-            {!isLoggedIn && (
-              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2">
-                <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
-                <p className="text-[11px]">
-                  You must be logged in as a Tenant to book. If you confirm, you will be redirected to the login page.
-                </p>
-              </div>
-            )}
-
-            {isLoggedIn && !isTenant && (
-              <div className="p-3 rounded-xl bg-muted border text-xs text-muted-foreground flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-primary" />
-                <p className="text-[11px]">
-                  You are currently logged in as {currentUser?.role}. Only tenants can book rental rooms.
-                </p>
-              </div>
-            )}
-          </form>
-        </div>
-
-        {/* Footer Actions */}
-        <div className="p-4 sm:p-6 bg-muted/30 border-t flex items-center justify-end gap-3">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => setIsOpen(false)}
-            disabled={isPending}
-            className="rounded-xl text-xs h-10 px-4"
-          >
-            Cancel
-          </Button>
-
-          <Button
-            type="submit"
-            form="booking-form"
-            disabled={isPending || !isRoomAvailable || (isLoggedIn && !isTenant)}
-            className="rounded-xl text-xs h-10 font-bold px-5 gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
-          >
-            {isPending ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                Submitting Booking...
-              </>
-            ) : (
-              <>
-                <CheckCircle2 className="w-4 h-4" />
-                Confirm & Book Room
-              </>
-            )}
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
+            <Button
+              type="submit"
+              form="booking-form"
+              disabled={
+                isPending || !isRoomAvailable || (isLoggedIn && !isTenant)
+              }
+              className="rounded-xl text-xs h-10 font-bold px-5 gap-2 bg-[#1C6440] hover:bg-[#165134] text-white cursor-pointer"
+            >
+              {isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Submitting Booking...
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="w-4 h-4" />
+                  Confirm &amp; Book Room
+                </>
+              )}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

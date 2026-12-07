@@ -1,11 +1,10 @@
-import { Separator } from "@/components/ui/separator";
+import type { ReactNode } from "react";
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { ReactNode } from "react";
-import { UserRole } from "@/types/user.type";
+import type { UserRole } from "@/types/user.type";
 import { DashboardSidebar } from "./dashboard-sidebar";
 
 export default function DashboardShell({
@@ -16,13 +15,29 @@ export default function DashboardShell({
   role: UserRole;
 }) {
   return (
-    <SidebarProvider>
+    <SidebarProvider
+      style={
+        {
+          "--sidebar": "#1C6440",
+          "--sidebar-foreground": "#FFFFFF",
+          "--sidebar-accent": "rgba(255, 255, 255, 0.14)",
+          "--sidebar-accent-foreground": "#FFFFFF",
+          "--sidebar-border": "rgba(255, 255, 255, 0.1)",
+          "--sidebar-width": "15.25rem",
+        } as React.CSSProperties
+      }
+    >
       <DashboardSidebar role={role} />
-      <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
+      <SidebarInset className="bg-[#FAF7F0] min-h-svh text-[#16221B]">
+        <header className="flex md:hidden h-14 shrink-0 items-center justify-between border-b border-[#EBE5D8] bg-[#FAF7F0] px-4">
+          <div className="flex items-center gap-2.5">
+            <SidebarTrigger className="-ml-1 text-[#1C6440] hover:bg-[#DCEFE0]" />
+            <span className="font-semibold text-sm text-[#1C6440]">
+              HousingManagement
+            </span>
+          </div>
         </header>
-        {children}
+        <div className="flex-1 w-full">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

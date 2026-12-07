@@ -1,32 +1,20 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  DoorOpen,
+  PlusCircle,
+  TrendingUp,
+} from "lucide-react";
 import { useGetLandlordAnalytics } from "@/hooks/analytics.hook";
-import { LandlordAnalyticsData } from "@/types/analytics.type";
-import { StatCard } from "./stat-card";
+import type { LandlordAnalyticsData } from "@/types/analytics.type";
+import { AnalyticsError } from "./analytics-error";
 import { AnalyticsHeader } from "./analytics-header";
 import { AnalyticsSkeleton } from "./analytics-skeleton";
-import { AnalyticsError } from "./analytics-error";
-import {
-  Building2,
-  DoorOpen,
-  CalendarCheck,
-  Banknote,
-  PlusCircle,
-  TrendingDown,
-  CheckCircle2,
-  Clock,
-  XCircle,
-  AlertOctagon,
-  ArrowRight,
-  Home,
-  ShieldCheck,
-  BedDouble,
-  DollarSign,
-} from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "cn";
+import { DonutBreakdownCard } from "./donut-breakdown-card";
+import { StatCard } from "./stat-card";
+import { TrendAreaChartCard, type TrendSeriesView } from "./trend-area-chart";
 
 export default function LandlordAnalytic() {
   const { data, isPending, isError, refetch, isFetching } =
@@ -60,76 +48,121 @@ export default function LandlordAnalytic() {
     totalLandlordRefunded: raw?.totalLandlordRefunded ?? 0,
   };
 
-  const grossEarnings =
-    stats.totalLandlordEarnings + stats.totalLandlordRefunded;
-  const totalRoomsCount = stats.totalRooms || 1;
   const occupancyRate = stats.totalRooms
     ? Math.round((stats.bookedRooms / stats.totalRooms) * 100)
     : 0;
 
-  const totalBookingsCount = stats.totalBookings || 1;
+  const bookingApprovalRate = stats.totalBookings
+    ? Math.round((stats.approvedBookings / stats.totalBookings) * 100)
+    : 0;
 
-  const bookingRows = [
+  const grossEarnings =
+    stats.totalLandlordEarnings + stats.totalLandlordRefunded;
+  const netRetentionPct =
+    grossEarnings > 0
+      ? Math.round((stats.totalLandlordEarnings / grossEarnings) * 100)
+      : 100;
+
+  const chartViews: TrendSeriesView[] = [
     {
-      label: "Pending Inquiries",
-      count: stats.pendingBookings,
-      percentage: Math.round(
-        (stats.pendingBookings / totalBookingsCount) * 100,
-      ),
-      color: "bg-amber-500",
-      textColor: "text-amber-600 dark:text-amber-400",
-      bgColor: "bg-amber-500/10",
-      icon: Clock,
-      urgent: stats.pendingBookings > 0,
+      key: "inventory",
+      label: "Room & Booking Flow",
+      primaryName: "Active / Approved",
+      secondaryName: "Total / Pending",
+      points: [
+        {
+          label: "Properties",
+          primary: stats.totalProperties,
+          secondary: stats.totalRooms,
+        },
+        {
+          label: "Occupied",
+          primary: stats.bookedRooms,
+          secondary: stats.availableRooms,
+        },
+        {
+          label: "Approved",
+          primary: stats.approvedBookings,
+          secondary: stats.totalBookings,
+        },
+        {
+          label: "Pending",
+          primary: stats.pendingBookings,
+          secondary: stats.totalBookings,
+        },
+        {
+          label: "Cancelled",
+          primary: stats.cancelledBookings,
+          secondary: stats.rejectedBookings,
+        },
+      ],
     },
     {
-      label: "Approved & Confirmed",
-      count: stats.approvedBookings,
-      percentage: Math.round(
-        (stats.approvedBookings / totalBookingsCount) * 100,
-      ),
-      color: "bg-emerald-500",
-      textColor: "text-emerald-600 dark:text-emerald-400",
-      bgColor: "bg-emerald-500/10",
-      icon: CheckCircle2,
-      urgent: false,
+      key: "revenue",
+      label: "Earnings Summary",
+      primaryName: "Net Earnings",
+      secondaryName: "Refunded",
+      valuePrefix: "৳ ",
+      points: [
+        {
+          label: "Gross",
+          primary: grossEarnings,
+          secondary: stats.totalLandlordRefunded,
+        },
+        {
+          label: "Net",
+          primary: stats.totalLandlordEarnings,
+          secondary: stats.totalLandlordRefunded,
+        },
+        {
+          label: "Retained",
+          primary: stats.totalLandlordEarnings,
+          secondary: Math.max(0, grossEarnings - stats.totalLandlordEarnings),
+        },
+      ],
+    },
+  ];
+
+  const donutSegments = [
+    {
+      label: "Approved",
+      value: stats.approvedBookings,
+      color: "#1C6440",
     },
     {
-      label: "Cancelled by Tenant",
-      count: stats.cancelledBookings,
-      percentage: Math.round(
-        (stats.cancelledBookings / totalBookingsCount) * 100,
-      ),
-      color: "bg-rose-500",
-      textColor: "text-rose-600 dark:text-rose-400",
-      bgColor: "bg-rose-500/10",
-      icon: XCircle,
-      urgent: false,
+      label: "Pending",
+      value: stats.pendingBookings,
+      color: "#EBAF3E",
     },
     {
-      label: "Rejected Requests",
-      count: stats.rejectedBookings,
-      percentage: Math.round(
-        (stats.rejectedBookings / totalBookingsCount) * 100,
-      ),
-      color: "bg-slate-400",
-      textColor: "text-muted-foreground",
-      bgColor: "bg-muted",
-      icon: AlertOctagon,
-      urgent: false,
+      label: "Available Rooms",
+      value: stats.availableRooms,
+      color: "#5E99D1",
+    },
+    {
+      label: "Cancelled",
+      value: stats.cancelledBookings + stats.rejectedBookings,
+      color: "#DF6153",
     },
   ];
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
+    <div className="space-y-5">
       <AnalyticsHeader
-        badge={{
-          icon: ShieldCheck,
-          label: "Landlord Management Portal",
-        }}
-        title="Property & Revenue Insights"
-        description="Monitor real-time occupancy, track tenant booking requests, and evaluate your rental properties' financial performance."
+        fallbackName="Landlord"
+        description="Monitor real-time room occupancy, tenant booking requests, and rental property earnings."
+        gauges={[
+          {
+            label: "Room Occupancy",
+            percentage: occupancyRate,
+            ringColor: "#F4DAD5",
+          },
+          {
+            label: "Booking Approval",
+            percentage: bookingApprovalRate,
+            ringColor: "#EBAF3E",
+          },
+        ]}
         onRefresh={() => refetch()}
         isRefreshing={isFetching}
         primaryAction={{
@@ -137,341 +170,104 @@ export default function LandlordAnalytic() {
           href: "/landlord/create-property",
           icon: PlusCircle,
         }}
+        alertBadge={
+          stats.pendingBookings > 0
+            ? {
+                label: `${stats.pendingBookings} Pending Inquiry`,
+                href: "/landlord/create-property/rooms",
+              }
+            : undefined
+        }
       />
 
-      {/* Primary Metric Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          title="Total Net Earnings"
-          value={`৳ ${stats.totalLandlordEarnings.toLocaleString()}`}
-          description={`Refunds deducted: ৳ ${stats.totalLandlordRefunded.toLocaleString()}`}
-          icon={Banknote}
-          color="emerald"
-          badge={{
-            text: "Net Revenue",
-            variant: "emerald",
-          }}
-          subValue={`Gross revenue: ৳ ${grossEarnings.toLocaleString()}`}
-        />
-
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard
           title="Listed Properties"
-          value={stats.totalProperties}
-          description="Active rental buildings listed"
-          icon={Building2}
-          color="blue"
-          badge={{
-            text: `${stats.totalProperties} Listed`,
-            variant: "blue",
-          }}
-          subValue={`${stats.totalRooms} rooms managed`}
+          value={stats.totalProperties.toLocaleString()}
+          subLabel={`${stats.totalRooms} total rooms managed`}
+          subTone="positive"
+          icon={ArrowUpRight}
+          tone="green"
+          visual="sparkline"
+          sparklinePoints={[
+            Math.max(1, Math.round(stats.totalProperties * 0.4)),
+            Math.max(2, Math.round(stats.totalProperties * 0.6)),
+            Math.max(2, Math.round(stats.totalProperties * 0.55)),
+            Math.max(3, Math.round(stats.totalProperties * 0.85)),
+            Math.max(3, Math.round(stats.totalProperties * 0.8)),
+            Math.max(4, stats.totalProperties),
+          ]}
           href="/landlord/create-property"
         />
 
         <StatCard
-          title="Room Occupancy"
+          title="Occupied Rooms"
           value={`${stats.bookedRooms} / ${stats.totalRooms}`}
-          description={`${stats.availableRooms} rooms available for rent`}
-          icon={DoorOpen}
-          color="purple"
-          badge={{
-            text: `${occupancyRate}% Occupied`,
-            variant: "purple",
-          }}
-          subValue={
-            stats.totalRooms > 0
-              ? `${stats.availableRooms} vacant rooms remaining`
-              : "No rooms listed yet"
-          }
+          subLabel={`${stats.availableRooms} rooms available now`}
+          subTone="negative"
+          icon={ArrowDownRight}
+          tone="coral"
+          visual="sparkline"
+          sparklinePoints={[
+            Math.max(2, stats.totalRooms),
+            Math.max(2, stats.availableRooms + stats.bookedRooms),
+            Math.max(1, stats.bookedRooms + 1),
+            Math.max(1, stats.availableRooms),
+            Math.max(1, stats.bookedRooms),
+          ]}
           href="/landlord/create-property/rooms"
         />
 
         <StatCard
-          title="Booking Requests"
-          value={stats.totalBookings}
-          description="Total tenant inquiries submitted"
-          icon={CalendarCheck}
-          color="amber"
-          badge={{
-            text:
-              stats.pendingBookings > 0
-                ? `${stats.pendingBookings} New`
-                : "Clear",
-            variant: stats.pendingBookings > 0 ? "amber" : "default",
-          }}
-          subValue={
-            stats.pendingBookings > 0
-              ? `${stats.pendingBookings} pending approvals`
-              : "All requests resolved"
-          }
+          title="Pending Inquiries"
+          value={stats.pendingBookings.toLocaleString()}
+          subLabel={`${stats.totalBookings} total requests`}
+          subTone="neutral"
+          icon={DoorOpen}
+          tone="blue"
+          visual="bars"
+          barValues={[
+            stats.approvedBookings || 2,
+            stats.pendingBookings || 1,
+            stats.totalRooms || 4,
+            stats.cancelledBookings || 1,
+            stats.availableRooms || 2,
+          ]}
+          href="/landlord/create-property/rooms"
+        />
+
+        <StatCard
+          title="Net Earnings"
+          value={`৳ ${stats.totalLandlordEarnings.toLocaleString()}`}
+          subLabel={`${netRetentionPct}% net · ৳ ${stats.totalLandlordRefunded.toLocaleString()} refunded`}
+          subTone="positive"
+          icon={TrendingUp}
+          tone="amber"
+          visual="sparkline"
+          sparklinePoints={[
+            Math.max(10, Math.round(stats.totalLandlordEarnings * 0.35)),
+            Math.max(14, Math.round(stats.totalLandlordEarnings * 0.5)),
+            Math.max(12, Math.round(stats.totalLandlordEarnings * 0.45)),
+            Math.max(18, Math.round(stats.totalLandlordEarnings * 0.72)),
+            Math.max(16, Math.round(stats.totalLandlordEarnings * 0.68)),
+            Math.max(24, stats.totalLandlordEarnings),
+          ]}
         />
       </div>
 
-      {/* Detailed Breakdown Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Room Inventory & Occupancy Rate Card */}
-        <div className="lg:col-span-2 rounded-2xl border border-border/60 bg-card p-6 shadow-xs flex flex-col justify-between">
-          <div className="space-y-6">
-            <div className="flex items-center justify-between border-b border-border/40 pb-4">
-              <div>
-                <h2 className="text-base font-bold text-foreground">
-                  Room Inventory & Occupancy
-                </h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Real-time occupancy status across all your properties
-                </p>
-              </div>
-              <div className="text-right">
-                <span className="text-xl font-extrabold text-purple-600 dark:text-purple-400">
-                  {occupancyRate}%
-                </span>
-                <p className="text-[10px] text-muted-foreground uppercase font-semibold">
-                  Occupancy Rate
-                </p>
-              </div>
-            </div>
-
-            {/* Occupancy Bar */}
-            <div className="space-y-2">
-              <div className="h-3 w-full rounded-full bg-muted overflow-hidden flex">
-                {stats.totalRooms > 0 ? (
-                  <>
-                    <div
-                      style={{
-                        width: `${(stats.bookedRooms / stats.totalRooms) * 100}%`,
-                      }}
-                      className="bg-purple-600 transition-all duration-500"
-                      title={`Booked: ${stats.bookedRooms}`}
-                    />
-                    <div
-                      style={{
-                        width: `${(stats.availableRooms / stats.totalRooms) * 100}%`,
-                      }}
-                      className="bg-emerald-500 transition-all duration-500"
-                      title={`Available: ${stats.availableRooms}`}
-                    />
-                  </>
-                ) : (
-                  <div className="w-full bg-muted" />
-                )}
-              </div>
-
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
-                <span className="flex items-center gap-1.5 font-medium">
-                  <span className="size-2 rounded-full bg-purple-600" />
-                  Booked & Occupied ({stats.bookedRooms})
-                </span>
-                <span className="flex items-center gap-1.5 font-medium">
-                  <span className="size-2 rounded-full bg-emerald-500" />
-                  Available for Rent ({stats.availableRooms})
-                </span>
-              </div>
-            </div>
-
-            {/* Room Breakdown Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="p-3.5 rounded-xl border border-border/40 bg-purple-500/10">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">
-                    Occupied Rooms
-                  </span>
-                  <BedDouble className="size-4 text-purple-600 dark:text-purple-400" />
-                </div>
-                <div className="text-2xl font-extrabold text-foreground mt-2">
-                  {stats.bookedRooms}
-                </div>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
-                  Generating recurring rent
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-xl border border-border/40 bg-emerald-500/10">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                    Available Rooms
-                  </span>
-                  <DoorOpen className="size-4 text-emerald-600 dark:text-emerald-400" />
-                </div>
-                <div className="text-2xl font-extrabold text-foreground mt-2">
-                  {stats.availableRooms}
-                </div>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
-                  Ready for instant booking
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-xl border border-border/40 bg-blue-500/10">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-blue-700 dark:text-blue-300">
-                    Total Rooms
-                  </span>
-                  <Building2 className="size-4 text-blue-600 dark:text-blue-400" />
-                </div>
-                <div className="text-2xl font-extrabold text-foreground mt-2">
-                  {stats.totalRooms}
-                </div>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
-                  Across {stats.totalProperties} properties
-                </p>
-              </div>
-            </div>
-
-            {/* Inquiries breakdown */}
-            <div className="space-y-2 pt-2">
-              <span className="text-xs font-bold text-foreground uppercase tracking-wider">
-                Booking Inquiries Breakdown
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {bookingRows.map((row) => {
-                  const RowIcon = row.icon;
-                  return (
-                    <div
-                      key={row.label}
-                      className={cn(
-                        "flex items-center justify-between p-3 rounded-xl border border-border/40 bg-muted/20 transition-colors",
-                        row.urgent &&
-                          "border-amber-500/40 bg-amber-500/5 ring-1 ring-amber-500/20",
-                      )}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className={cn(
-                            "size-8 rounded-lg flex items-center justify-center shrink-0",
-                            row.bgColor,
-                            row.textColor,
-                          )}
-                        >
-                          <RowIcon className="size-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                            {row.label}
-                            {row.urgent && (
-                              <span className="size-1.5 rounded-full bg-amber-500 animate-pulse" />
-                            )}
-                          </div>
-                          <div className="text-[11px] text-muted-foreground">
-                            {stats.totalBookings > 0
-                              ? `${row.percentage}% of requests`
-                              : "0%"}
-                          </div>
-                        </div>
-                      </div>
-                      <span className="text-base font-extrabold text-foreground">
-                        {row.count}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">
-              Want to list another room for an existing property?
-            </span>
-            <Link
-              href="/landlord/create-property/rooms"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "gap-1 font-medium",
-              )}
-            >
-              <span>Manage Rooms</span>
-              <ArrowRight className="size-3" />
-            </Link>
-          </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-7">
+          <TrendAreaChartCard
+            title="Property Occupancy & Booking Flow"
+            views={chartViews}
+          />
         </div>
-
-        {/* Financial Performance & Shortcuts */}
-        <div className="space-y-6 flex flex-col justify-between">
-          {/* Earnings Breakdown */}
-          <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-xs space-y-5">
-            <div className="flex items-center justify-between border-b border-border/40 pb-3">
-              <h2 className="text-base font-bold text-foreground">
-                Revenue & Inflow
-              </h2>
-              <DollarSign className="size-4 text-muted-foreground" />
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-muted/30 border border-border/40">
-                <span className="text-xs font-medium text-muted-foreground">
-                  Gross Booking Volume
-                </span>
-                <span className="text-sm font-bold text-foreground">
-                  ৳ {grossEarnings.toLocaleString()}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
-                <div className="flex items-center gap-1.5">
-                  <TrendingDown className="size-3.5 text-rose-600 dark:text-rose-400" />
-                  <span className="text-xs font-medium text-rose-700 dark:text-rose-300">
-                    Total Refunded
-                  </span>
-                </div>
-                <span className="text-sm font-bold text-foreground">
-                  ৳ {stats.totalLandlordRefunded.toLocaleString()}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  Net Earnings
-                </span>
-                <span className="text-base font-extrabold text-foreground">
-                  ৳ {stats.totalLandlordEarnings.toLocaleString()}
-                </span>
-              </div>
-            </div>
-
-            <p className="text-[11px] text-muted-foreground leading-relaxed">
-              Earnings represent confirmed tenant payments deposited after
-              completed stays and minus refunded cancellations.
-            </p>
-
-            <Link
-              href="/landlord/create-property"
-              className={cn(
-                buttonVariants({ size: "sm" }),
-                "w-full justify-center gap-1 font-medium",
-              )}
-            >
-              <PlusCircle className="size-3.5" />
-              <span>Add Another Property</span>
-            </Link>
-          </div>
-
-          {/* Quick Shortcuts */}
-          <div className="rounded-2xl border border-border/60 bg-muted/30 p-5 space-y-3">
-            <span className="text-xs font-bold text-foreground uppercase tracking-wider">
-              Landlord Shortcuts
-            </span>
-            <div className="space-y-2">
-              <Link
-                href="/landlord/create-property"
-                className="flex items-center justify-between p-2.5 rounded-xl bg-card border border-border/40 hover:border-primary/40 hover:bg-muted/50 transition-all text-xs font-medium text-foreground"
-              >
-                <span className="flex items-center gap-2">
-                  <PlusCircle className="size-3.5 text-blue-500" />
-                  Create New Property
-                </span>
-                <ArrowRight className="size-3 text-muted-foreground" />
-              </Link>
-              <Link
-                href="/"
-                className="flex items-center justify-between p-2.5 rounded-xl bg-card border border-border/40 hover:border-primary/40 hover:bg-muted/50 transition-all text-xs font-medium text-foreground"
-              >
-                <span className="flex items-center gap-2">
-                  <Home className="size-3.5 text-emerald-500" />
-                  View Public Listings
-                </span>
-                <ArrowRight className="size-3 text-muted-foreground" />
-              </Link>
-            </div>
-          </div>
+        <div className="lg:col-span-5">
+          <DonutBreakdownCard
+            title="Room & Inquiry Breakdown"
+            segments={donutSegments}
+            emptyLabel="No rooms or bookings yet"
+          />
         </div>
       </div>
     </div>
