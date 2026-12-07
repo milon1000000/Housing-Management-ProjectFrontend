@@ -1,11 +1,44 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import {
+  AlertCircle,
+  Banknote,
+  Building2,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Copy,
+  CreditCard,
+  DoorOpen,
+  Eye,
+  Mail,
+  MapPin,
+  Receipt,
+  RefreshCw,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Users,
+  XCircle,
+} from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { useGetAllPayments } from "@/hooks";
-import { PaymentRecord } from "@/types/payment.type";
-import { PaymentStatus, BookingStatus } from "@/types/booking.type";
+import type React from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   Table,
   TableBody,
@@ -14,61 +47,23 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { toast } from "@/components/ui/toast";
-import { cn } from "cn";
-import {
-  Search,
-  RefreshCw,
-  Eye,
-  Copy,
-  Check,
-  Building2,
-  DoorOpen,
-  Calendar,
-  Users,
-  CreditCard,
-  CheckCircle2,
-  Clock,
-  XCircle,
-  AlertCircle,
-  Phone,
-  Mail,
-  MapPin,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  SlidersHorizontal,
-  Banknote,
-  RotateCcw,
-  Receipt,
-  ArrowUpRight,
-  ShieldCheck,
-} from "lucide-react";
+import { useGetAllPayments } from "@/hooks";
+import { cn } from "@/lib/utils";
+import type { BookingStatus, PaymentStatus } from "@/types/booking.type";
+import type { PaymentRecord } from "@/types/payment.type";
 
 export default function AllPayments() {
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [searchInput, setSearchInput] = useState<string>("");
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [page, setPage] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(10);
+  const limit = 10;
   const [selectedPayment, setSelectedPayment] = useState<PaymentRecord | null>(
     null,
   );
   const [copiedText, setCopiedText] = useState<string | null>(null);
 
-  // Debounce search input
   useEffect(() => {
     const timer = setTimeout(() => {
       setSearchTerm(searchInput.trim());
@@ -76,13 +71,11 @@ export default function AllPayments() {
     return () => clearTimeout(timer);
   }, [searchInput]);
 
-  // Query Hook
   const { data, isLoading, isError, refetch, isFetching } = useGetAllPayments({
     page,
     limit,
   });
 
-  // Extract data safely
   const rawData = data?.data;
   const paymentsList: PaymentRecord[] = useMemo(() => {
     if (Array.isArray(rawData?.data)) return rawData.data;
@@ -90,19 +83,18 @@ export default function AllPayments() {
     return [];
   }, [rawData]);
 
-  const meta = rawData?.meta || (data as any)?.meta;
+  const meta =
+    rawData?.meta ||
+    (data as { meta?: { totalPages?: number; total?: number } })?.meta;
   const totalPages = meta?.totalPages || 1;
   const totalCount = meta?.total ?? paymentsList.length;
 
-  // Filter payments client-side for fast interactive search & status filter
   const filteredPayments = useMemo(() => {
     return paymentsList.filter((payment) => {
-      // Status filter
       if (statusFilter !== "ALL") {
         if (payment.status !== statusFilter) return false;
       }
 
-      // Search term
       if (searchTerm) {
         const term = searchTerm.toLowerCase();
         const trxId = payment.transactionId?.toLowerCase() || "";
@@ -133,7 +125,6 @@ export default function AllPayments() {
     });
   }, [paymentsList, searchTerm, statusFilter]);
 
-  // Statistics counters
   const stats = useMemo(() => {
     let paidCount = 0;
     let unpaidCount = 0;
@@ -141,7 +132,7 @@ export default function AllPayments() {
     let failedCount = 0;
     let totalRevenue = 0;
 
-    paymentsList.forEach((p) => {
+    for (const p of paymentsList) {
       if (p.status === "PAID") {
         paidCount++;
         totalRevenue += Number(p.amount || 0);
@@ -152,7 +143,7 @@ export default function AllPayments() {
       } else if (p.status === "FAILED") {
         failedCount++;
       }
-    });
+    }
 
     return {
       total: totalCount,
@@ -164,7 +155,6 @@ export default function AllPayments() {
     };
   }, [paymentsList, totalCount]);
 
-  // Copy helper
   const handleCopy = (text: string, label: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     navigator.clipboard.writeText(text);
@@ -177,7 +167,6 @@ export default function AllPayments() {
     setTimeout(() => setCopiedText(null), 2000);
   };
 
-  // Reset all filters
   const handleResetFilters = () => {
     setStatusFilter("ALL");
     setSearchInput("");
@@ -185,258 +174,322 @@ export default function AllPayments() {
     setPage(1);
   };
 
-  // Payment status badge renderer
   const getPaymentStatusBadge = (status: PaymentStatus) => {
     switch (status) {
       case "PAID":
         return (
-          <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-3 py-1 font-semibold gap-1.5 text-xs rounded-lg">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCEFE0] text-[#1C6440]">
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
             Paid
-          </Badge>
+          </span>
         );
       case "UNPAID":
         return (
-          <Badge className="bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 px-3 py-1 font-semibold gap-1.5 text-xs rounded-lg">
-            <Clock className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FBE9C4] text-[#B87D14]">
+            <Clock className="w-3.5 h-3.5 shrink-0" />
             Unpaid
-          </Badge>
+          </span>
         );
       case "REFUNDED":
         return (
-          <Badge className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 px-3 py-1 font-semibold gap-1.5 text-xs rounded-lg">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCEAF8] text-[#427AB1]">
             <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             Refunded
-          </Badge>
+          </span>
         );
       case "FAILED":
         return (
-          <Badge className="bg-destructive/10 text-destructive border border-destructive/20 px-3 py-1 font-semibold gap-1.5 text-xs rounded-lg">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F4DAD5] text-[#DF6153]">
             <XCircle className="w-3.5 h-3.5 shrink-0" />
             Failed
-          </Badge>
+          </span>
         );
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
   };
 
-  // Booking status badge
   const getBookingStatusBadge = (status?: BookingStatus) => {
     if (!status) return null;
     switch (status) {
       case "APPROVED":
         return (
-          <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] px-2 py-0.5 font-medium rounded-md">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-[11px] font-semibold">
             Approved
-          </Badge>
+          </span>
         );
       case "PENDING":
         return (
-          <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-[11px] px-2 py-0.5 font-medium rounded-md">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FBE9C4] text-[#B87D14] text-[11px] font-semibold">
             Pending
-          </Badge>
+          </span>
         );
       case "CANCELLED":
         return (
-          <Badge
-            variant="outline"
-            className="text-[11px] px-2 py-0.5 text-muted-foreground rounded-md"
-          >
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FAF7F0] border border-[#EBE5D8] text-[#6B7280] text-[11px] font-medium">
             Cancelled
-          </Badge>
+          </span>
         );
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
   };
 
+  const collectionRate = paymentsList.length
+    ? Math.round((stats.paid / paymentsList.length) * 100)
+    : 0;
+
   return (
     <div className="w-full space-y-6">
-      {/* 1. Header Metrics / Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        {/* Total Payments */}
-        <div className="rounded-2xl border bg-card p-5 sm:p-6 shadow-xs flex items-center justify-between">
-          <div className="space-y-1.5">
-            <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
+      {/* 1. Dashboard-Style Dark Forest Green Hero Banner */}
+      <section
+        className="relative overflow-hidden rounded-2xl p-6 sm:p-7 text-white shadow-[0_8px_28px_rgba(28,100,64,0.18)]"
+        style={{
+          background:
+            "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
+          style={{
+            background: "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 size-80 rounded-full opacity-15"
+          style={{
+            background: "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+          }}
+        />
+
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div className="space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-[#DCEFE0] text-xs font-medium border border-white/15">
+              <Receipt className="size-3.5 text-[#EBAF3E]" />
+              <span>Financial Audit Ledger</span>
+            </div>
+            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-white leading-tight">
+              All Payments Management
+            </h1>
+            <p className="text-xs md:text-sm text-white/80 leading-relaxed max-w-lg">
+              Track and audit all room booking payments, bKash transactions,
+              collected revenue, and refund statuses in real time.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-2">
+              {stats.unpaid > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter("UNPAID");
+                    setPage(1);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#EBAF3E]/20 hover:bg-[#EBAF3E]/30 border border-[#EBAF3E]/40 px-3.5 py-1.5 text-xs md:text-sm font-medium text-[#FBE9C4] transition-colors cursor-pointer"
+                >
+                  <span className="size-1.5 rounded-full bg-[#EBAF3E]" />
+                  <span>{stats.unpaid} awaiting payment</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => refetch()}
+                disabled={isFetching}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 px-3.5 py-1.5 text-xs md:text-sm font-medium text-white/90 transition-colors disabled:opacity-60 cursor-pointer"
+              >
+                <RefreshCw
+                  className={cn("size-3.5", isFetching && "animate-spin")}
+                />
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 shrink-0">
+            <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-4 py-3.5 min-w-[155px] backdrop-blur-[2px]">
+              <p className="text-xs text-white/75">Collection Rate</p>
+              <p className="text-2xl font-bold text-white tabular-nums mt-0.5">
+                {isLoading ? "..." : `${collectionRate}%`}
+              </p>
+              <p className="text-[11px] text-[#DCEFE0] mt-0.5">
+                {stats.paid} paid on page
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-4 py-3.5 min-w-[155px] backdrop-blur-[2px]">
+              <p className="text-xs text-white/75">Collected Revenue</p>
+              <p className="text-2xl font-bold text-[#FBE9C4] tabular-nums mt-0.5">
+                {isLoading ? "..." : `৳${stats.revenue.toLocaleString()}`}
+              </p>
+              <p className="text-[11px] text-white/75 mt-0.5">
+                Confirmed paid funds
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. 4-Tone Dashboard KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
               Total Transactions
-            </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-              {isLoading ? "..." : stats.total}
-            </h3>
-            <p className="text-xs text-muted-foreground">All payment records</p>
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#DCEAF8] text-[#5E99D1]">
+              <Receipt className="size-4" />
+            </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <Receipt className="w-6 h-6" />
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#141D18] tabular-nums leading-none">
+            {isLoading ? "..." : stats.total}
           </div>
+          <p className="mt-2.5 text-xs font-medium text-[#427AB1]">
+            All payment records
+          </p>
         </div>
 
-        {/* Total Paid Amount */}
-        <div className="rounded-2xl border bg-card p-5 sm:p-6 shadow-xs flex items-center justify-between">
-          <div className="space-y-1.5">
-            <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
               Collected Revenue
-            </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-600 dark:text-emerald-400">
-              {isLoading ? "..." : `৳${stats.revenue.toLocaleString()}`}
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Confirmed paid funds
-            </p>
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#DCEFE0] text-[#1C6440]">
+              <Banknote className="size-4" />
+            </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-            <Banknote className="w-6 h-6" />
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#1C6440] tabular-nums leading-none">
+            {isLoading ? "..." : `৳${stats.revenue.toLocaleString()}`}
           </div>
+          <p className="mt-2.5 text-xs font-medium text-[#1C6440]">
+            Confirmed paid funds
+          </p>
         </div>
 
-        {/* Completed / Successful Payments */}
-        <div className="rounded-2xl border bg-card p-5 sm:p-6 shadow-xs flex items-center justify-between">
-          <div className="space-y-1.5">
-            <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
               Successful Payments
-            </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-              {isLoading ? "..." : stats.paid}
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Verified transactions
-            </p>
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#FBE9C4] text-[#EBAF3E]">
+              <CheckCircle2 className="size-4" />
+            </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-6 h-6" />
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#141D18] tabular-nums leading-none">
+            {isLoading ? "..." : stats.paid}
           </div>
+          <p className="mt-2.5 text-xs font-medium text-[#B87D14]">
+            Verified transactions
+          </p>
         </div>
 
-        {/* Unpaid / Pending Payments */}
-        <div className="rounded-2xl border bg-card p-5 sm:p-6 shadow-xs flex items-center justify-between">
-          <div className="space-y-1.5">
-            <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
               Unpaid / Pending
-            </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-rose-600 dark:text-rose-400">
-              {isLoading ? "..." : stats.unpaid}
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Awaiting tenant payment
-            </p>
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F4DAD5] text-[#DF6153]">
+              <Clock className="size-4" />
+            </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-            <Clock className="w-6 h-6" />
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#DF6153] tabular-nums leading-none">
+            {isLoading ? "..." : stats.unpaid}
           </div>
+          <p className="mt-2.5 text-xs font-medium text-[#DF6153]">
+            Awaiting tenant payment
+          </p>
         </div>
       </div>
 
-      {/* 2. Control Toolbar: Search & Filters */}
-      <div className="rounded-2xl border bg-card p-5 shadow-xs space-y-4">
+      {/* 3. Control Toolbar: Search & Filters */}
+      <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          {/* Search Input */}
           <div className="relative flex-1 max-w-lg">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280] pointer-events-none" />
             <Input
               type="text"
               placeholder="Search by Transaction ID, Payment ID, Tenant, Property, Gateway..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="pl-10 pr-9 h-11 rounded-xl text-sm bg-muted/40 focus:bg-background transition-all"
+              className="pl-10 pr-9 h-10 rounded-xl text-sm bg-[#FAF7F0]/70 border-[#EBE5D8] text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 rounded-full"
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#141D18] p-0.5 rounded-full cursor-pointer"
               >
                 <XCircle className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          {/* Action buttons: Refresh & Reset */}
-          <div className="flex items-center gap-2.5 self-end md:self-auto">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => refetch()}
-              disabled={isFetching}
-              className="h-11 rounded-xl text-xs sm:text-sm font-semibold gap-2 px-4"
-            >
-              <RefreshCw
-                className={cn(
-                  "w-4 h-4",
-                  isFetching && "animate-spin text-primary",
-                )}
-              />
-              <span>Refresh</span>
-            </Button>
-
+          <div className="flex items-center gap-2 self-end md:self-auto">
             {(statusFilter !== "ALL" || searchInput) && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleResetFilters}
-                className="h-11 rounded-xl text-xs sm:text-sm text-muted-foreground hover:text-foreground font-semibold gap-2 px-4"
+                className="h-10 rounded-xl text-xs font-semibold text-[#DF6153] hover:bg-[#F4DAD5]/60 hover:text-[#DF6153] gap-1.5 px-3.5 cursor-pointer"
               >
-                <RotateCcw className="w-4 h-4" />
-                Reset
+                <RotateCcw className="w-3.5 h-3.5" />
+                Reset Filters
               </Button>
             )}
           </div>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t">
-          {/* Status Filter */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-muted-foreground mr-1 flex items-center gap-1.5">
-              <SlidersHorizontal className="w-3.5 h-3.5" /> Payment Status:
-            </span>
-            {(["ALL", "PAID", "UNPAID", "REFUNDED", "FAILED"] as const).map(
-              (st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => {
-                    setStatusFilter(st);
-                    setPage(1);
-                  }}
-                  className={cn(
-                    "px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-all border",
-                    statusFilter === st
-                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                      : "bg-muted/40 text-muted-foreground border-transparent hover:bg-muted hover:text-foreground",
-                  )}
-                >
-                  {st === "ALL" ? "All Payments" : st}
-                </button>
-              ),
-            )}
-          </div>
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#F0ECE3]">
+          <span className="text-xs font-semibold text-[#6B7280] mr-1 flex items-center gap-1.5">
+            <SlidersHorizontal className="w-3.5 h-3.5" /> Payment Status:
+          </span>
+          {(["ALL", "PAID", "UNPAID", "REFUNDED", "FAILED"] as const).map(
+            (st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(st);
+                  setPage(1);
+                }}
+                className={cn(
+                  "px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-all border cursor-pointer",
+                  statusFilter === st
+                    ? "bg-[#1C6440] text-white border-[#1C6440] shadow-xs"
+                    : "bg-[#FAF7F0] text-[#4B5563] border-[#EBE5D8] hover:bg-[#DCEFE0]/50 hover:text-[#1C6440]",
+                )}
+              >
+                {st === "ALL" ? "All Payments" : st}
+              </button>
+            ),
+          )}
         </div>
       </div>
 
-      {/* 3. Main Payments Table Card */}
-      <div className="rounded-2xl border bg-card shadow-xs overflow-hidden">
-        {/* Loading state skeleton */}
+      {/* 4. Main Payments Table Card */}
+      <div className="rounded-2xl border border-[#EBE5D8] bg-white shadow-[0_2px_10px_rgba(28,100,64,0.03)] overflow-hidden">
         {isLoading && (
-          <div className="p-12 space-y-4">
-            <div className="flex items-center justify-center gap-3 py-12 text-muted-foreground">
-              <RefreshCw className="w-6 h-6 animate-spin text-primary" />
-              <span className="text-base font-semibold">
-                Loading payments data...
-              </span>
-            </div>
+          <div className="p-6 space-y-3 animate-pulse">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <div
+                key={n}
+                className="h-16 rounded-xl bg-[#FAF7F0] border border-[#F0ECE3]"
+              />
+            ))}
           </div>
         )}
 
-        {/* Error State */}
         {!isLoading && isError && (
           <div className="p-12 text-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
+            <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
               <AlertCircle className="w-7 h-7" />
             </div>
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="text-base font-bold text-[#141D18]">
               Failed to Load Payments
             </h3>
-            <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+            <p className="text-sm text-[#6B7280] max-w-sm mx-auto">
               An error occurred while fetching payment records. Please try
               again.
             </p>
@@ -444,23 +497,22 @@ export default function AllPayments() {
               variant="outline"
               size="sm"
               onClick={() => refetch()}
-              className="rounded-xl text-xs font-bold px-6"
+              className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 text-xs font-bold px-6 cursor-pointer"
             >
               Retry
             </Button>
           </div>
         )}
 
-        {/* Empty State */}
         {!isLoading && !isError && filteredPayments.length === 0 && (
           <div className="p-12 text-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mx-auto text-muted-foreground">
+            <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
               <Receipt className="w-7 h-7" />
             </div>
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="text-base font-bold text-[#141D18]">
               No Payments Found
             </h3>
-            <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+            <p className="text-sm text-[#6B7280] max-w-sm mx-auto">
               {searchInput || statusFilter !== "ALL"
                 ? "No payments match your current search and filter criteria."
                 : "No payment transactions have been recorded yet."}
@@ -470,7 +522,7 @@ export default function AllPayments() {
                 variant="outline"
                 size="sm"
                 onClick={handleResetFilters}
-                className="rounded-xl text-xs font-bold gap-2 px-5"
+                className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 text-xs font-bold gap-2 px-5 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 Clear Filters
@@ -479,31 +531,30 @@ export default function AllPayments() {
           </div>
         )}
 
-        {/* Table Content */}
         {!isLoading && !isError && filteredPayments.length > 0 && (
           <div className="overflow-x-auto">
             <Table className="w-full">
-              <TableHeader className="bg-muted/40 border-b">
+              <TableHeader className="bg-[#FAF7F0] border-b border-[#EBE5D8]">
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="min-w-[150px] font-bold text-xs uppercase tracking-wider text-muted-foreground py-4 pl-5">
+                  <TableHead className="min-w-[150px] font-bold text-xs uppercase tracking-wider text-[#6B7280] py-3.5 pl-5">
                     Transaction / ID
                   </TableHead>
-                  <TableHead className="min-w-[200px] font-bold text-xs uppercase tracking-wider text-muted-foreground py-4">
+                  <TableHead className="min-w-[200px] font-bold text-xs uppercase tracking-wider text-[#6B7280] py-3.5">
                     Tenant
                   </TableHead>
-                  <TableHead className="min-w-[240px] font-bold text-xs uppercase tracking-wider text-muted-foreground py-4">
-                    Property & Unit
+                  <TableHead className="min-w-[240px] font-bold text-xs uppercase tracking-wider text-[#6B7280] py-3.5">
+                    Property &amp; Unit
                   </TableHead>
-                  <TableHead className="min-w-[150px] font-bold text-xs uppercase tracking-wider text-muted-foreground py-4">
-                    Amount & Method
+                  <TableHead className="min-w-[150px] font-bold text-xs uppercase tracking-wider text-[#6B7280] py-3.5">
+                    Amount &amp; Method
                   </TableHead>
-                  <TableHead className="min-w-[130px] font-bold text-xs uppercase tracking-wider text-muted-foreground py-4">
+                  <TableHead className="min-w-[130px] font-bold text-xs uppercase tracking-wider text-[#6B7280] py-3.5">
                     Status
                   </TableHead>
-                  <TableHead className="min-w-[140px] font-bold text-xs uppercase tracking-wider text-muted-foreground py-4">
+                  <TableHead className="min-w-[140px] font-bold text-xs uppercase tracking-wider text-[#6B7280] py-3.5">
                     Booking Ref
                   </TableHead>
-                  <TableHead className="w-[110px] text-right font-bold text-xs uppercase tracking-wider text-muted-foreground py-4 pr-5">
+                  <TableHead className="w-[110px] text-right font-bold text-xs uppercase tracking-wider text-[#6B7280] py-3.5 pr-5">
                     Action
                   </TableHead>
                 </TableRow>
@@ -526,34 +577,30 @@ export default function AllPayments() {
                       })
                     : "";
 
-                  const hasTrx = Boolean(payment.transactionId);
+                  const trxId = payment.transactionId;
 
                   return (
                     <TableRow
                       key={payment.id}
-                      className="hover:bg-muted/50 transition-colors group border-b"
+                      className="hover:bg-[#FAF7F0]/70 transition-colors group border-b border-[#F0ECE3]"
                     >
                       {/* 1. Transaction ID & Payment ID */}
                       <TableCell className="pl-5 py-4 align-middle">
                         <div className="space-y-1">
-                          {hasTrx ? (
+                          {trxId ? (
                             <button
                               type="button"
                               onClick={(e) =>
-                                handleCopy(
-                                  payment.transactionId!,
-                                  "Transaction ID",
-                                  e,
-                                )
+                                handleCopy(trxId, "Transaction ID", e)
                               }
-                              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-foreground bg-muted hover:bg-muted/80 px-2 py-0.5 rounded-md border transition-all"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#141D18] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 px-2.5 py-1 rounded-lg border border-[#EBE5D8] transition-all cursor-pointer"
                               title="Click to copy Transaction ID"
                             >
-                              <span>{payment.transactionId}</span>
-                              {copiedText === payment.transactionId ? (
-                                <Check className="w-3 h-3 text-emerald-500" />
+                              <span>{trxId}</span>
+                              {copiedText === trxId ? (
+                                <Check className="w-3 h-3 text-[#1C6440]" />
                               ) : (
-                                <Copy className="w-3 h-3 text-muted-foreground opacity-60 group-hover:opacity-100" />
+                                <Copy className="w-3 h-3 text-[#6B7280] opacity-70 group-hover:opacity-100" />
                               )}
                             </button>
                           ) : (
@@ -562,18 +609,18 @@ export default function AllPayments() {
                               onClick={(e) =>
                                 handleCopy(payment.id, "Payment ID", e)
                               }
-                              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-muted-foreground bg-muted/60 hover:bg-muted px-2 py-0.5 rounded-md border transition-all"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6B7280] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 px-2.5 py-1 rounded-lg border border-[#EBE5D8] transition-all cursor-pointer"
                               title="Click to copy Payment ID"
                             >
                               <span>#{payment.id.slice(0, 8)}</span>
                               {copiedText === payment.id ? (
-                                <Check className="w-3 h-3 text-emerald-500" />
+                                <Check className="w-3 h-3 text-[#1C6440]" />
                               ) : (
-                                <Copy className="w-3 h-3 text-muted-foreground opacity-60 group-hover:opacity-100" />
+                                <Copy className="w-3 h-3 text-[#6B7280] opacity-70 group-hover:opacity-100" />
                               )}
                             </button>
                           )}
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs text-[#6B7280]">
                             {createdDateFormatted}
                           </p>
                         </div>
@@ -582,18 +629,18 @@ export default function AllPayments() {
                       {/* 2. Tenant Details */}
                       <TableCell className="py-4 align-middle">
                         <div className="flex items-center gap-3">
-                          <Avatar className="w-10 h-10 rounded-full border bg-primary/10 text-primary font-bold text-sm shrink-0">
-                            <AvatarFallback className="bg-primary/10 text-primary font-bold text-sm">
+                          <Avatar className="w-10 h-10 rounded-full border border-[#EBE5D8] shrink-0">
+                            <AvatarFallback className="bg-[#DCEFE0] text-[#1C6440] font-bold text-sm">
                               {tenantInitial}
                             </AvatarFallback>
                           </Avatar>
                           <div className="space-y-0.5 min-w-0">
-                            <p className="text-sm font-bold text-foreground truncate">
+                            <p className="text-sm font-bold text-[#141D18] truncate">
                               {tenant?.name || "Anonymous Tenant"}
                             </p>
                             {tenant?.email && (
-                              <p className="text-xs text-muted-foreground flex items-center gap-1.5 truncate font-mono">
-                                <Mail className="w-3.5 h-3.5 shrink-0" />
+                              <p className="text-xs text-[#6B7280] flex items-center gap-1.5 truncate font-mono">
+                                <Mail className="w-3 h-3 shrink-0 text-[#1C6440]" />
                                 <span className="truncate">{tenant.email}</span>
                               </p>
                             )}
@@ -604,7 +651,7 @@ export default function AllPayments() {
                       {/* 3. Property & Room */}
                       <TableCell className="py-4 align-middle">
                         <div className="flex items-center gap-3">
-                          <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-muted border shrink-0">
+                          <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-[#FAF7F0] border border-[#EBE5D8] shrink-0">
                             {propertyImage ? (
                               <Image
                                 src={propertyImage}
@@ -613,32 +660,29 @@ export default function AllPayments() {
                                 className="object-cover"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                              <div className="w-full h-full flex items-center justify-center text-[#1C6440]/50">
                                 <Building2 className="w-5 h-5" />
                               </div>
                             )}
                           </div>
                           <div className="space-y-1 min-w-0 max-w-[200px]">
-                            <p className="text-sm font-bold text-foreground truncate">
+                            <p className="text-sm font-bold text-[#141D18] truncate">
                               {property?.title || "Property Not Assigned"}
                             </p>
                             <div className="flex flex-wrap items-center gap-1.5 text-xs">
                               {property?.city && (
-                                <span className="text-muted-foreground flex items-center gap-1">
-                                  <MapPin className="w-3 h-3 text-muted-foreground shrink-0" />
+                                <span className="text-[#6B7280] flex items-center gap-1">
+                                  <MapPin className="w-3 h-3 text-[#DF6153] shrink-0" />
                                   <span className="truncate">
                                     {property.city}
                                   </span>
                                 </span>
                               )}
                               {room && (
-                                <Badge
-                                  variant="secondary"
-                                  className="text-[11px] px-1.5 py-0 h-4 gap-0.5 font-semibold"
-                                >
-                                  <DoorOpen className="w-2.5 h-2.5" />
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCEAF8] text-[#427AB1] text-[11px] font-semibold">
+                                  <DoorOpen className="w-3 h-3" />
                                   Unit {room.roomNumber}
-                                </Badge>
+                                </span>
                               )}
                             </div>
                           </div>
@@ -648,11 +692,11 @@ export default function AllPayments() {
                       {/* 4. Amount & Gateway */}
                       <TableCell className="py-4 align-middle">
                         <div className="space-y-1">
-                          <p className="text-sm font-bold text-foreground">
+                          <p className="text-sm font-bold text-[#1C6440] tabular-nums">
                             ৳{Number(payment.amount || 0).toLocaleString()}
                           </p>
-                          <p className="text-xs text-muted-foreground font-mono flex items-center gap-1">
-                            <CreditCard className="w-3 h-3" />
+                          <p className="text-xs text-[#6B7280] font-mono flex items-center gap-1">
+                            <CreditCard className="w-3 h-3 text-[#5E99D1]" />
                             <span>{payment.gateway || "bKash"}</span>
                           </p>
                         </div>
@@ -666,7 +710,7 @@ export default function AllPayments() {
                       {/* 6. Booking Ref */}
                       <TableCell className="py-4 align-middle">
                         <div className="space-y-1">
-                          <span className="font-mono text-xs text-muted-foreground">
+                          <span className="font-mono text-xs text-[#6B7280]">
                             #{payment.bookingId?.slice(0, 8)}
                           </span>
                           <div>{getBookingStatusBadge(booking?.status)}</div>
@@ -682,7 +726,7 @@ export default function AllPayments() {
                             e.stopPropagation();
                             setSelectedPayment(payment);
                           }}
-                          className="h-9 px-3.5 rounded-xl text-xs font-bold gap-1.5 hover:bg-primary hover:text-primary-foreground border-border/80 shadow-xs"
+                          className="h-8 px-3 rounded-xl text-xs font-semibold gap-1.5 border-[#EBE5D8] bg-[#FAF7F0] text-[#1C6440] hover:bg-[#1C6440] hover:text-white hover:border-[#1C6440] transition-colors cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Details</span>
@@ -698,33 +742,33 @@ export default function AllPayments() {
 
         {/* Pagination Toolbar */}
         {!isLoading && !isError && filteredPayments.length > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 sm:p-5 border-t bg-muted/20 text-xs sm:text-sm">
-            <div className="text-muted-foreground font-medium">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 border-t border-[#EBE5D8] bg-[#FAF7F0]/60 text-xs">
+            <div className="text-[#6B7280] font-medium">
               Showing{" "}
-              <span className="font-bold text-foreground">
+              <span className="font-bold text-[#141D18]">
                 {filteredPayments.length}
               </span>{" "}
-              of <span className="font-bold text-foreground">{totalCount}</span>{" "}
+              of <span className="font-bold text-[#141D18]">{totalCount}</span>{" "}
               transactions
               {meta && (
-                <span className="ml-1.5 text-xs">
+                <span className="ml-1.5">
                   (Page {page} of {totalPages})
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setPage((prev) => Math.max(1, prev - 1))}
                 disabled={page <= 1 || isFetching}
-                className="h-9 rounded-xl text-xs font-bold gap-1.5 px-3.5"
+                className="h-8 rounded-xl text-xs font-semibold gap-1 px-3 border-[#EBE5D8] bg-white text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-3.5 h-3.5" />
                 Previous
               </Button>
-              <span className="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-muted border">
+              <span className="text-xs font-mono font-bold px-3 py-1 rounded-lg bg-white border border-[#EBE5D8] text-[#141D18]">
                 {page} / {totalPages}
               </span>
               <Button
@@ -734,275 +778,280 @@ export default function AllPayments() {
                   setPage((prev) => Math.min(totalPages, prev + 1))
                 }
                 disabled={page >= totalPages || isFetching}
-                className="h-9 rounded-xl text-xs font-bold gap-1.5 px-3.5"
+                className="h-8 rounded-xl text-xs font-semibold gap-1 px-3 border-[#EBE5D8] bg-white text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
               >
                 Next
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-3.5 h-3.5" />
               </Button>
             </div>
           </div>
         )}
       </div>
 
-      {/* 4. Comprehensive & Spacious Payment Details Modal Dialog */}
+      {/* 5. Dashboard-Styled Payment Details Modal */}
       <Dialog
         open={Boolean(selectedPayment)}
         onOpenChange={(open) => !open && setSelectedPayment(null)}
       >
-        <DialogContent className="sm:max-w-3xl md:max-w-4xl w-[95vw] max-h-[90vh] overflow-y-auto p-6 sm:p-8 rounded-3xl">
+        <DialogContent className="sm:max-w-3xl md:max-w-4xl w-[95vw] max-h-[90vh] overflow-y-auto p-0 rounded-2xl border border-[#EBE5D8] bg-[#FAF7F0]">
           {selectedPayment && (
-            <div className="space-y-6">
-              {/* Modal Header */}
-              <DialogHeader>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b">
-                  <div className="space-y-1">
-                    <DialogTitle className="text-xl font-bold flex items-center gap-2.5 text-foreground">
-                      <span>Transaction Details</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleCopy(selectedPayment.id, "Payment ID")
-                        }
-                        className="inline-flex items-center gap-1 font-mono text-xs font-bold text-muted-foreground bg-muted hover:bg-muted/80 px-2.5 py-1 rounded-lg border transition-all"
-                        title="Click to copy Payment ID"
-                      >
-                        <span>#{selectedPayment.id.slice(0, 8)}</span>
-                        {copiedText === selectedPayment.id ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-500" />
-                        ) : (
-                          <Copy className="w-3.5 h-3.5" />
-                        )}
-                      </button>
-                    </DialogTitle>
-                    <DialogDescription className="text-xs sm:text-sm text-muted-foreground">
-                      Processed on{" "}
-                      {selectedPayment.createdAt
-                        ? new Date(selectedPayment.createdAt).toLocaleString(
-                            "en-US",
-                            {
-                              dateStyle: "medium",
-                              timeStyle: "short",
-                            },
-                          )
-                        : "N/A"}
-                    </DialogDescription>
-                  </div>
-                  <div>{getPaymentStatusBadge(selectedPayment.status)}</div>
-                </div>
-              </DialogHeader>
-
-              {/* Financial Highlight Banner */}
-              <div className="p-5 rounded-2xl border bg-muted/30 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="space-y-1">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    Transaction Amount
-                  </p>
-                  <p className="text-3xl font-bold text-foreground">
-                    ৳{Number(selectedPayment.amount || 0).toLocaleString()}
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    Payment Gateway
-                  </p>
-                  <p className="text-base font-bold text-foreground">
-                    {selectedPayment.gateway || "bKash Tokenized"}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Automated Checkout
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    Transaction ID (TrxID)
-                  </p>
-                  {selectedPayment.transactionId ? (
-                    <div className="flex items-center gap-1.5 pt-0.5">
-                      <code className="text-xs font-mono font-bold bg-background px-2.5 py-1 rounded-md border truncate">
-                        {selectedPayment.transactionId}
-                      </code>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleCopy(
-                            selectedPayment.transactionId!,
-                            "Transaction ID",
-                          )
-                        }
-                        className="p-1 hover:bg-muted rounded"
-                        title="Copy TrxID"
-                      >
-                        <Copy className="w-3.5 h-3.5 text-muted-foreground" />
-                      </button>
+            <div>
+              {/* Dark Forest Green Modal Header */}
+              <div
+                className="p-6 text-white"
+                style={{
+                  background:
+                    "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+                }}
+              >
+                <DialogHeader>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <DialogTitle className="text-xl font-bold flex items-center gap-2.5 text-white flex-wrap">
+                        <span>Transaction Details</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopy(selectedPayment.id, "Payment ID")
+                          }
+                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#FBE9C4] bg-white/12 hover:bg-white/20 px-2.5 py-1 rounded-lg border border-white/15 transition-all cursor-pointer"
+                          title="Click to copy Payment ID"
+                        >
+                          <span>#{selectedPayment.id.slice(0, 8)}</span>
+                          {copiedText === selectedPayment.id ? (
+                            <Check className="w-3.5 h-3.5 text-[#DCEFE0]" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </DialogTitle>
+                      <DialogDescription className="text-xs text-white/80">
+                        Processed on{" "}
+                        {selectedPayment.createdAt
+                          ? new Date(selectedPayment.createdAt).toLocaleString(
+                              "en-US",
+                              {
+                                dateStyle: "medium",
+                                timeStyle: "short",
+                              },
+                            )
+                          : "N/A"}
+                      </DialogDescription>
                     </div>
-                  ) : (
-                    <p className="text-xs text-muted-foreground italic pt-1">
-                      No TrxID generated
+                    <div>{getPaymentStatusBadge(selectedPayment.status)}</div>
+                  </div>
+                </DialogHeader>
+              </div>
+
+              <div className="p-6 space-y-5">
+                {/* Financial Highlight Banner */}
+                <div className="p-5 rounded-2xl border border-[#EBE5D8] bg-white grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="space-y-1">
+                    <p className="text-xs font-medium text-[#6B7280]">
+                      Transaction Amount
                     </p>
+                    <p className="text-3xl font-bold text-[#1C6440] tabular-nums">
+                      ৳{Number(selectedPayment.amount || 0).toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-xs font-medium text-[#6B7280]">
+                      Payment Gateway
+                    </p>
+                    <p className="text-base font-bold text-[#141D18]">
+                      {selectedPayment.gateway || "bKash Tokenized"}
+                    </p>
+                    <p className="text-xs text-[#6B7280]">Automated Checkout</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-xs font-medium text-[#6B7280]">
+                      Transaction ID (TrxID)
+                    </p>
+                    {selectedPayment.transactionId ? (
+                      <div className="flex items-center gap-1.5 pt-0.5">
+                        <code className="text-xs font-mono font-bold bg-[#FAF7F0] text-[#141D18] px-2.5 py-1 rounded-lg border border-[#EBE5D8] truncate">
+                          {selectedPayment.transactionId}
+                        </code>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopy(
+                              selectedPayment.transactionId || "",
+                              "Transaction ID",
+                            )
+                          }
+                          className="p-1.5 hover:bg-[#DCEFE0]/60 text-[#1C6440] rounded-lg cursor-pointer"
+                          title="Copy TrxID"
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-[#6B7280] italic pt-1">
+                        No TrxID generated
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Detail Cards Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Tenant & Customer Card */}
+                  <div className="p-5 rounded-2xl border border-[#EBE5D8] bg-white space-y-4">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#1C6440] flex items-center gap-2">
+                      <Users className="w-4 h-4" /> Tenant / Payer Information
+                    </h4>
+                    <div className="space-y-3 text-sm">
+                      <div>
+                        <p className="text-[#6B7280] text-xs font-medium">
+                          Customer Name
+                        </p>
+                        <p className="font-bold text-[#141D18]">
+                          {selectedPayment.booking?.tenant?.name ||
+                            "Not provided"}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[#6B7280] text-xs font-medium">
+                          Email Address
+                        </p>
+                        <p className="font-semibold text-[#141D18] font-mono text-xs sm:text-sm">
+                          {selectedPayment.booking?.tenant?.email ||
+                            "Not provided"}
+                        </p>
+                      </div>
+                      {selectedPayment.paymentGatewayData?.customerMsisdn && (
+                        <div>
+                          <p className="text-[#6B7280] text-xs font-medium">
+                            bKash Account / MSISDN
+                          </p>
+                          <p className="font-semibold text-[#141D18] font-mono">
+                            {selectedPayment.paymentGatewayData.customerMsisdn}
+                          </p>
+                        </div>
+                      )}
+                      <div>
+                        <p className="text-[#6B7280] text-xs font-medium">
+                          Tenant ID
+                        </p>
+                        <p className="font-mono text-xs text-[#6B7280] truncate">
+                          {selectedPayment.booking?.tenantId || "N/A"}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Associated Property & Booking Card */}
+                  <div className="p-5 rounded-2xl border border-[#EBE5D8] bg-white space-y-4">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#427AB1] flex items-center gap-2">
+                      <Building2 className="w-4 h-4" /> Booking &amp; Property
+                      Info
+                    </h4>
+                    <div className="space-y-3 text-sm">
+                      <div>
+                        <p className="text-[#6B7280] text-xs font-medium">
+                          Property
+                        </p>
+                        <p className="font-bold text-[#141D18]">
+                          {selectedPayment.booking?.property?.title ||
+                            "Property Not Assigned"}
+                        </p>
+                        {selectedPayment.booking?.property?.city && (
+                          <p className="text-xs text-[#6B7280] flex items-center gap-1 mt-0.5">
+                            <MapPin className="w-3 h-3 text-[#DF6153]" />
+                            <span>
+                              {selectedPayment.booking.property.address},{" "}
+                              {selectedPayment.booking.property.city}
+                            </span>
+                          </p>
+                        )}
+                      </div>
+                      {selectedPayment.booking?.room && (
+                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#F0ECE3]">
+                          <div>
+                            <p className="text-[#6B7280] text-xs font-medium">
+                              Room Unit
+                            </p>
+                            <p className="font-semibold text-[#141D18]">
+                              Unit {selectedPayment.booking.room.roomNumber}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[#6B7280] text-xs font-medium">
+                              Monthly Rent
+                            </p>
+                            <p className="font-bold text-[#1C6440] tabular-nums">
+                              ৳
+                              {selectedPayment.booking.room.rentAmount?.toLocaleString()}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                      <div className="pt-2 border-t border-[#F0ECE3] flex items-center justify-between">
+                        <div>
+                          <p className="text-[#6B7280] text-xs font-medium">
+                            Booking ID
+                          </p>
+                          <p className="font-mono text-xs text-[#141D18] font-semibold">
+                            #{selectedPayment.bookingId?.slice(0, 8)}
+                          </p>
+                        </div>
+                        <div>
+                          {getBookingStatusBadge(
+                            selectedPayment.booking?.status,
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Gateway Details */}
+                  {selectedPayment.paymentGatewayData && (
+                    <div className="p-5 rounded-2xl border border-[#EBE5D8] bg-white space-y-3 md:col-span-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#B87D14] flex items-center gap-2">
+                        <ShieldCheck className="w-4 h-4" /> Gateway Metadata
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        {selectedPayment.paymentGatewayData.paymentID && (
+                          <div className="p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                            <p className="text-[#6B7280] text-[11px]">
+                              Payment ID
+                            </p>
+                            <p className="font-mono font-semibold truncate text-[#141D18] mt-0.5">
+                              {selectedPayment.paymentGatewayData.paymentID}
+                            </p>
+                          </div>
+                        )}
+                        {selectedPayment.paymentGatewayData.trxID && (
+                          <div className="p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                            <p className="text-[#6B7280] text-[11px]">TrxID</p>
+                            <p className="font-mono font-semibold truncate text-[#141D18] mt-0.5">
+                              {selectedPayment.paymentGatewayData.trxID}
+                            </p>
+                          </div>
+                        )}
+                        {selectedPayment.paymentGatewayData.statusMessage && (
+                          <div className="p-3 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                            <p className="text-[#6B7280] text-[11px]">
+                              Status Message
+                            </p>
+                            <p className="font-semibold text-[#141D18] mt-0.5">
+                              {selectedPayment.paymentGatewayData.statusMessage}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
 
-              {/* Detail Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-                {/* 1. Tenant & Customer Card */}
-                <div className="p-5 rounded-2xl border bg-card shadow-xs space-y-4">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                    <Users className="w-4 h-4 text-primary" /> Tenant / Payer
-                    Information
-                  </h4>
-                  <div className="space-y-3 text-sm">
-                    <div>
-                      <p className="text-muted-foreground text-xs font-medium">
-                        Customer Name
-                      </p>
-                      <p className="font-bold text-foreground text-base">
-                        {selectedPayment.booking?.tenant?.name ||
-                          "Not provided"}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-muted-foreground text-xs font-medium">
-                        Email Address
-                      </p>
-                      <p className="font-semibold text-foreground font-mono">
-                        {selectedPayment.booking?.tenant?.email ||
-                          "Not provided"}
-                      </p>
-                    </div>
-                    {selectedPayment.paymentGatewayData?.customerMsisdn && (
-                      <div>
-                        <p className="text-muted-foreground text-xs font-medium">
-                          bKash Account / MSISDN
-                        </p>
-                        <p className="font-semibold text-foreground font-mono">
-                          {selectedPayment.paymentGatewayData.customerMsisdn}
-                        </p>
-                      </div>
-                    )}
-                    <div>
-                      <p className="text-muted-foreground text-xs font-medium">
-                        Tenant ID
-                      </p>
-                      <p className="font-mono text-xs text-muted-foreground truncate">
-                        {selectedPayment.booking?.tenantId || "N/A"}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Associated Property & Booking Card */}
-                <div className="p-5 rounded-2xl border bg-card shadow-xs space-y-4">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-primary" /> Booking &
-                    Property Info
-                  </h4>
-                  <div className="space-y-3 text-sm">
-                    <div>
-                      <p className="text-muted-foreground text-xs font-medium">
-                        Property
-                      </p>
-                      <p className="font-bold text-foreground">
-                        {selectedPayment.booking?.property?.title ||
-                          "Property Not Assigned"}
-                      </p>
-                      {selectedPayment.booking?.property?.city && (
-                        <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                          <MapPin className="w-3 h-3" />
-                          <span>
-                            {selectedPayment.booking.property.address},{" "}
-                            {selectedPayment.booking.property.city}
-                          </span>
-                        </p>
-                      )}
-                    </div>
-                    {selectedPayment.booking?.room && (
-                      <div className="grid grid-cols-2 gap-2 pt-2 border-t">
-                        <div>
-                          <p className="text-muted-foreground text-xs font-medium">
-                            Room Unit
-                          </p>
-                          <p className="font-semibold text-foreground">
-                            Unit {selectedPayment.booking.room.roomNumber}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-muted-foreground text-xs font-medium">
-                            Monthly Rent
-                          </p>
-                          <p className="font-semibold text-foreground">
-                            ৳
-                            {selectedPayment.booking.room.rentAmount?.toLocaleString()}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-                    <div className="pt-2 border-t flex items-center justify-between">
-                      <div>
-                        <p className="text-muted-foreground text-xs font-medium">
-                          Booking ID
-                        </p>
-                        <p className="font-mono text-xs text-foreground">
-                          #{selectedPayment.bookingId?.slice(0, 8)}
-                        </p>
-                      </div>
-                      <div>
-                        {getBookingStatusBadge(selectedPayment.booking?.status)}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. Gateway Details (if exists) */}
-                {selectedPayment.paymentGatewayData && (
-                  <div className="p-5 rounded-2xl border bg-card shadow-xs space-y-3 md:col-span-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-primary" /> Gateway
-                      Metadata
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                      {selectedPayment.paymentGatewayData.paymentID && (
-                        <div className="p-3 rounded-lg bg-muted/40 border">
-                          <p className="text-muted-foreground text-[11px]">
-                            Payment ID
-                          </p>
-                          <p className="font-mono font-semibold truncate text-foreground">
-                            {selectedPayment.paymentGatewayData.paymentID}
-                          </p>
-                        </div>
-                      )}
-                      {selectedPayment.paymentGatewayData.trxID && (
-                        <div className="p-3 rounded-lg bg-muted/40 border">
-                          <p className="text-muted-foreground text-[11px]">
-                            TrxID
-                          </p>
-                          <p className="font-mono font-semibold truncate text-foreground">
-                            {selectedPayment.paymentGatewayData.trxID}
-                          </p>
-                        </div>
-                      )}
-                      {selectedPayment.paymentGatewayData.statusMessage && (
-                        <div className="p-3 rounded-lg bg-muted/40 border">
-                          <p className="text-muted-foreground text-[11px]">
-                            Status Message
-                          </p>
-                          <p className="font-semibold text-foreground">
-                            {selectedPayment.paymentGatewayData.statusMessage}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
               {/* Modal Footer */}
-              <DialogFooter className="flex flex-row justify-between items-center pt-3 border-t">
+              <DialogFooter className="flex flex-row justify-end items-center p-5 border-t border-[#EBE5D8] bg-white">
                 <Button
-                  variant="default"
                   size="sm"
                   onClick={() => setSelectedPayment(null)}
-                  className="rounded-xl text-xs font-bold px-6 ml-auto"
+                  className="rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs font-semibold px-6 cursor-pointer"
                 >
                   Close
                 </Button>

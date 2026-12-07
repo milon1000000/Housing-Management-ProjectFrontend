@@ -1,37 +1,28 @@
-import React, { Suspense } from "react";
+import { Suspense } from "react";
 import MyPayments from "@/components/payment/myPayments";
-import { Receipt } from "lucide-react";
 
 export const metadata = {
   title: "My Payments | Tenant Dashboard",
-  description: "View and track all your room rental payments and transaction history.",
+  description:
+    "View and track all your room rental payments and transaction history.",
 };
 
 export default function UserMyPaymentsPage() {
   return (
-    <div className="w-full space-y-6 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-5">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-primary/10 text-primary">
-              <Receipt className="w-5 h-5" />
-            </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              My Payment History
-            </h1>
-          </div>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            Track all your room rental payments, transaction invoices, and pending bKash dues.
-          </p>
-        </div>
-      </div>
-
-      {/* Main Table Content */}
+    <div className="p-4 sm:p-6 lg:p-7 max-w-[1400px] mx-auto">
       <Suspense
         fallback={
-          <div className="p-12 text-center text-xs text-muted-foreground">
-            Loading your payment history...
+          <div className="space-y-6 animate-pulse">
+            <div className="h-44 rounded-2xl bg-[#1C6440]/15" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[1, 2, 3, 4].map((n) => (
+                <div
+                  key={n}
+                  className="h-28 rounded-2xl bg-white border border-[#EBE5D8]"
+                />
+              ))}
+            </div>
+            <div className="h-80 rounded-2xl bg-white border border-[#EBE5D8]" />
           </div>
         }
       >

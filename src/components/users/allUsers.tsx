@@ -1,12 +1,48 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
 import {
-  useGetAllUsers,
-  useBlockUnblockUser,
-  useDeleteUser,
-} from "@/hooks/admin.hook";
-import { IUser, UserRole, UserStatus } from "@/types/user.type";
+  AlertTriangle,
+  Ban,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Lock,
+  Mail,
+  MoreVertical,
+  RefreshCw,
+  RotateCcw,
+  Search,
+  ShieldAlert,
+  Trash2,
+  Unlock,
+  User,
+  Users,
+  X,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
 import {
   Table,
   TableBody,
@@ -16,49 +52,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { toast } from "sonner";
-import { cn } from "cn";
-import {
-  Users,
-  Search,
-  RefreshCw,
-  MoreVertical,
-  ShieldAlert,
-  Building2,
-  User,
-  Lock,
-  Unlock,
-  Trash2,
-  AlertTriangle,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  Mail,
-  ShieldCheck,
-  Ban,
-  Calendar,
-  X,
-  Filter,
-} from "lucide-react";
+  useBlockUnblockUser,
+  useDeleteUser,
+  useGetAllUsers,
+} from "@/hooks/admin.hook";
+import { cn } from "@/lib/utils";
+import type { IUser, UserRole, UserStatus } from "@/types/user.type";
 
 export default function AllUsers() {
   const [searchInput, setSearchInput] = useState<string>("");
@@ -66,26 +65,24 @@ export default function AllUsers() {
   const [roleFilter, setRoleFilter] = useState<string>("ALL");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [page, setPage] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(10);
+  const limit = 10;
 
-  // Modal states
   const [targetUserForBlock, setTargetUserForBlock] = useState<IUser | null>(
-    null
+    null,
   );
   const [targetUserForDelete, setTargetUserForDelete] = useState<IUser | null>(
-    null
+    null,
   );
 
   // Debounce search input
   useEffect(() => {
     const handler = setTimeout(() => {
       setSearchTerm(searchInput.trim());
-      setPage(1); // reset to page 1 on new search
+      setPage(1);
     }, 400);
     return () => clearTimeout(handler);
   }, [searchInput]);
 
-  // Query Hook
   const { data, isLoading, isError, refetch, isFetching } = useGetAllUsers({
     page,
     limit,
@@ -94,18 +91,34 @@ export default function AllUsers() {
     status: statusFilter === "ALL" ? undefined : statusFilter,
   });
 
-  // Mutations
   const { mutateAsync: blockUnblockMutate, isPending: isBlockPending } =
     useBlockUnblockUser();
   const { mutateAsync: deleteUserMutate, isPending: isDeletePending } =
     useDeleteUser();
 
-  const users: IUser[] = Array.isArray(data?.data) ? data.data : [];
+  const users: IUser[] = useMemo(
+    () => (Array.isArray(data?.data) ? data.data : []),
+    [data?.data],
+  );
   const meta = data?.meta;
   const totalUsers = meta?.total ?? users.length;
-  const totalPages = meta?.totalPages ?? Math.max(1, Math.ceil(totalUsers / limit));
+  const totalPages =
+    meta?.totalPages ?? Math.max(1, Math.ceil(totalUsers / limit));
 
-  // Handle Block / Unblock Confirmation
+  const pageStats = useMemo(() => {
+    let active = 0;
+    let blocked = 0;
+    let landlords = 0;
+    let tenants = 0;
+    for (const u of users) {
+      if (u.status === "ACTIVE") active++;
+      if (u.status === "BLOCKED") blocked++;
+      if (u.role === "LANDLORD") landlords++;
+      if (u.role === "TENANT") tenants++;
+    }
+    return { active, blocked, landlords, tenants };
+  }, [users]);
+
   const handleConfirmBlockToggle = async () => {
     if (!targetUserForBlock) return;
     try {
@@ -120,23 +133,24 @@ export default function AllUsers() {
       toast.success(
         isCurrentlyActive
           ? `User "${targetUserForBlock.name}" has been blocked.`
-          : `User "${targetUserForBlock.name}" has been unblocked.`
+          : `User "${targetUserForBlock.name}" has been unblocked.`,
       );
       setTargetUserForBlock(null);
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to update user status");
+    } catch (err: unknown) {
+      const parsed = err as { message?: string };
+      toast.error(parsed?.message || "Failed to update user status");
     }
   };
 
-  // Handle Delete Confirmation
   const handleConfirmDelete = async () => {
     if (!targetUserForDelete) return;
     try {
       await deleteUserMutate(targetUserForDelete.id);
       toast.success(`User "${targetUserForDelete.name}" has been deleted.`);
       setTargetUserForDelete(null);
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to delete user");
+    } catch (err: unknown) {
+      const parsed = err as { message?: string };
+      toast.error(parsed?.message || "Failed to delete user");
     }
   };
 
@@ -154,23 +168,23 @@ export default function AllUsers() {
     switch (role) {
       case "ADMIN":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
-            <ShieldAlert className="size-3 text-purple-600 dark:text-purple-400" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FBE9C4] text-[#B87D14]">
+            <ShieldAlert className="size-3" />
             Admin
           </span>
         );
       case "LANDLORD":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
-            <Building2 className="size-3 text-blue-600 dark:text-blue-400" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCEAF8] text-[#427AB1]">
+            <Building2 className="size-3" />
             Landlord
           </span>
         );
       case "TENANT":
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-            <User className="size-3 text-emerald-600 dark:text-emerald-400" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCEFE0] text-[#1C6440]">
+            <User className="size-3" />
             Tenant
           </span>
         );
@@ -181,21 +195,21 @@ export default function AllUsers() {
     switch (status) {
       case "ACTIVE":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCEFE0] text-[#1C6440]">
+            <span className="size-1.5 rounded-full bg-[#1C6440]" />
             Active
           </span>
         );
       case "BLOCKED":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-            <Lock className="size-3 text-rose-600 dark:text-rose-400" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F4DAD5] text-[#DF6153]">
+            <Lock className="size-3" />
             Blocked
           </span>
         );
       case "DELETED":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-500 border border-slate-500/20">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FAF7F0] text-[#6B7280] border border-[#EBE5D8]">
             Deleted
           </span>
         );
@@ -205,9 +219,7 @@ export default function AllUsers() {
   };
 
   const hasActiveFilters =
-    searchInput.trim() !== "" ||
-    roleFilter !== "ALL" ||
-    statusFilter !== "ALL";
+    searchInput.trim() !== "" || roleFilter !== "ALL" || statusFilter !== "ALL";
 
   const clearFilters = () => {
     setSearchInput("");
@@ -219,57 +231,171 @@ export default function AllUsers() {
 
   return (
     <div className="space-y-6">
-      {/* Header Bar */}
-      <div className="rounded-2xl border border-border/60 bg-gradient-to-r from-primary/10 via-muted/30 to-background p-6 sm:p-8 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-semibold w-fit border border-primary/20">
-              <Users className="size-3.5" />
+      {/* 1. Dashboard-Style Dark Forest Green Hero Banner */}
+      <section
+        className="relative overflow-hidden rounded-2xl p-6 sm:p-7 text-white shadow-[0_8px_28px_rgba(28,100,64,0.18)]"
+        style={{
+          background:
+            "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
+          style={{
+            background: "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 size-80 rounded-full opacity-15"
+          style={{
+            background: "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+          }}
+        />
+
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div className="space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-[#DCEFE0] text-xs font-medium border border-white/15">
+              <Users className="size-3.5 text-[#EBAF3E]" />
               <span>User Administration</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-white leading-tight">
               All System Users
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
-              View registered users, inspect roles, toggle account access
-              (block / unblock), and manage user lifecycle.
+            <p className="text-xs md:text-sm text-white/80 leading-relaxed max-w-lg">
+              View registered users, inspect roles, toggle account access (block
+              / unblock), and manage user lifecycle across the platform.
             </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => refetch()}
+                disabled={isFetching}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 px-3.5 py-1.5 text-xs md:text-sm font-medium text-white/90 transition-colors disabled:opacity-60 cursor-pointer"
+              >
+                <RefreshCw
+                  className={cn("size-3.5", isFetching && "animate-spin")}
+                />
+                <span>Refresh</span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => refetch()}
-              disabled={isFetching}
-              className="gap-1.5 cursor-pointer"
-            >
-              <RefreshCw
-                className={cn("size-3.5", isFetching && "animate-spin")}
-              />
-              <span>Refresh</span>
-            </Button>
+          <div className="grid grid-cols-2 gap-3 shrink-0">
+            <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-4 py-3.5 min-w-[155px] backdrop-blur-[2px]">
+              <p className="text-xs text-white/75">Total Users</p>
+              <p className="text-2xl font-bold text-white tabular-nums mt-0.5">
+                {isLoading ? "..." : totalUsers}
+              </p>
+              <p className="text-[11px] text-[#DCEFE0] mt-0.5">
+                Matching current filter
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-4 py-3.5 min-w-[155px] backdrop-blur-[2px]">
+              <p className="text-xs text-white/75">Current Page</p>
+              <p className="text-2xl font-bold text-[#FBE9C4] tabular-nums mt-0.5">
+                {page} / {totalPages}
+              </p>
+              <p className="text-[11px] text-white/75 mt-0.5">
+                {users.length} accounts shown
+              </p>
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* 2. 4-Tone Dashboard KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+              Active Accounts
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#DCEFE0] text-[#1C6440]">
+              <CheckCircle2 className="size-4" />
+            </div>
+          </div>
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#1C6440] tabular-nums leading-none">
+            {isLoading ? "..." : pageStats.active}
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#1C6440]">
+            Active on this page
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+              Tenants
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#FBE9C4] text-[#EBAF3E]">
+              <User className="size-4" />
+            </div>
+          </div>
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#141D18] tabular-nums leading-none">
+            {isLoading ? "..." : pageStats.tenants}
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#B87D14]">
+            Tenant accounts shown
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+              Landlords
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#DCEAF8] text-[#5E99D1]">
+              <Building2 className="size-4" />
+            </div>
+          </div>
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#141D18] tabular-nums leading-none">
+            {isLoading ? "..." : pageStats.landlords}
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#427AB1]">
+            Landlord accounts shown
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+              Blocked Users
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F4DAD5] text-[#DF6153]">
+              <Ban className="size-4" />
+            </div>
+          </div>
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#DF6153] tabular-nums leading-none">
+            {isLoading ? "..." : pageStats.blocked}
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#DF6153]">
+            Restricted access
+          </p>
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="rounded-2xl border border-border/60 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+      {/* 3. Filter and Search Bar */}
+      <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           {/* Search Box */}
           <div className="relative md:col-span-6">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#6B7280] pointer-events-none" />
             <Input
               placeholder="Search by user name or email..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="pl-9 h-10 rounded-xl bg-background/60 text-xs"
+              className="pl-10 pr-9 h-10 rounded-xl border-[#EBE5D8] bg-[#FAF7F0]/70 text-sm text-[#141D18] placeholder:text-[#6B7280] focus-visible:border-[#1C6440] focus-visible:ring-[#1C6440]/20"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 rounded cursor-pointer"
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#141D18] p-0.5 rounded cursor-pointer"
               >
                 <X className="size-3.5" />
               </button>
@@ -285,7 +411,7 @@ export default function AllUsers() {
                 setRoleFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-10 px-3 rounded-xl border border-input bg-background/60 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#EBE5D8] bg-[#FAF7F0]/70 text-xs sm:text-sm font-medium text-[#141D18] focus:outline-none focus:border-[#1C6440] focus:ring-2 focus:ring-[#1C6440]/20"
             >
               <option value="ALL">All Roles</option>
               <option value="TENANT">Tenant Only</option>
@@ -303,7 +429,7 @@ export default function AllUsers() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-10 px-3 rounded-xl border border-input bg-background/60 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#EBE5D8] bg-[#FAF7F0]/70 text-xs sm:text-sm font-medium text-[#141D18] focus:outline-none focus:border-[#1C6440] focus:ring-2 focus:ring-[#1C6440]/20"
             >
               <option value="ALL">All Statuses</option>
               <option value="ACTIVE">Active Users</option>
@@ -313,48 +439,50 @@ export default function AllUsers() {
         </div>
 
         {/* Status / Active Filter Indicator */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/40 text-xs">
-          <div className="text-muted-foreground">
-            Total users found:{" "}
-            <span className="font-bold text-foreground">{totalUsers}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F0ECE3] text-xs">
+          <div className="text-[#6B7280] flex items-center gap-2">
+            <span>Total users found:</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440] font-bold">
+              {totalUsers}
+            </span>
           </div>
 
           {hasActiveFilters && (
             <Button
               variant="ghost"
-              size="xs"
+              size="sm"
               onClick={clearFilters}
-              className="text-muted-foreground hover:text-foreground gap-1 text-xs"
+              className="h-8 text-[#DF6153] hover:bg-[#F4DAD5]/60 hover:text-[#DF6153] gap-1 text-xs font-semibold rounded-xl cursor-pointer"
             >
-              <X className="size-3" />
+              <RotateCcw className="size-3.5" />
               <span>Clear filters</span>
             </Button>
           )}
         </div>
       </div>
 
-      {/* Main Table Card */}
-      <div className="rounded-2xl border border-border/60 bg-card shadow-xs overflow-hidden">
+      {/* 4. Main Table Card */}
+      <div className="rounded-2xl border border-[#EBE5D8] bg-white shadow-[0_2px_10px_rgba(28,100,64,0.03)] overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader className="bg-muted/40 border-b border-border/60">
+            <TableHeader className="bg-[#FAF7F0] border-b border-[#EBE5D8]">
               <TableRow className="hover:bg-transparent">
-                <TableHead className="py-3.5 px-4 font-bold text-foreground">
+                <TableHead className="py-3.5 pl-5 text-xs font-bold uppercase tracking-wider text-[#6B7280]">
                   User Info
                 </TableHead>
-                <TableHead className="py-3.5 px-4 font-bold text-foreground">
+                <TableHead className="py-3.5 text-xs font-bold uppercase tracking-wider text-[#6B7280]">
                   Role
                 </TableHead>
-                <TableHead className="py-3.5 px-4 font-bold text-foreground">
+                <TableHead className="py-3.5 text-xs font-bold uppercase tracking-wider text-[#6B7280]">
                   Status
                 </TableHead>
-                <TableHead className="py-3.5 px-4 font-bold text-foreground">
-                  Auth & Profile
+                <TableHead className="py-3.5 text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+                  Auth &amp; Profile
                 </TableHead>
-                <TableHead className="py-3.5 px-4 font-bold text-foreground">
+                <TableHead className="py-3.5 text-xs font-bold uppercase tracking-wider text-[#6B7280]">
                   Joined Date
                 </TableHead>
-                <TableHead className="py-3.5 px-4 font-bold text-foreground text-right">
+                <TableHead className="py-3.5 pr-5 text-xs font-bold uppercase tracking-wider text-[#6B7280] text-right">
                   Actions
                 </TableHead>
               </TableRow>
@@ -362,68 +490,69 @@ export default function AllUsers() {
 
             <TableBody>
               {isLoading ? (
-                // Loading Skeleton Rows
-                Array.from({ length: 5 }).map((_, idx) => (
-                  <TableRow key={idx} className="animate-pulse">
-                    <TableCell className="py-4 px-4">
+                [1, 2, 3, 4, 5].map((idx) => (
+                  <TableRow
+                    key={idx}
+                    className="animate-pulse border-b border-[#F0ECE3]"
+                  >
+                    <TableCell className="py-4 pl-5">
                       <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-full bg-muted shrink-0" />
+                        <div className="size-10 rounded-full bg-[#EBE5D8] shrink-0" />
                         <div className="space-y-1.5">
-                          <div className="h-3.5 w-32 bg-muted rounded" />
-                          <div className="h-2.5 w-48 bg-muted rounded" />
+                          <div className="h-3.5 w-32 bg-[#EBE5D8] rounded" />
+                          <div className="h-2.5 w-48 bg-[#FAF7F0] rounded" />
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="py-4 px-4">
-                      <div className="h-6 w-20 bg-muted rounded-full" />
+                    <TableCell className="py-4">
+                      <div className="h-6 w-20 bg-[#FAF7F0] rounded-full" />
                     </TableCell>
-                    <TableCell className="py-4 px-4">
-                      <div className="h-6 w-16 bg-muted rounded-full" />
+                    <TableCell className="py-4">
+                      <div className="h-6 w-16 bg-[#FAF7F0] rounded-full" />
                     </TableCell>
-                    <TableCell className="py-4 px-4">
-                      <div className="h-4 w-24 bg-muted rounded" />
+                    <TableCell className="py-4">
+                      <div className="h-4 w-24 bg-[#FAF7F0] rounded" />
                     </TableCell>
-                    <TableCell className="py-4 px-4">
-                      <div className="h-4 w-20 bg-muted rounded" />
+                    <TableCell className="py-4">
+                      <div className="h-4 w-20 bg-[#FAF7F0] rounded" />
                     </TableCell>
-                    <TableCell className="py-4 px-4 text-right">
-                      <div className="size-8 bg-muted rounded-lg ml-auto" />
+                    <TableCell className="py-4 pr-5 text-right">
+                      <div className="size-8 bg-[#FAF7F0] rounded-lg ml-auto" />
                     </TableCell>
                   </TableRow>
                 ))
               ) : isError ? (
-                // Error Row
                 <TableRow>
-                  <TableCell
-                    colSpan={6}
-                    className="py-12 text-center text-destructive space-y-3"
-                  >
-                    <AlertTriangle className="size-8 mx-auto" />
-                    <p className="font-semibold text-sm">
-                      Failed to load users data
-                    </p>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => refetch()}
-                      className="mx-auto"
-                    >
-                      Retry
-                    </Button>
+                  <TableCell colSpan={6} className="py-12 text-center">
+                    <div className="space-y-3">
+                      <div className="size-12 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+                        <AlertTriangle className="size-6" />
+                      </div>
+                      <p className="font-bold text-sm text-[#141D18]">
+                        Failed to load users data
+                      </p>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => refetch()}
+                        className="rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
+                      >
+                        Retry
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ) : users.length === 0 ? (
-                // Empty State Row
                 <TableRow>
                   <TableCell colSpan={6} className="py-16 text-center">
                     <div className="max-w-sm mx-auto space-y-3">
-                      <div className="size-12 rounded-full bg-muted/60 text-muted-foreground flex items-center justify-center mx-auto">
+                      <div className="size-12 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
                         <Users className="size-6" />
                       </div>
-                      <h3 className="font-bold text-base text-foreground">
+                      <h3 className="font-bold text-base text-[#141D18]">
                         No users found
                       </h3>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-[#6B7280]">
                         {hasActiveFilters
                           ? "Try adjusting your search query or filter settings."
                           : "There are currently no users in the database."}
@@ -433,7 +562,7 @@ export default function AllUsers() {
                           variant="outline"
                           size="sm"
                           onClick={clearFilters}
-                          className="mt-2"
+                          className="mt-2 rounded-xl border-[#EBE5D8] text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
                         >
                           Clear Filters
                         </Button>
@@ -442,7 +571,6 @@ export default function AllUsers() {
                   </TableCell>
                 </TableRow>
               ) : (
-                // User Data Rows
                 users.map((user) => {
                   const isAdmin = user.role === "ADMIN";
                   const isBlocked = user.status === "BLOCKED";
@@ -458,65 +586,61 @@ export default function AllUsers() {
                     <TableRow
                       key={user.id}
                       className={cn(
-                        "transition-colors hover:bg-muted/30 border-b border-border/40",
-                        isBlocked && "bg-rose-500/[0.02]"
+                        "transition-colors hover:bg-[#FAF7F0]/70 border-b border-[#F0ECE3]",
+                        isBlocked && "bg-[#F4DAD5]/20",
                       )}
                     >
                       {/* User Info */}
-                      <TableCell className="py-3.5 px-4">
+                      <TableCell className="py-3.5 pl-5">
                         <div className="flex items-center gap-3">
-                          <Avatar size="default" className="border">
+                          <Avatar className="size-10 border border-[#EBE5D8]">
                             {user.imageUrl && (
                               <AvatarImage
                                 src={user.imageUrl}
                                 alt={user.name}
                               />
                             )}
-                            <AvatarFallback className="font-bold text-xs bg-primary/10 text-primary">
+                            <AvatarFallback className="font-bold text-xs bg-[#DCEFE0] text-[#1C6440]">
                               {getInitials(user.name)}
                             </AvatarFallback>
                           </Avatar>
                           <div className="min-w-0">
-                            <div className="font-bold text-xs sm:text-sm text-foreground truncate flex items-center gap-1.5">
+                            <div className="font-bold text-sm text-[#141D18] truncate flex items-center gap-1.5">
                               <span>{user.name}</span>
                               {isAdmin && (
-                                <span className="text-[10px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 font-semibold">
-                                  You / Admin
+                                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FBE9C4] text-[#B87D14] font-semibold">
+                                  Admin
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-muted-foreground truncate flex items-center gap-1 mt-0.5">
-                              <Mail className="size-3 shrink-0" />
-                              <span>{user.email}</span>
+                            <div className="text-xs text-[#6B7280] truncate flex items-center gap-1 mt-0.5">
+                              <Mail className="size-3 shrink-0 text-[#1C6440]" />
+                              <span className="truncate">{user.email}</span>
                             </div>
                           </div>
                         </div>
                       </TableCell>
 
                       {/* Role */}
-                      <TableCell className="py-3.5 px-4">
+                      <TableCell className="py-3.5">
                         {renderRoleBadge(user.role)}
                       </TableCell>
 
                       {/* Status */}
-                      <TableCell className="py-3.5 px-4">
+                      <TableCell className="py-3.5">
                         {renderStatusBadge(user.status)}
                       </TableCell>
 
                       {/* Auth / Profile Details */}
-                      <TableCell className="py-3.5 px-4 text-xs text-muted-foreground">
+                      <TableCell className="py-3.5 text-xs text-[#4B5563]">
                         <div className="space-y-1">
-                          <span className="inline-flex items-center gap-1 text-[11px]">
-                            {user.authProvider === "GOOGLE" ? (
-                              <span className="font-medium text-foreground">
-                                Google Sign-In
-                              </span>
-                            ) : (
-                              <span>Email & Password</span>
-                            )}
+                          <span className="inline-flex items-center gap-1 font-medium text-[#141D18]">
+                            {user.authProvider === "GOOGLE"
+                              ? "Google Sign-In"
+                              : "Email & Password"}
                           </span>
                           {user.landlord && (
-                            <div className="text-[10px] text-blue-600 dark:text-blue-400 font-medium">
+                            <div className="text-[11px] text-[#427AB1] font-semibold">
                               Verification: {user.landlord.verificationStatus}
                             </div>
                           )}
@@ -524,23 +648,23 @@ export default function AllUsers() {
                       </TableCell>
 
                       {/* Joined Date */}
-                      <TableCell className="py-3.5 px-4 text-xs text-muted-foreground">
+                      <TableCell className="py-3.5 text-xs text-[#6B7280]">
                         <div className="flex items-center gap-1.5">
-                          <Calendar className="size-3 text-muted-foreground" />
+                          <Calendar className="size-3.5 text-[#1C6440]" />
                           <span>{dateStr}</span>
                         </div>
                       </TableCell>
 
                       {/* 3-Dot Actions */}
-                      <TableCell className="py-3.5 px-4 text-right">
+                      <TableCell className="py-3.5 pr-5 text-right">
                         {isAdmin ? (
-                          <span className="text-[11px] text-muted-foreground italic px-2">
+                          <span className="text-xs text-[#6B7280] italic px-2">
                             Protected
                           </span>
                         ) : (
                           <DropdownMenu>
                             <DropdownMenuTrigger
-                              className="inline-flex size-8 items-center justify-center rounded-lg border border-border/40 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                              className="inline-flex size-8 items-center justify-center rounded-xl border border-[#EBE5D8] bg-[#FAF7F0] hover:bg-[#DCEFE0]/60 text-[#1C6440] transition-colors cursor-pointer"
                               aria-label="User actions"
                             >
                               <MoreVertical className="size-4" />
@@ -549,13 +673,12 @@ export default function AllUsers() {
                             <DropdownMenuContent
                               align="end"
                               sideOffset={4}
-                              className="min-w-44 p-1 rounded-xl shadow-lg border border-border/60 bg-popover"
+                              className="min-w-44 p-1.5 rounded-xl shadow-lg border border-[#EBE5D8] bg-white"
                             >
-                              {/* Block / Unblock option */}
                               {isBlocked ? (
                                 <DropdownMenuItem
                                   onClick={() => setTargetUserForBlock(user)}
-                                  className="gap-2 cursor-pointer text-emerald-600 dark:text-emerald-400 focus:text-emerald-600 focus:bg-emerald-500/10"
+                                  className="gap-2 rounded-lg cursor-pointer text-[#1C6440] focus:text-[#1C6440] focus:bg-[#DCEFE0]/60 font-medium"
                                 >
                                   <Unlock className="size-3.5" />
                                   <span>Unblock User</span>
@@ -563,20 +686,19 @@ export default function AllUsers() {
                               ) : (
                                 <DropdownMenuItem
                                   onClick={() => setTargetUserForBlock(user)}
-                                  className="gap-2 cursor-pointer text-amber-600 dark:text-amber-400 focus:text-amber-600 focus:bg-amber-500/10"
+                                  className="gap-2 rounded-lg cursor-pointer text-[#B87D14] focus:text-[#B87D14] focus:bg-[#FBE9C4]/60 font-medium"
                                 >
                                   <Ban className="size-3.5" />
                                   <span>Block User</span>
                                 </DropdownMenuItem>
                               )}
 
-                              <DropdownMenuSeparator className="my-1 border-t border-border/40" />
+                              <DropdownMenuSeparator className="my-1 bg-[#F0ECE3]" />
 
-                              {/* Delete option */}
                               <DropdownMenuItem
                                 variant="destructive"
                                 onClick={() => setTargetUserForDelete(user)}
-                                className="gap-2 cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive"
+                                className="gap-2 rounded-lg cursor-pointer text-[#DF6153] focus:bg-[#F4DAD5]/60 focus:text-[#DF6153] font-medium"
                               >
                                 <Trash2 className="size-3.5" />
                                 <span>Delete User</span>
@@ -595,17 +717,17 @@ export default function AllUsers() {
 
         {/* Pagination Bar */}
         {totalUsers > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 border-t border-border/60 bg-muted/20 text-xs">
-            <div className="text-muted-foreground">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 border-t border-[#EBE5D8] bg-[#FAF7F0]/60 text-xs">
+            <div className="text-[#6B7280]">
               Showing{" "}
-              <span className="font-bold text-foreground">
+              <span className="font-bold text-[#141D18]">
                 {Math.min((page - 1) * limit + 1, totalUsers)}
               </span>{" "}
               to{" "}
-              <span className="font-bold text-foreground">
+              <span className="font-bold text-[#141D18]">
                 {Math.min(page * limit, totalUsers)}
               </span>{" "}
-              of <span className="font-bold text-foreground">{totalUsers}</span>{" "}
+              of <span className="font-bold text-[#141D18]">{totalUsers}</span>{" "}
               users
             </div>
 
@@ -615,14 +737,14 @@ export default function AllUsers() {
                 size="sm"
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1 || isLoading}
-                className="gap-1 h-8 rounded-lg text-xs"
+                className="gap-1 h-8 rounded-xl text-xs border-[#EBE5D8] bg-white text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
               >
                 <ChevronLeft className="size-3.5" />
                 <span>Previous</span>
               </Button>
 
-              <span className="px-2 font-medium text-foreground">
-                Page {page} of {totalPages}
+              <span className="px-3 py-1 rounded-lg bg-white border border-[#EBE5D8] font-bold text-[#141D18] tabular-nums">
+                {page} / {totalPages}
               </span>
 
               <Button
@@ -630,7 +752,7 @@ export default function AllUsers() {
                 size="sm"
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages || isLoading}
-                className="gap-1 h-8 rounded-lg text-xs"
+                className="gap-1 h-8 rounded-xl text-xs border-[#EBE5D8] bg-white text-[#1C6440] hover:bg-[#DCEFE0]/60 cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="size-3.5" />
@@ -645,14 +767,14 @@ export default function AllUsers() {
         open={Boolean(targetUserForBlock)}
         onOpenChange={(open) => !open && setTargetUserForBlock(null)}
       >
-        <DialogContent className="max-w-md rounded-2xl p-6 space-y-4">
-          <DialogHeader className="space-y-2">
+        <DialogContent className="max-w-md rounded-2xl border border-[#EBE5D8] bg-white p-6 space-y-4">
+          <DialogHeader className="space-y-2.5">
             <div
               className={cn(
-                "size-12 rounded-full flex items-center justify-center",
+                "size-12 rounded-2xl flex items-center justify-center",
                 targetUserForBlock?.status === "ACTIVE"
-                  ? "bg-amber-500/10 text-amber-600"
-                  : "bg-emerald-500/10 text-emerald-600"
+                  ? "bg-[#FBE9C4] text-[#B87D14]"
+                  : "bg-[#DCEFE0] text-[#1C6440]",
               )}
             >
               {targetUserForBlock?.status === "ACTIVE" ? (
@@ -662,17 +784,17 @@ export default function AllUsers() {
               )}
             </div>
 
-            <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
+            <DialogTitle className="text-base sm:text-lg font-bold text-[#141D18]">
               {targetUserForBlock?.status === "ACTIVE"
-                ? `Block User Account?`
-                : `Unblock User Account?`}
+                ? "Block User Account?"
+                : "Unblock User Account?"}
             </DialogTitle>
 
-            <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
+            <DialogDescription className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
               {targetUserForBlock?.status === "ACTIVE" ? (
                 <>
                   Are you sure you want to block{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-bold text-[#141D18]">
                     {targetUserForBlock?.name}
                   </span>{" "}
                   ({targetUserForBlock?.email})? They will no longer be able to
@@ -681,7 +803,7 @@ export default function AllUsers() {
               ) : (
                 <>
                   Are you sure you want to unblock{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-bold text-[#141D18]">
                     {targetUserForBlock?.name}
                   </span>{" "}
                   ({targetUserForBlock?.email})? Their login and booking
@@ -697,18 +819,20 @@ export default function AllUsers() {
               size="sm"
               onClick={() => setTargetUserForBlock(null)}
               disabled={isBlockPending}
-              className="rounded-xl text-xs h-9 px-4 cursor-pointer"
+              className="rounded-xl text-xs h-9 px-4 border-[#EBE5D8] text-[#4B5563] cursor-pointer"
             >
               Cancel
             </Button>
             <Button
-              variant={
-                targetUserForBlock?.status === "ACTIVE" ? "destructive" : "default"
-              }
               size="sm"
               onClick={handleConfirmBlockToggle}
               disabled={isBlockPending}
-              className="rounded-xl text-xs h-9 px-4 font-bold gap-1.5 cursor-pointer"
+              className={cn(
+                "rounded-xl text-xs h-9 px-4 font-bold gap-1.5 text-white cursor-pointer",
+                targetUserForBlock?.status === "ACTIVE"
+                  ? "bg-[#DF6153] hover:bg-[#C94D40]"
+                  : "bg-[#1C6440] hover:bg-[#165134]",
+              )}
             >
               {isBlockPending ? (
                 <>
@@ -730,24 +854,23 @@ export default function AllUsers() {
         open={Boolean(targetUserForDelete)}
         onOpenChange={(open) => !open && setTargetUserForDelete(null)}
       >
-        <DialogContent className="max-w-md rounded-2xl p-6 space-y-4">
-          <DialogHeader className="space-y-2">
-            <div className="size-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center">
+        <DialogContent className="max-w-md rounded-2xl border border-[#EBE5D8] bg-white p-6 space-y-4">
+          <DialogHeader className="space-y-2.5">
+            <div className="size-12 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center">
               <Trash2 className="size-6" />
             </div>
 
-            <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
+            <DialogTitle className="text-base sm:text-lg font-bold text-[#141D18]">
               Delete User Account?
             </DialogTitle>
 
-            <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
+            <DialogDescription className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
               Are you sure you want to permanently delete user{" "}
-              <span className="font-semibold text-foreground">
+              <span className="font-bold text-[#141D18]">
                 {targetUserForDelete?.name}
               </span>{" "}
               ({targetUserForDelete?.email})? This action will mark the user as
-              deleted and cancel any active/pending bookings. This action cannot
-              be easily undone.
+              deleted and cancel any active/pending bookings.
             </DialogDescription>
           </DialogHeader>
 
@@ -757,16 +880,15 @@ export default function AllUsers() {
               size="sm"
               onClick={() => setTargetUserForDelete(null)}
               disabled={isDeletePending}
-              className="rounded-xl text-xs h-9 px-4 cursor-pointer"
+              className="rounded-xl text-xs h-9 px-4 border-[#EBE5D8] text-[#4B5563] cursor-pointer"
             >
               Cancel
             </Button>
             <Button
-              variant="destructive"
               size="sm"
               onClick={handleConfirmDelete}
               disabled={isDeletePending}
-              className="rounded-xl text-xs h-9 px-4 font-bold gap-1.5 cursor-pointer"
+              className="rounded-xl text-xs h-9 px-4 font-bold gap-1.5 bg-[#DF6153] hover:bg-[#C94D40] text-white cursor-pointer"
             >
               {isDeletePending ? (
                 <>

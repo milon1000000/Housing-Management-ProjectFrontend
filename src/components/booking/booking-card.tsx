@@ -1,14 +1,27 @@
 "use client";
 
-import React, { useState } from "react";
+import {
+  AlertCircle,
+  ArrowRight,
+  Calendar,
+  CalendarCheck,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  DoorOpen,
+  Hash,
+  Loader2,
+  MapPin,
+  RefreshCw,
+  ShieldCheck,
+  Users,
+  XCircle,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useGetMyBookings, usePayBooking, useCancelBooking, useGetMe } from "@/hooks";
-import { Booking, BookingStatus, PaymentStatus } from "@/types/booking.type";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { toast } from "@/components/ui/toast";
-import { cn } from "cn";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -17,25 +30,19 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { toast } from "@/components/ui/toast";
 import {
-  Calendar,
-  CreditCard,
-  DoorOpen,
-  MapPin,
-  Building2,
-  Users,
-  Banknote,
-  CheckCircle2,
-  Clock,
-  XCircle,
-  AlertCircle,
-  Loader2,
-  ExternalLink,
-  ChevronRight,
-  ShieldCheck,
-  RefreshCw,
-  Hash,
-} from "lucide-react";
+  useCancelBooking,
+  useGetMe,
+  useGetMyBookings,
+  usePayBooking,
+} from "@/hooks";
+import { cn } from "@/lib/utils";
+import type {
+  Booking,
+  BookingStatus,
+  PaymentStatus,
+} from "@/types/booking.type";
 
 export default function BookingCard() {
   const { data: userData, isLoading: isUserLoading } = useGetMe();
@@ -44,31 +51,61 @@ export default function BookingCard() {
 
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [payingBookingId, setPayingBookingId] = useState<string | null>(null);
-  const [cancellingBooking, setCancellingBooking] = useState<Booking | null>(null);
-
-  const { data, isLoading, isError, refetch } = useGetMyBookings(
-    statusFilter === "ALL" ? undefined : { status: statusFilter }
+  const [cancellingBooking, setCancellingBooking] = useState<Booking | null>(
+    null,
   );
 
-  const { mutate: payBookingMutation, isPending: isPayPending } = usePayBooking();
-  const { mutate: cancelBookingMutation, isPending: isCancelPending } = useCancelBooking();
+  const { data, isLoading, isError, refetch, isFetching } = useGetMyBookings(
+    statusFilter === "ALL" ? undefined : { status: statusFilter },
+  );
 
-  // Extract bookings safely
+  const { mutate: payBookingMutation, isPending: isPayPending } =
+    usePayBooking();
+  const { mutate: cancelBookingMutation, isPending: isCancelPending } =
+    useCancelBooking();
+
   const rawData = data?.data;
-  const bookings: Booking[] = Array.isArray(rawData)
-    ? rawData
-    : Array.isArray(rawData?.data)
-    ? rawData.data
-    : [];
+  const bookings: Booking[] = useMemo(() => {
+    if (Array.isArray(rawData)) return rawData;
+    if (Array.isArray(rawData?.data)) return rawData.data;
+    return [];
+  }, [rawData]);
 
-  // Pay booking handler (calls bKash payment endpoint)
+  const stats = useMemo(() => {
+    let pending = 0;
+    let approved = 0;
+    let cancelled = 0;
+    let totalAmount = 0;
+
+    for (const b of bookings) {
+      if (b.status === "PENDING") pending++;
+      else if (b.status === "APPROVED") approved++;
+      else if (b.status === "CANCELLED" || b.status === "REJECTED") cancelled++;
+      if (b.payment?.status === "PAID" || b.status === "APPROVED") {
+        totalAmount += Number(b.totalAmount || 0);
+      }
+    }
+
+    return {
+      total: bookings.length,
+      pending,
+      approved,
+      cancelled,
+      totalAmount,
+    };
+  }, [bookings]);
+
   const handlePay = (booking: Booking) => {
     setPayingBookingId(booking.id);
 
     payBookingMutation(
       { bookingId: booking.id },
       {
-        onSuccess: (res: any) => {
+        onSuccess: (res: {
+          data?: { paymentUrl?: string };
+          paymentUrl?: string;
+          message?: string;
+        }) => {
           const paymentUrl = res?.data?.paymentUrl || res?.paymentUrl;
           if (paymentUrl) {
             toast.add({
@@ -87,29 +124,32 @@ export default function BookingCard() {
             setPayingBookingId(null);
           }
         },
-        onError: (err: any) => {
+        onError: (err: unknown) => {
+          const parsed = err as {
+            data?: { message?: string };
+            message?: string;
+          };
           setPayingBookingId(null);
           toast.add({
             title: "Payment Failed",
             description:
-              err?.data?.message ||
-              err?.message ||
+              parsed?.data?.message ||
+              parsed?.message ||
               "Could not initiate bKash payment. Please try again.",
             type: "error",
           });
         },
-      }
+      },
     );
   };
 
-  // Cancel booking handler
   const handleConfirmCancel = () => {
     if (!cancellingBooking) return;
 
     cancelBookingMutation(
       { bookingId: cancellingBooking.id },
       {
-        onSuccess: (res: any) => {
+        onSuccess: (res: { message?: string }) => {
           toast.add({
             title: "Booking Cancelled",
             description: res?.message || "Your booking has been cancelled.",
@@ -118,42 +158,53 @@ export default function BookingCard() {
           setCancellingBooking(null);
           refetch();
         },
-        onError: (err: any) => {
+        onError: (err: unknown) => {
+          const parsed = err as {
+            data?: { message?: string };
+            message?: string;
+          };
           toast.add({
             title: "Cancellation Failed",
             description:
-              err?.data?.message ||
-              err?.message ||
+              parsed?.data?.message ||
+              parsed?.message ||
               "Could not cancel booking. Please try again.",
             type: "error",
           });
         },
-      }
+      },
     );
   };
 
   const getStatusBadge = (status: BookingStatus) => {
     switch (status) {
+      case "APPROVED":
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-xs font-semibold">
+            <CheckCircle2 className="w-3 h-3" />
+            Approved
+          </span>
+        );
       case "PENDING":
         return (
-          <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs px-2.5 py-0.5 gap-1">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FBE9C4] text-[#B87D14] text-xs font-semibold">
             <Clock className="w-3 h-3" />
             Pending Payment
-          </Badge>
+          </span>
         );
       case "CANCELLED":
         return (
-          <Badge variant="secondary" className="text-xs px-2.5 py-0.5 gap-1 text-muted-foreground">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF7F0] border border-[#EBE5D8] text-[#6B7280] text-xs font-semibold">
             <XCircle className="w-3 h-3" />
             Cancelled
-          </Badge>
+          </span>
         );
       case "REJECTED":
         return (
-          <Badge className="bg-destructive/10 text-destructive border border-destructive/20 text-xs px-2.5 py-0.5 gap-1">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F4DAD5] text-[#DF6153] text-xs font-semibold">
             <XCircle className="w-3 h-3" />
             Rejected
-          </Badge>
+          </span>
         );
       default:
         return <Badge variant="outline">{status}</Badge>;
@@ -164,50 +215,50 @@ export default function BookingCard() {
     switch (status) {
       case "PAID":
         return (
-          <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] px-2.5 py-0.5">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#DCEFE0] text-[#1C6440] text-[11px] font-semibold">
             Paid (bKash)
-          </Badge>
+          </span>
         );
       case "UNPAID":
         return (
-          <Badge className="bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-[11px] px-2.5 py-0.5">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F4DAD5] text-[#DF6153] text-[11px] font-semibold">
             Unpaid
-          </Badge>
+          </span>
         );
       case "FAILED":
         return (
-          <Badge className="bg-destructive/10 text-destructive border border-destructive/20 text-[11px] px-2.5 py-0.5">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F4DAD5] text-[#DF6153] text-[11px] font-semibold">
             Payment Failed
-          </Badge>
+          </span>
         );
       case "REFUNDED":
         return (
-          <Badge className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-[11px] px-2.5 py-0.5">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#DCEAF8] text-[#427AB1] text-[11px] font-semibold">
             Refunded
-          </Badge>
+          </span>
         );
       default:
         return null;
     }
   };
 
-  // Not logged in state
   if (!isUserLoading && !isLoggedIn) {
     return (
-      <div className="rounded-3xl border bg-card p-12 text-center space-y-4 max-w-md mx-auto shadow-xs">
-        <div className="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto">
+      <div className="rounded-2xl border border-[#EBE5D8] bg-white p-12 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+        <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
           <DoorOpen className="w-7 h-7" />
         </div>
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-foreground">Login Required</h2>
-          <p className="text-xs text-muted-foreground">
-            Please log in with your tenant account to view and manage your room bookings.
+          <h2 className="text-xl font-bold text-[#141D18]">Login Required</h2>
+          <p className="text-xs md:text-sm text-[#6B7280]">
+            Please log in with your tenant account to view and manage your room
+            bookings.
           </p>
         </div>
         <div className="pt-2">
           <Link
             href="/login?redirect=/user/my-booking"
-            className={cn(buttonVariants({ size: "sm" }), "rounded-xl font-bold px-6")}
+            className="inline-flex items-center px-6 py-2.5 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-sm font-semibold transition-colors"
           >
             Login to Continue
           </Link>
@@ -218,95 +269,225 @@ export default function BookingCard() {
 
   return (
     <div className="w-full space-y-6">
-      {/* Top Filter and Actions Toolbar */}
-      <div className="bg-card border rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-        {/* Status Filter Tabs */}
-        <div className="inline-flex rounded-xl border bg-muted/40 p-1 self-start sm:self-auto overflow-x-auto max-w-full">
-          <button
-            type="button"
-            onClick={() => setStatusFilter("ALL")}
-            className={cn(
-              "px-3 py-1.5 text-xs font-semibold rounded-lg transition-all shrink-0",
-              statusFilter === "ALL"
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            All Bookings
-          </button>
-          <button
-            type="button"
-            onClick={() => setStatusFilter("PENDING")}
-            className={cn(
-              "px-3 py-1.5 text-xs font-semibold rounded-lg transition-all shrink-0",
-              statusFilter === "PENDING"
-                ? "bg-background text-amber-600 dark:text-amber-400 shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            Pending
-          </button>
-          
-          <button
-            type="button"
-            onClick={() => setStatusFilter("CANCELLED")}
-            className={cn(
-              "px-3 py-1.5 text-xs font-semibold rounded-lg transition-all shrink-0",
-              statusFilter === "CANCELLED"
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            Cancelled
-          </button>
+      {/* 1. Dashboard-Style Dark Forest Green Hero Banner */}
+      <section
+        className="relative overflow-hidden rounded-2xl p-6 sm:p-7 text-white shadow-[0_8px_28px_rgba(28,100,64,0.18)]"
+        style={{
+          background:
+            "linear-gradient(135deg, #1C6440 0%, #165134 55%, #207048 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full opacity-20"
+          style={{
+            background: "radial-gradient(circle, #DCEFE0 0%, transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 size-80 rounded-full opacity-15"
+          style={{
+            background: "radial-gradient(circle, #EBAF3E 0%, transparent 72%)",
+          }}
+        />
+
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div className="space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-[#DCEFE0] text-xs font-medium border border-white/15">
+              <CalendarCheck className="size-3.5 text-[#EBAF3E]" />
+              <span>Rental Management</span>
+            </div>
+            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-white leading-tight">
+              My Room Bookings
+            </h1>
+            <p className="text-xs md:text-sm text-white/80 leading-relaxed max-w-lg">
+              Review your rental room bookings, complete your bKash payment, and
+              track your move-in schedule directly with verified landlords.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-2">
+              <Link
+                href="/all-rooms"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#EBAF3E] hover:bg-[#DF9E28] text-[#141D18] px-4 py-1.5 text-xs md:text-sm font-bold transition-colors"
+              >
+                <DoorOpen className="size-4" />
+                <span>Book New Room</span>
+              </Link>
+
+              {stats.pending > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter("PENDING")}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/12 hover:bg-white/20 border border-white/15 px-3.5 py-1.5 text-xs md:text-sm font-medium text-[#FBE9C4] transition-colors cursor-pointer"
+                >
+                  <span className="size-1.5 rounded-full bg-[#EBAF3E]" />
+                  <span>{stats.pending} pending payment</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => refetch()}
+                disabled={isFetching}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 px-3.5 py-1.5 text-xs md:text-sm font-medium text-white/90 transition-colors disabled:opacity-60 cursor-pointer"
+              >
+                <RefreshCw
+                  className={cn("size-3.5", isFetching && "animate-spin")}
+                />
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 shrink-0">
+            <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-4 py-3.5 min-w-[155px] backdrop-blur-[2px]">
+              <p className="text-xs text-white/75">Active Bookings</p>
+              <p className="text-2xl font-bold text-white tabular-nums mt-0.5">
+                {isLoading ? "..." : stats.approved}
+              </p>
+              <p className="text-[11px] text-[#DCEFE0] mt-0.5">
+                {stats.total} total shown
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-white/[0.08] border border-white/[0.12] px-4 py-3.5 min-w-[155px] backdrop-blur-[2px]">
+              <p className="text-xs text-white/75">Confirmed Spend</p>
+              <p className="text-2xl font-bold text-[#FBE9C4] tabular-nums mt-0.5">
+                {isLoading ? "..." : `৳${stats.totalAmount.toLocaleString()}`}
+              </p>
+              <p className="text-[11px] text-white/75 mt-0.5">Paid via bKash</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. 4-Tone Dashboard KPI Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+              Total Bookings
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#DCEAF8] text-[#5E99D1]">
+              <Calendar className="size-4" />
+            </div>
+          </div>
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#141D18] tabular-nums leading-none">
+            {isLoading ? "..." : stats.total}
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#427AB1]">
+            Current view count
+          </p>
         </div>
 
-        {/* Refresh & Quick Links */}
-        <div className="flex items-center gap-2 self-end sm:self-auto">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => refetch()}
-            className="rounded-xl text-xs h-9 px-3 gap-1.5 hover:bg-muted"
-          >
-            <RefreshCw className={cn("w-3.5 h-3.5", isLoading && "animate-spin")} />
-            <span>Refresh</span>
-          </Button>
-
-          <Link
-            href="/all-rooms"
-            className={cn(
-              buttonVariants({ variant: "default", size: "sm" }),
-              "rounded-xl text-xs h-9 px-4 font-semibold gap-1.5"
-            )}
-          >
-            <DoorOpen className="w-3.5 h-3.5" />
-            <span>Book New Room</span>
-          </Link>
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+              Pending Payment
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#FBE9C4] text-[#EBAF3E]">
+              <Clock className="size-4" />
+            </div>
+          </div>
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#B87D14] tabular-nums leading-none">
+            {isLoading ? "..." : stats.pending}
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#B87D14]">
+            Awaiting bKash checkout
+          </p>
         </div>
+
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+              Approved
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#DCEFE0] text-[#1C6440]">
+              <CheckCircle2 className="size-4" />
+            </div>
+          </div>
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#1C6440] tabular-nums leading-none">
+            {isLoading ? "..." : stats.approved}
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#1C6440]">
+            Confirmed reservations
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs md:text-sm font-medium text-[#2A332E]">
+              Cancelled
+            </span>
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F4DAD5] text-[#DF6153]">
+              <XCircle className="size-4" />
+            </div>
+          </div>
+          <div className="mt-3 text-[26px] font-bold tracking-tight text-[#DF6153] tabular-nums leading-none">
+            {isLoading ? "..." : stats.cancelled}
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#DF6153]">
+            Cancelled / rejected
+          </p>
+        </div>
+      </div>
+
+      {/* 3. Status Filter Toolbar */}
+      <div className="rounded-2xl border border-[#EBE5D8] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(28,100,64,0.03)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div className="inline-flex rounded-xl border border-[#EBE5D8] bg-[#FAF7F0] p-1 self-start sm:self-auto overflow-x-auto max-w-full">
+          {[
+            { value: "ALL", label: "All Bookings" },
+            { value: "PENDING", label: "Pending" },
+            { value: "APPROVED", label: "Approved" },
+            { value: "CANCELLED", label: "Cancelled" },
+          ].map((tab) => (
+            <button
+              key={tab.value}
+              type="button"
+              onClick={() => setStatusFilter(tab.value)}
+              className={cn(
+                "px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer",
+                statusFilter === tab.value
+                  ? "bg-[#1C6440] text-white shadow-xs"
+                  : "text-[#4B5563] hover:text-[#1C6440]",
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <Link
+          href="/user/my-payments"
+          className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-[#1C6440] hover:underline self-start sm:self-auto"
+        >
+          <span>View Payment History</span>
+          <ArrowRight className="size-4" />
+        </Link>
       </div>
 
       {/* Loading Skeleton */}
       {isLoading && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {Array.from({ length: 4 }).map((_, idx) => (
+          {[1, 2, 3, 4].map((idx) => (
             <div
               key={idx}
-              className="rounded-3xl border bg-card p-6 space-y-4 animate-pulse shadow-xs"
+              className="rounded-2xl border border-[#EBE5D8] bg-white p-6 space-y-4 animate-pulse shadow-[0_2px_10px_rgba(28,100,64,0.03)]"
             >
               <div className="flex items-center justify-between">
-                <div className="h-5 bg-muted rounded w-32" />
-                <div className="h-5 bg-muted rounded w-20" />
+                <div className="h-5 bg-[#EBE5D8] rounded w-32" />
+                <div className="h-5 bg-[#FAF7F0] rounded-full w-24" />
               </div>
               <div className="flex gap-4">
-                <div className="h-24 w-28 bg-muted rounded-2xl shrink-0" />
+                <div className="h-24 w-28 bg-[#FAF7F0] rounded-xl shrink-0" />
                 <div className="space-y-2 flex-1">
-                  <div className="h-4 bg-muted rounded w-3/4" />
-                  <div className="h-3 bg-muted rounded w-1/2" />
-                  <div className="h-4 bg-muted rounded w-1/3" />
+                  <div className="h-4 bg-[#EBE5D8] rounded w-3/4" />
+                  <div className="h-3 bg-[#FAF7F0] rounded w-1/2" />
+                  <div className="h-4 bg-[#FAF7F0] rounded w-1/3" />
                 </div>
               </div>
-              <div className="h-10 bg-muted rounded-xl w-full" />
+              <div className="h-10 bg-[#DCEFE0]/70 rounded-xl w-full" />
             </div>
           ))}
         </div>
@@ -314,20 +495,22 @@ export default function BookingCard() {
 
       {/* Error State */}
       {!isLoading && isError && (
-        <div className="rounded-3xl border bg-destructive/5 p-10 text-center space-y-4 max-w-md mx-auto shadow-xs">
-          <div className="w-12 h-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
-            <AlertCircle className="w-6 h-6" />
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-10 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center mx-auto">
+            <AlertCircle className="w-7 h-7" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-foreground">Failed to Load Bookings</h3>
-            <p className="text-xs text-muted-foreground">
+            <h3 className="text-base font-bold text-[#141D18]">
+              Failed to Load Bookings
+            </h3>
+            <p className="text-xs md:text-sm text-[#6B7280]">
               An error occurred while fetching your bookings. Please try again.
             </p>
           </div>
           <Button
             size="sm"
             onClick={() => refetch()}
-            className="rounded-xl text-xs font-semibold px-4"
+            className="rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs font-semibold px-5 cursor-pointer"
           >
             Try Again
           </Button>
@@ -336,13 +519,15 @@ export default function BookingCard() {
 
       {/* Empty State */}
       {!isLoading && !isError && bookings.length === 0 && (
-        <div className="rounded-3xl border bg-card p-12 sm:p-16 text-center space-y-4 max-w-md mx-auto shadow-xs">
-          <div className="w-16 h-16 rounded-full bg-muted/60 text-muted-foreground flex items-center justify-center mx-auto">
-            <Calendar className="w-8 h-8" />
+        <div className="rounded-2xl border border-[#EBE5D8] bg-white p-12 sm:p-16 text-center space-y-4 max-w-md mx-auto shadow-[0_2px_10px_rgba(28,100,64,0.03)]">
+          <div className="size-14 rounded-2xl bg-[#DCEFE0] text-[#1C6440] flex items-center justify-center mx-auto">
+            <Calendar className="w-7 h-7" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-foreground">No Bookings Found</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
+            <h3 className="text-base font-bold text-[#141D18]">
+              No Bookings Found
+            </h3>
+            <p className="text-xs md:text-sm text-[#6B7280] leading-relaxed">
               {statusFilter === "ALL"
                 ? "You haven't made any room booking requests yet. Explore our verified rooms and book your ideal stay!"
                 : `No bookings found with status "${statusFilter}".`}
@@ -351,9 +536,10 @@ export default function BookingCard() {
           <div className="pt-2">
             <Link
               href="/all-rooms"
-              className={cn(buttonVariants({ size: "sm" }), "rounded-xl text-xs font-bold px-5")}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#1C6440] hover:bg-[#165134] text-white text-xs md:text-sm font-semibold px-5 py-2.5 transition-colors"
             >
-              Browse Available Rooms
+              <DoorOpen className="size-4" />
+              <span>Browse Available Rooms</span>
             </Link>
           </div>
         </div>
@@ -370,8 +556,10 @@ export default function BookingCard() {
             const isPendingPayment =
               booking.status === "PENDING" && payment?.status !== "PAID";
 
-            const isPaid = payment?.status === "PAID" || booking.status === "APPROVED";
-            const isCancelling = isCancelPending && cancellingBooking?.id === booking.id;
+            const isPaid =
+              payment?.status === "PAID" || booking.status === "APPROVED";
+            const isCancelling =
+              isCancelPending && cancellingBooking?.id === booking.id;
             const isPaying = isPayPending && payingBookingId === booking.id;
 
             const propertyImage = property?.imageUrl?.[0];
@@ -394,25 +582,25 @@ export default function BookingCard() {
             return (
               <div
                 key={booking.id}
-                className="group rounded-3xl border bg-card p-5 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-5"
+                className="group rounded-2xl border border-[#EBE5D8] bg-white p-5 sm:p-6 shadow-[0_2px_10px_rgba(28,100,64,0.03)] hover:shadow-[0_10px_24px_rgba(28,100,64,0.08)] hover:border-[#D6CFC0] transition-all flex flex-col justify-between space-y-5"
               >
                 {/* Header: ID, Booking Date, and Badges */}
-                <div className="flex items-center justify-between gap-2 border-b pb-3.5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#F0ECE3] pb-3.5">
                   <div className="space-y-0.5">
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Hash className="w-3.5 h-3.5 text-primary" />
-                      <span className="font-mono font-medium">
-                        ID: {booking.id.slice(0, 8).toUpperCase()}
+                    <div className="flex items-center gap-1.5 text-xs text-[#2A332E]">
+                      <Hash className="w-3.5 h-3.5 text-[#1C6440]" />
+                      <span className="font-mono font-bold">
+                        {booking.id.slice(0, 8).toUpperCase()}
                       </span>
                     </div>
                     {createdDateFormatted && (
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-[11px] text-[#6B7280]">
                         Booked on {createdDateFormatted}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 flex-wrap justify-end">
+                  <div className="flex items-center gap-1.5 flex-wrap justify-end">
                     {getStatusBadge(booking.status)}
                     {getPaymentBadge(payment?.status)}
                   </div>
@@ -420,8 +608,7 @@ export default function BookingCard() {
 
                 {/* Property & Room Details Content */}
                 <div className="flex flex-col sm:flex-row gap-4 items-start">
-                  {/* Property Image Thumbnail */}
-                  <div className="relative h-28 w-full sm:w-32 rounded-2xl overflow-hidden bg-muted shrink-0 border">
+                  <div className="relative h-28 w-full sm:w-32 rounded-xl overflow-hidden bg-[#FAF7F0] shrink-0 border border-[#EBE5D8]">
                     {propertyImage ? (
                       <Image
                         src={propertyImage}
@@ -430,28 +617,26 @@ export default function BookingCard() {
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-primary/40 bg-gradient-to-br from-primary/10 via-muted to-muted/80">
+                      <div className="w-full h-full flex items-center justify-center text-[#1C6440]/40 bg-[#DCEFE0]/40">
                         <DoorOpen className="w-8 h-8" />
                       </div>
                     )}
 
                     {room?.roomNumber && (
-                      <div className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded-lg font-bold">
+                      <div className="absolute bottom-2 left-2 bg-[#141D18]/80 backdrop-blur-xs text-white text-[10px] px-2 py-0.5 rounded-lg font-bold">
                         Room {room.roomNumber}
                       </div>
                     )}
                   </div>
 
-                  {/* Info Column */}
-                  <div className="min-w-0 flex-1 space-y-2">
-                    {/* Property Title */}
+                  <div className="min-w-0 flex-1 space-y-2.5 w-full">
                     <div>
-                      <h3 className="font-extrabold text-base text-foreground tracking-tight line-clamp-1">
+                      <h3 className="font-bold text-base text-[#141D18] tracking-tight line-clamp-1">
                         {property?.title || "Property Details"}
                       </h3>
                       {property && (
-                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
-                          <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+                        <div className="flex items-center gap-1.5 text-xs text-[#6B7280] mt-0.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#DF6153] shrink-0" />
                           <span className="truncate">
                             {property.city ? `${property.city}, ` : ""}
                             {property.address}
@@ -460,21 +645,27 @@ export default function BookingCard() {
                       )}
                     </div>
 
-                    {/* Specifications Grid */}
-                    <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
-                      <div className="p-2 rounded-xl bg-muted/40 border border-border/50">
-                        <p className="text-[10px] text-muted-foreground">Move-in Date</p>
-                        <p className="font-semibold text-foreground flex items-center gap-1 mt-0.5">
-                          <Calendar className="w-3 h-3 text-primary" />
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div className="p-2.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                        <p className="text-[10px] text-[#6B7280]">
+                          Move-in Date
+                        </p>
+                        <p className="font-bold text-[#141D18] flex items-center gap-1 mt-0.5">
+                          <Calendar className="w-3 h-3 text-[#1C6440] shrink-0" />
                           <span className="truncate">{startDateFormatted}</span>
                         </p>
                       </div>
 
-                      <div className="p-2 rounded-xl bg-muted/40 border border-border/50">
-                        <p className="text-[10px] text-muted-foreground">Seats Booked</p>
-                        <p className="font-semibold text-foreground flex items-center gap-1 mt-0.5">
-                          <Users className="w-3 h-3 text-primary" />
-                          <span>{booking.seatCount} Seat{booking.seatCount > 1 ? "s" : ""}</span>
+                      <div className="p-2.5 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8]">
+                        <p className="text-[10px] text-[#6B7280]">
+                          Seats Booked
+                        </p>
+                        <p className="font-bold text-[#141D18] flex items-center gap-1 mt-0.5">
+                          <Users className="w-3 h-3 text-[#5E99D1] shrink-0" />
+                          <span>
+                            {booking.seatCount} Seat
+                            {booking.seatCount > 1 ? "s" : ""}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -482,30 +673,34 @@ export default function BookingCard() {
                 </div>
 
                 {/* Total Rent & Payment Status Strip */}
-                <div className="p-3.5 rounded-2xl bg-muted/30 border border-border/60 flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-[#FAF7F0] border border-[#EBE5D8] flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[11px] text-muted-foreground font-medium">Total Amount</p>
-                    <p className="text-lg font-extrabold text-primary">
+                    <p className="text-[11px] text-[#6B7280] font-medium">
+                      Total Amount
+                    </p>
+                    <p className="text-lg font-bold text-[#1C6440] tabular-nums">
                       ৳{booking.totalAmount?.toLocaleString()}{" "}
-                      <span className="text-xs font-normal text-muted-foreground">BDT</span>
+                      <span className="text-xs font-normal text-[#6B7280]">
+                        BDT
+                      </span>
                     </p>
                   </div>
 
                   {isPaid ? (
                     <div className="text-right space-y-0.5">
-                      <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 text-xs font-bold justify-end">
+                      <div className="flex items-center gap-1 text-[#1C6440] text-xs font-bold justify-end">
                         <ShieldCheck className="w-4 h-4" />
                         <span>Payment Completed</span>
                       </div>
                       {payment?.transactionId && (
-                        <p className="text-[10px] font-mono text-muted-foreground">
+                        <p className="text-[11px] font-mono text-[#6B7280]">
                           Trx: {payment.transactionId}
                         </p>
                       )}
                     </div>
                   ) : (
                     <div className="text-right">
-                      <span className="text-xs font-semibold text-rose-500">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F4DAD5] text-[#DF6153] text-xs font-semibold">
                         Payment Required
                       </span>
                     </div>
@@ -513,14 +708,13 @@ export default function BookingCard() {
                 </div>
 
                 {/* Card Action Buttons */}
-                <div className="pt-2 border-t flex flex-wrap items-center gap-2.5">
-                  {/* Pay Now Button (Only when pending and unpaid) */}
+                <div className="pt-3 border-t border-[#F0ECE3] flex flex-wrap items-center gap-2.5">
                   {isPendingPayment && (
                     <Button
                       size="sm"
                       onClick={() => handlePay(booking)}
                       disabled={isPaying}
-                      className="flex-1 h-10 rounded-xl text-xs font-bold gap-2 bg-pink-600 hover:bg-pink-700 text-white shadow-xs"
+                      className="flex-1 h-10 rounded-xl text-xs font-bold gap-2 bg-[#1C6440] hover:bg-[#165134] text-white cursor-pointer"
                     >
                       {isPaying ? (
                         <>
@@ -536,31 +730,30 @@ export default function BookingCard() {
                     </Button>
                   )}
 
-                  {/* Cancel Booking Button (Only for pending bookings) */}
                   {booking.status === "PENDING" && (
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => setCancellingBooking(booking)}
                       disabled={isCancelling || isPaying}
-                      className="h-10 rounded-xl text-xs font-semibold px-3 text-destructive hover:bg-destructive/10 hover:border-destructive/30"
+                      className="h-10 rounded-xl text-xs font-semibold px-4 text-[#DF6153] border-[#DF6153]/30 bg-[#F4DAD5]/40 hover:bg-[#F4DAD5] hover:text-[#DF6153] cursor-pointer"
                     >
                       Cancel
                     </Button>
                   )}
 
-                  {/* View Room Link */}
                   {booking.roomId && (
                     <Link
                       href={`/room/${booking.roomId}`}
                       className={cn(
-                        buttonVariants({ variant: isPendingPayment ? "outline" : "default", size: "sm" }),
-                        "h-10 rounded-xl text-xs font-semibold px-3.5 gap-1 hover:text-primary transition-colors",
-                        !isPendingPayment && "flex-1"
+                        "h-10 rounded-xl text-xs font-semibold px-4 gap-1.5 inline-flex items-center justify-center transition-colors",
+                        isPendingPayment
+                          ? "border border-[#EBE5D8] bg-[#FAF7F0] text-[#1C6440] hover:bg-[#DCEFE0]/60"
+                          : "flex-1 bg-[#1C6440] hover:bg-[#165134] text-white",
                       )}
                     >
                       <span>View Room</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   )}
                 </div>
@@ -576,18 +769,19 @@ export default function BookingCard() {
           open={Boolean(cancellingBooking)}
           onOpenChange={(open) => !open && setCancellingBooking(null)}
         >
-          <DialogContent className="max-w-md rounded-3xl p-6 space-y-4">
-            <DialogHeader className="space-y-2">
-              <div className="w-12 h-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center">
+          <DialogContent className="max-w-md rounded-2xl border border-[#EBE5D8] bg-white p-6 space-y-4">
+            <DialogHeader className="space-y-2.5">
+              <div className="size-12 rounded-2xl bg-[#F4DAD5] text-[#DF6153] flex items-center justify-center">
                 <AlertCircle className="w-6 h-6" />
               </div>
-              <DialogTitle className="text-lg font-bold text-foreground">
+              <DialogTitle className="text-lg font-bold text-[#141D18]">
                 Cancel Booking Request?
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
+              <DialogDescription className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
                 Are you sure you want to cancel your booking request for Room{" "}
-                <span className="font-semibold text-foreground">
-                  {cancellingBooking.room?.roomNumber || cancellingBooking.id.slice(0, 8)}
+                <span className="font-bold text-[#141D18]">
+                  {cancellingBooking.room?.roomNumber ||
+                    cancellingBooking.id.slice(0, 8)}
                 </span>
                 ? This action cannot be undone.
               </DialogDescription>
@@ -599,16 +793,15 @@ export default function BookingCard() {
                 size="sm"
                 onClick={() => setCancellingBooking(null)}
                 disabled={isCancelPending}
-                className="rounded-xl text-xs h-9 px-4"
+                className="rounded-xl text-xs h-9 px-4 border-[#EBE5D8] text-[#4B5563] cursor-pointer"
               >
                 No, Keep Booking
               </Button>
               <Button
-                variant="destructive"
                 size="sm"
                 onClick={handleConfirmCancel}
                 disabled={isCancelPending}
-                className="rounded-xl text-xs h-9 px-4 font-bold gap-1.5"
+                className="rounded-xl text-xs h-9 px-4 font-bold gap-1.5 bg-[#DF6153] hover:bg-[#C94D40] text-white cursor-pointer"
               >
                 {isCancelPending ? (
                   <>
